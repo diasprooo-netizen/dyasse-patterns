@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 import { ArrowLeft, ArrowUpRight, Download, FileText, HelpCircle, LockKeyhole, MessageCircle, ShieldCheck } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: 'Contact Dyasse Shop | PDF pattern and order support',
+  title: 'Contact Support',
   description: 'Contact Dyasse Shop about crochet and knitting PDF patterns, PayPal orders, Gumroad downloads and privacy questions.',
   alternates: { canonical: '/contact' },
 }
