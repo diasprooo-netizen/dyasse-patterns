@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { EditorialGuide, type GuideLink, type GuideSection } from '@/components/editorial-guide'
 
 export const metadata: Metadata = {
-  title: "Crochet Baby Shoes: Sizing, Gauge & Safety Before You Start",
+  title: 'Crochet Baby Shoe Sizing & Gauge',
   description: "How to approach crochet baby booties and prewalker shoe PDF patterns: read the size range, check gauge and take care with straps and decorations.",
   alternates: { canonical: '/guides/crochet-baby-shoes-sizing' },
   openGraph: { type: 'article', title: "Crochet Baby Shoes: Sizing, Gauge & Safety Before You Start", description: "How to approach crochet baby booties and prewalker shoe PDF patterns: read the size range, check gauge and take care with straps and decorations.", url: '/guides/crochet-baby-shoes-sizing' },
