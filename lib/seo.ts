@@ -16,13 +16,13 @@ export const collectionSeo = {
     keyword: 'crochet patterns PDF',
   },
   'christmas-crochet': {
-    title: 'Christmas Crochet PDF Patterns: Tree Ornament & Baby Booties',
-    description: 'Shop festive crochet PDF patterns for a mini Christmas tree ornament keychain and Santa baby booties. Explore the actual designs, materials and digital downloads.',
+    title: 'Christmas Crochet PDF Patterns',
+    description: 'Browse Christmas crochet PDF patterns for a tree keychain ornament and Santa baby booties. Compare project photos, materials and digital PDF details.',
     label: 'Christmas crochet patterns',
     keyword: 'christmas crochet patterns PDF',
   },
   'knitting-patterns': {
-    title: 'Knitting PDF Patterns: Headbands, Hats & Scarves',
+    title: 'Knitting PDF Patterns',
     description: 'Explore knitting PDF patterns for ribbed hats, twisted headbands, cable-knit scarves and textured accessories. Check yarn, sizing and instructions.',
     label: 'Knitting patterns',
     keyword: 'knitting patterns PDF',
