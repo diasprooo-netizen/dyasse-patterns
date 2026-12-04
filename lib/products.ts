@@ -7,6 +7,9 @@ import { createCatalogClient } from '@/lib/supabase/catalog'
 import type { Product } from '@/types/product'
 
 const productSelect = '*'
+// Collection grids need only card fields. Avoid transferring every full PDF listing
+// description, gallery and checkout record for all 172 products on each request.
+const productCardSelect = 'id,created_at,updated_at,title,slug,category,price,sale_price,currency,image_url,seo_title,seo_description,paypal_checkout_enabled,paypal_price_usd_cents,is_published,qa_verified,is_featured,is_on_sale,sale_badge'
 
 function normalizeArray(value: unknown): string[] {
   return Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string') : []
@@ -104,6 +107,21 @@ export const getPublishedProducts = cache(async (): Promise<Product[]> => {
   )
   if (error || !data) throw new Error('Catalog temporarily unavailable')
   return normalizeProducts(data as Record<string, unknown>[])
+})
+
+/** Lightweight, request-cached catalog for cards, collection links and collection metadata. */
+export const getPublishedProductCards = cache(async (): Promise<Product[]> => {
+  if (!hasSupabaseConfig()) throw new Error('Catalog is not configured')
+  const supabase = createCatalogClient()
+  const { data, error } = await withCatalogRetry('published-product-cards', () =>
+    supabase.from('products').select(productCardSelect)
+      .eq('is_published', true).eq('qa_verified', true)
+      .order('created_at', { ascending: false })
+      .abortSignal(AbortSignal.timeout(8000)),
+  )
+  if (error || !data) throw new Error('Catalog temporarily unavailable')
+  // Card components never render full product descriptions or PDF detail fields.
+  return normalizeProducts((data as Record<string, unknown>[]).map(row => ({ ...row, description: '' })))
 })
 
 /** A real no-match is 404; database errors are not product deletions. */

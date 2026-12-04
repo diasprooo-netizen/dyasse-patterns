@@ -43,6 +43,7 @@ export default async function ProductPage({ params }: PageProps) {
   const product = await getProductBySlug(params.slug)
   const related = await getRelatedProducts(product)
   const col = primaryCollection(product)
+  const craft = col === 'beaded-bags' ? 'beading' : col === 'knitting-patterns' ? 'knitting' : 'crochet'
   const url = `${SITE_URL}/product/${encodeURIComponent(product.slug)}`
 
   // An Offer is eligible when the live site offers direct PayPal checkout
@@ -85,7 +86,7 @@ export default async function ProductPage({ params }: PageProps) {
         } } : {}),
         category: collectionSeo[col].label,
         additionalProperty: [
-          { '@type': 'PropertyValue', name: 'Product format', value: 'Digital PDF crochet or knitting instructions; no physical product' },
+          { '@type': 'PropertyValue', name: 'Product format', value: `Digital PDF ${craft} pattern instructions; no physical product` },
           { '@type': 'PropertyValue', name: 'Delivery method', value: 'Digital download after verified payment; no physical shipping' },
         ],
       },

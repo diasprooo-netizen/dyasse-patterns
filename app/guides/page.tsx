@@ -4,7 +4,7 @@ import { ArrowUpRight, BookOpen, BriefcaseBusiness, Gift, Footprints, Scissors }
 import { SITE_URL, safeJsonLd } from '@/lib/seo'
 
 export const metadata: Metadata = {
-  title: 'Crochet & Knitting PDF Pattern Guides for Beginners',
+  title: 'Crochet & Knitting Pattern Guides',
   description: 'Free crochet and knitting PDF pattern guides. Learn to read knitting rows and crochet abbreviations, choose yarn and understand sizing.',
   alternates: { canonical: '/guides' },
   openGraph: {
