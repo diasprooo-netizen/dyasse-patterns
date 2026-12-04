@@ -25,16 +25,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const sourceModified: Record<string, string> = {
     '/': '2026-11-27',
     '/about': '2026-11-27',
-    '/contact': '2026-11-08T11:07:46Z',
+    '/contact': '2026-12-04',
     '/faq': '2026-11-08T11:07:46Z',
     '/privacy': '2026-11-10T12:11:47Z',
-    '/guides': '2026-11-27',
+    '/guides': '2026-12-04',
     '/patterns': '2026-11-27',
     '/guides/crochet-patterns-for-beginners': '2026-11-27',
     '/guides/knitting-patterns-for-beginners': '2026-11-27',
     '/guides/crochet-keychain-patterns': '2026-11-27',
     '/guides/choosing-yarn-for-crochet-bags': '2026-11-27',
-    '/guides/crochet-baby-shoes-sizing': '2026-11-27',
+    '/guides/crochet-baby-shoes-sizing': '2026-12-04',
   }
   const productModified = (p: (typeof products)[number]) =>
     new Date(p.updated_at ?? p.created_at).getTime()
@@ -53,6 +53,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   // Emit only first-page canonical collection URLs. Pagination is crawlable
   // through the regular HTML links, but not needed in the sitemap.
+  const collectionContentModified: Record<string, string> = {
+    'christmas-crochet': '2026-12-04',
+    'knitting-patterns': '2026-12-04',
+    'crochet-bags': '2026-12-04',
+    'baby-shoes': '2026-12-04',
+    'keychains': '2026-12-04',
+  }
   const collections: MetadataRoute.Sitemap = Object.keys(collectionSeo)
     .filter(slug => activeCollections.has(slug as keyof typeof collectionSeo))
     .map(slug => {
@@ -65,7 +72,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       )
       return {
         url: SITE_URL + '/collections/' + slug,
-        lastModified: new Date(Math.max(Date.parse('2026-11-22'), ...inCollection.map(productModified))),
+        lastModified: new Date(Math.max(Date.parse(collectionContentModified[slug] ?? '2026-11-22'), ...inCollection.map(productModified))),
         changeFrequency: 'weekly' as const,
         priority: 0.8,
       }
