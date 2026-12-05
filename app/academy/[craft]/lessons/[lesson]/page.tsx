@@ -6,6 +6,7 @@ import { academy,isCraft,findLesson,lessonHref } from '@/lib/academy-course'
 import { academyIdentity,academyProgress } from '@/lib/academy-access'
 import { PUBLIC_LESSONS,PUBLIC_STUDY,isPublicAcademyLesson,publicLessonKey } from '@/lib/academy-public-lessons'
 import { AcademyDiagram } from '@/components/academy-diagram'
+import { AdSenseReadyPlacement } from '@/components/adsense-ready-placement'
 import { safeJsonLd,SITE_URL } from '@/lib/seo'
 
 export const dynamic='force-dynamic'
@@ -78,6 +79,7 @@ export default async function AcademyLessonPage({params}:Props){
       <div className="mt-12 overflow-x-auto rounded-[20px] border border-[#DED4C9] bg-white p-5 sm:p-7"><h3 className="mb-5 font-serif text-2xl">{study.table.heading}</h3><table className="min-w-[520px] w-full text-left text-sm"><thead className="bg-[#F3E9E1]"><tr>{study.table.columns.map(c=><th key={c} className="px-4 py-3 font-bold text-[#5E4F4B]">{c}</th>)}</tr></thead><tbody>{study.table.rows.map((r,i)=><tr key={i} className="border-t border-[#EAE1D9]">{r.map((v,k)=><td key={k} className="px-4 py-3 align-top leading-7 text-[#655F57]">{v}</td>)}</tr>)}</tbody></table></div>
       <div className="mt-10"><h3 className="font-serif text-2xl">Related maker resources</h3><div className="mt-4 flex flex-wrap gap-3">{study.related.map(r=><Link key={r.href} href={r.href} className="rounded-full border border-[#D9CAC1] bg-white px-5 py-3 text-sm font-semibold text-[#7D5262]">{r.label} <ArrowRight size={15} className="ml-2 inline"/></Link>)}</div></div>
      </section>:null}
+    {isPublic?<AdSenseReadyPlacement placement="academy-mid"/>:null}
     <section className="mt-12 grid gap-5 md:grid-cols-2"><div className="rounded-[22px] bg-[#EAF1E9] p-7"><h2 className="font-serif text-2xl text-[#2B4B3A]">Check your stitch</h2><p className="mt-4 text-sm leading-8 text-[#50685B]">{l.check}</p></div><div className="rounded-[22px] bg-[#F5EAE4] p-7"><h2 className="font-serif text-2xl text-[#754C4E]">If something goes wrong</h2><p className="mt-4 text-sm leading-8 text-[#805E54]">{l.troubleshoot}</p></div></section>
     <section className="mt-12 rounded-[22px] border border-[#E0D4C9] bg-white p-8"><p className="text-xs font-bold tracking-[.2em] text-[#976578]">YOUR PRACTICE</p><h2 className="mt-3 font-serif text-3xl">Try it for yourself</h2><p className="mt-5 text-sm leading-8 text-[#615D57]">{l.practice}</p>
      {!isPublic?<form action="/api/academy/progress" method="post" className="mt-7"><input type="hidden" name="track" value={craft}/><input type="hidden" name="lesson_slug" value={l.slug}/><button className="dyasse-button-primary" type="submit">{done.has(l.slug)?'Lesson completed — save again':'Mark this lesson complete'} <CheckCircle2 size={17}/></button></form>:<p className="mt-5 text-xs leading-6 text-[#756B62]">Free foundation lesson. No account or payment card is needed to read or practise this material.</p>}
