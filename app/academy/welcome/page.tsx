@@ -6,8 +6,9 @@ import { academyIdentity } from '@/lib/academy-access'
 export const dynamic='force-dynamic'
 export const metadata={title:'Welcome to the Dyasse Academy',robots:{index:false,follow:false}}
 export default async function Welcome({searchParams}:{searchParams?:{track?:string}}){
- const track=searchParams?.track
- if(!isCraft(track))redirect('/academy')
+ const requestedTrack=searchParams?.track||''
+ if(!isCraft(requestedTrack))redirect('/academy')
+ const track=requestedTrack
  const access=await academyIdentity(track)
  if(!access.user)redirect('/academy/join?track='+track)
  if(!access.verified)redirect('/academy/register?track='+track)
