@@ -1,30 +1,41 @@
-import { NextRequest,NextResponse } from 'next/server'
-import { customerIdentity,originMatches } from '@/lib/customer'
-import { academyCardVerificationReady,createAcademyCardSetup } from '@/lib/academy-stripe'
-import { academyIdentity } from '@/lib/academy-access'
+import { NextRequest, NextResponse } from 'next/server'
+import { createClient } from '@/lib/supabase/server'
+import { createServiceClient } from '@/lib/supabase/service'
+import { originMatches } from '@/lib/customer'
 import { isCraft } from '@/lib/academy-course'
-
 export const dynamic='force-dynamic'
 export const runtime='nodejs'
-export async function POST(req:NextRequest){
- if(!originMatches(req))return NextResponse.json({error:'Invalid request origin'}, {status:403})
- if(Number(req.headers.get('content-length')||0)>4000)return NextResponse.json({error:'Request too large'}, {status:413})
- const form=await req.formData().catch(()=>null)
+export async function POST(request:NextRequest){
+ if(!originMatches(request))return NextResponse.json({error:'Invalid origin'},{status:403})
+ if(Number(request.headers.get('content-length')||0)>2400)return NextResponse.json({error:'Request too large'},{status:413})
+ const form=await request.formData().catch(()=>null)
  const track=String(form?.get('track')||'')
- const name=String(form?.get('full_name')||'').trim().replace(/\s+/g,' ')
- const consent=form?.get('card_ack')==='on'
- if(!isCraft(track)||name.length<2||name.length>100||!consent)
-   return NextResponse.json({error:'Complete the name and card disclosure acknowledgement'}, {status:400})
- const me=await customerIdentity()
- if(!me)return NextResponse.redirect(new URL('/account/login?next='+encodeURIComponent('/academy/register?track='+track),req.url),{status:303})
- const access=await academyIdentity(track)
- if(access.verified)return NextResponse.redirect(new URL('/academy/'+track,req.url),{status:303})
- if(!academyCardVerificationReady())return NextResponse.redirect(new URL('/academy/register?track='+track+'&unavailable=1',req.url),{status:303})
- try{
-   const url=await createAcademyCardSetup({userId:me.id,email:me.email,name,track,origin:'https://dyasse.com'})
-   return NextResponse.redirect(url,{status:303})
- }catch(err){
-   console.error('Academy setup temporarily unavailable',err instanceof Error?err.name:'unknown')
-   return NextResponse.redirect(new URL('/academy/register?track='+track+'&unavailable=1',req.url),{status:303})
+ const firstName=String(form?.get('first_name')||'').trim().replace(/\s+/g,' ')
+ const marketing=form?.get('consent_marketing')==='on'
+ if(!isCraft(track)||firstName.length>100||(firstName.length>0&&firstName.length<2))
+   return NextResponse.json({error:'Invalid registration details'},{status:400})
+ const auth=await createClient()
+ const {data:{user},error:authError}=await auth.auth.getUser()
+ // Authenticated EMAIL OWNERSHIP, not user_metadata, authorizes membership.
+ if(authError||!user?.id||!user.email||!user.email_confirmed_at)
+   return NextResponse.redirect(new URL('/academy/join?track='+track,request.url),{status:303})
+ const db=createServiceClient()
+ const safeName=firstName||'Not provided'
+ const now=new Date().toISOString()
+ // Preserve existing Stripe card setup identifiers for any prior user if a verified enrollment exists.
+ const {data:prior,error:priorError}=await db.from('academy_enrollments').select('status').eq('user_id',user.id).eq('track',track).maybeSingle()
+ if(priorError)return NextResponse.redirect(new URL('/academy/register?track='+track+'&error=1',request.url),{status:303})
+ if(prior?.status!=='verified'){
+  const {error}=await db.from('academy_enrollments').upsert({
+   user_id:user.id,track,full_name:safeName,email:user.email.toLowerCase(),status:'verified',verified_at:now,
+  },{onConflict:'user_id,track'})
+  if(error){console.error('Academy free membership write failed',error.code);return NextResponse.redirect(new URL('/academy/register?track='+track+'&error=1',request.url),{status:303})}
  }
+ if(marketing){
+   const {error}=await db.from('newsletter_subscribers').upsert({
+     email:user.email.toLowerCase(),consent:true,consented_at:now,source:'academy:'+track,unsubscribed_at:null,
+   },{onConflict:'email'})
+   if(error)console.error('Academy optional marketing consent write failed',error.code)
+ }
+ return NextResponse.redirect(new URL('/academy/welcome?track='+track,request.url),{status:303})
 }
