@@ -1,0 +1,39 @@
+name: Luxury Atelier PR — TypeScript and Build Verification
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'app/**'
+      - 'components/**'
+      - 'context/**'
+      - 'lib/**'
+      - 'types/**'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'next.config.mjs'
+      - 'scripts/**'
+      - '.github/workflows/luxury-verification.yml'
+permissions:
+  contents: read
+jobs:
+  typecheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - name: Check out reviewed PR commit
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Confirm runner Node environment
+        shell: bash
+        run: node --version && npm --version
+      - name: Install pinned package manager
+        run: npm install --global pnpm@10.28.1
+      - name: Install verified lockfile dependencies
+        run: pnpm install --frozen-lockfile
+      - name: TypeScript strict verification
+        run: pnpm exec tsc --noEmit
+      - name: ESLint check
+        run: pnpm run lint
+      - name: Production Next.js build (environment-availability permitting)
+        run: pnpm run build
