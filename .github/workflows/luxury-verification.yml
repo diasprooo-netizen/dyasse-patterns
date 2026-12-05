@@ -33,7 +33,7 @@ jobs:
         run: pnpm install --frozen-lockfile
       - name: TypeScript strict verification
         run: pnpm exec tsc --noEmit
+      - name: Production Next.js build (environment-availability permitting)
+        run: npm run build
       - name: ESLint check
         run: pnpm run lint
-      - name: Production Next.js build (environment-availability permitting)
-        run: pnpm run build
