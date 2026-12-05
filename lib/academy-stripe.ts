@@ -12,7 +12,12 @@ type StripeSession={
 }
 type StripeSetupIntent={id:string;status:string}
 function secret(){return process.env.STRIPE_SECRET_KEY || ''}
-export function academyCardVerificationReady(){return /^sk_(?:live|test)_/.test(secret())}
+export function academyCardVerificationReady(){
+  // Production must never accept Stripe test cards as course eligibility proof.
+  return process.env.VERCEL_ENV==='production'
+    ? /^sk_live_/.test(secret())
+    : /^sk_(?:live|test)_/.test(secret())
+}
 async function stripeFetch<T>(path:string,options?:{method?:'POST';body?:URLSearchParams}):Promise<T>{
  const key=secret()
  if(!academyCardVerificationReady()) throw new Error('Card verification is not configured')
