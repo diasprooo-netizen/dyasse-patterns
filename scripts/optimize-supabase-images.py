@@ -7,7 +7,7 @@ Review the generated manifest and verify actual image appearance before
 performing any URL migration.
 
 Requires: pip install Pillow
-Environment: SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY (server-side only)
+Environment: SUPABASE_URL/NEXT_PUBLIC_SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY/SUPABASE_SECRET_KEY (server-side only)
 """
 import argparse
 import io
@@ -40,21 +40,38 @@ def quote_path(path):
 
 
 def list_objects(base, key):
-    offset = 0
-    while True:
-        payload = json.dumps({"prefix": "", "limit": 1000, "offset": offset,
-                              "sortBy": {"column": "name", "order": "asc"}}).encode()
-        _, raw = http(base + "/storage/v1/object/list/" + BUCKET,
-                      "POST", payload, "application/json", key)
-        rows = json.loads(raw)
-        if not isinstance(rows, list):
-            raise ValueError("Unexpected Storage list response")
-        for row in rows:
-            if isinstance(row, dict) and row.get("metadata"):
-                yield row
-        if len(rows) < 1000:
-            break
-        offset += len(rows)
+    """Traverse nested Supabase Storage prefixes, not just the bucket root.
+
+    The list API returns virtual folder rows with null metadata. Their children
+    must be listed separately; otherwise product-catalog images are missed.
+    """
+    pending = [""]
+    visited = set()
+    while pending:
+        prefix = pending.pop()
+        if prefix in visited:
+            continue
+        visited.add(prefix)
+        offset = 0
+        while True:
+            payload = json.dumps({"prefix": prefix, "limit": 1000, "offset": offset,
+                                  "sortBy": {"column": "name", "order": "asc"}}).encode()
+            _, raw = http(base + "/storage/v1/object/list/" + BUCKET,
+                          "POST", payload, "application/json", key)
+            rows = json.loads(raw)
+            if not isinstance(rows, list):
+                raise ValueError("Unexpected Storage list response")
+            for row in rows:
+                if not isinstance(row, dict) or not row.get("name"):
+                    continue
+                name = prefix + row["name"]
+                if row.get("metadata"):
+                    yield {**row, "name": name}
+                else:
+                    pending.append(name.rstrip("/") + "/")
+            if len(rows) < 1000:
+                break
+            offset += len(rows)
 
 
 def url_for(base, key):
@@ -89,12 +106,12 @@ def main():
     parser.add_argument("--limit", type=int, default=0, help="Cap the number of original images checked; 0 means all")
     parser.add_argument("--manifest", default="dyasse-image-manifest.json")
     args = parser.parse_args()
-    base = os.environ.get("SUPABASE_URL", "").rstrip("/")
-    secret = os.environ.get("SUPABASE_SERVICE_ROLE_KEY", "")
+    base = (os.environ.get("SUPABASE_URL") or os.environ.get("NEXT_PUBLIC_SUPABASE_URL") or "").rstrip("/")
+    secret = os.environ.get("SUPABASE_SERVICE_ROLE_KEY") or os.environ.get("SUPABASE_SECRET_KEY") or ""
     if urllib.parse.urlparse(base).hostname != PROJECT_HOST:
         sys.exit("SUPABASE_URL must target the verified Dyasse Supabase project")
     if not secret:
-        sys.exit("Missing SUPABASE_SERVICE_ROLE_KEY (never put this in source control)")
+        sys.exit("Missing SUPABASE_SERVICE_ROLE_KEY or SUPABASE_SECRET_KEY (never put secrets in source control)")
     rows = []
     checked = 0
     for obj in list_objects(base, secret):
