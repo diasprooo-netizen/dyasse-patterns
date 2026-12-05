@@ -106,6 +106,102 @@ const notes: Record<string, StudioNote> = {
       { question: 'What happens if I change needle or yarn size?', answer: 'The hat’s circumference and stretch may change. Swatch and compare the gauge with the pattern before committing to a size.' },
     ],
   },
+  'crochet-cat-keychain-pattern-pdf-chubby-amigurumi-bag-charm-kawaii-plush-tutorial': {
+    introduction: 'The chubby cat crochet keychain uses an oversized rounded head, short legs and a tiny messenger bag to create its playful silhouette. The listing describes white yarn, pink embroidered facial details and a beige bag with a strap. Treat the cat, the separate bag and the keyring as three assembly decisions: each has a different attachment point and affects how the finished charm hangs from a backpack or set of keys.',
+    checkBeforeBuying: [
+      'Read the PDF materials list for yarn, hook, stuffing, facial details and the keyring attachment.',
+      'Look at the ears, arms and bag-strap positions in the actual listing photographs; tiny changes can alter the facial symmetry.',
+      'This is a decorative crochet bag charm with small-part and hardware considerations, not a certified baby toy.',
+    ],
+    questions: [
+      { question: 'Is the little messenger bag part of the cat design?', answer: 'Yes, the product listing describes a separate miniature bag and strap. Consult the PDF for the actual assembly instructions.' },
+      { question: 'Can this be used as a baby toy?', answer: 'Do not treat a decorative keychain with small facial components and metal hardware as an infant toy.' },
+    ],
+  },
+  'crochet-baby-booties-pattern-pdf-mary-jane-t-bar-shoe-tutorial-digital-download': {
+    introduction: 'This Mary Jane baby booties crochet PDF covers two related silhouettes: the classic strap shape and a T-bar version. They share a small crocheted sole concept, but the look of the fastening changes the front of the finished prewalker shoe. Compare the shape of each strap, the upper edge and the optional bow detail before deciding which version you want to make. A good result depends on the fit of the sole and even tension across both shoes, not just the finished photograph.',
+    checkBeforeBuying: [
+      'Check the sole length, age guidance and gauge given in the actual PDF; infants of the same age do not all need the same shoe size.',
+      'Identify the classic Mary Jane strap and T-bar variation in the sample images before choosing decorative details.',
+      'Any buttons, bows or decorative attachments must be secured; handmade prewalker accessories are not protective walking shoes.',
+    ],
+    questions: [
+      { question: 'Does this pattern cover two Mary Jane styles?', answer: 'The published product description presents both classic Mary Jane and T-bar versions. Check the PDF for their separate construction instructions.' },
+      { question: 'Is the baby’s age enough to determine the size?', answer: 'No. Measure the intended foot and compare it with the measurements and gauge supplied for this specific pattern.' },
+    ],
+  },
+  'striped-crochet-hobo-bag-pattern-pdf-origami-fold-geometric-tote': {
+    introduction: 'The striped origami crochet hobo bag centres its appearance on a geometric fold and contrasting colour bands. That folding step matters: the shape of the flat crocheted fabric becomes the body of the finished tote after joining. When comparing this digital bag pattern with a conventional bottom-up handbag, look at the overall panel shape, which edges are joined and how the shoulder strap supports the finished bag. Use the listing and the PDF to determine the real stitch sequence and size instructions rather than assuming the folding ratio from photographs.',
+    checkBeforeBuying: [
+      'Review the illustrated fold and joining directions in the specific PDF before purchasing materials for a structured tote.',
+      'Check the stated yarn and hook size, handles, dimensions and any lining requirements in the actual pattern.',
+      'Do not interpret marketing language such as “best seller” or “mathematically verified” as independent test evidence.',
+    ],
+    questions: [
+      { question: 'What creates the geometric bag shape?', answer: 'The published listing describes an origami-style fold of a crocheted panel. The exact folds and joins must come from the PDF.' },
+      { question: 'Does the PDF include a finished handbag?', answer: 'No. It provides digital making instructions, not a physical bag, yarn or handles.' },
+    ],
+  },
+  'crochet-lion-keychain-pattern-pdf-8-petal-flower-amigurumi-bag-charm': {
+    introduction: 'The lion flower crochet keychain places a dimensional lion face inside an eight-petal flower. The listed design combines a scalloped mane, rounded ears and a small curly tail, making placement and layering just as important as the stitchwork. If you want a decorative amigurumi bag charm with several assembled details, compare the photo of the front with the side profile before starting: the face and flower must sit together neatly without hiding the petal shapes.',
+    checkBeforeBuying: [
+      'The published listing mentions eight flower petals and separate face, mane and tail elements; use its charts for the exact counts and placement.',
+      'Check how the keychain attachment is secured through the assembled layers, not only through a decorative edge.',
+      'The finished item is a decorative charm with small-part considerations and is not presented as an infant toy.',
+    ],
+    questions: [
+      { question: 'Is the flower a separate part?', answer: 'The product description calls this a layered crochet project, with sections made and then assembled. See the PDF for the joining order.' },
+      { question: 'Do I receive the keyring?', answer: 'The purchase is for a downloadable pattern. Physical hardware and the completed charm are not included.' },
+    ],
+  },
+  'cable-knit-scarf-pattern-pdf-easy-textured-winter-scarf': {
+    introduction: 'This textured cable knit winter scarf uses raised cable stitches to create a sculpted surface. The published listing distinguishes the more defined cable detail on the front from the wearable reverse, so compare both sides before choosing it over a fully reversible scarf pattern. The style also depends on cable crossing direction and the number of plain rows between crossings; those must follow the actual PDF chart instead of being guessed from a photograph.',
+    checkBeforeBuying: [
+      'Check the written directions and cable chart legend, particularly the crossing direction and repeat sequence.',
+      'Confirm yarn, needle size and gauge using this design’s PDF; changing them can alter the scarf width, drape and length.',
+      'Plan any length changes against the actual pattern repeat and your available yarn rather than an assumed measurement.',
+    ],
+    questions: [
+      { question: 'Is the stitch pattern identical on both sides?', answer: 'The current description notes pronounced sculpted cables on the front and a neat reverse, not necessarily identical faces.' },
+      { question: 'Do I need to follow the chart?', answer: 'The PDF is described as including written instructions and cable charts. Read the symbol legend and use the format that suits the particular row.' },
+    ],
+  },
+  'pearl-beaded-clutch-pattern-pdf-bridal-wedding-purse-kiss-lock-evening-bag-tutorial': {
+    introduction: 'The pearl beaded bridal clutch pattern focuses on a structured evening-purse shape finished with a kiss-lock frame. The product description identifies right-angle weave (RAW) bead construction, so this project belongs to beadwork rather than crochet or knitting. Before planning the shape, check how the bead base, side walls and frame come together, and whether your chosen beads and clasp are compatible with the instructions. A decorative wedding clutch can have a different closure and lining from a soft fabric purse.',
+    checkBeforeBuying: [
+      'The current listing names right-angle weave, a kiss-lock frame and beadwork body construction; verify bead type and frame dimensions in the PDF.',
+      'Check the actual supplies list for beads, line, clasp, optional lining and tools; they are not shipped with the download.',
+      'Beaded evening-bag dimensions and hardware fit should come from the specific pattern, not a generic purse tutorial.',
+    ],
+    questions: [
+      { question: 'Is this a crochet bag pattern?', answer: 'No. The listing describes a beaded evening bag made with right-angle weave and a kiss-lock frame.' },
+      { question: 'Will a finished pearl clutch arrive?', answer: 'No. This is a digital PDF pattern, not a finished wedding purse or a materials kit.' },
+    ],
+  },
+  'mini-crochet-paint-bucket-keychain-pattern-artist-charm-pdf': {
+    introduction: 'The mini paint-bucket crochet keychain is a miniature artist accessory with an open-top bucket outline, bright paint-drip details, a handle and a tiny paintbrush. The listing places emphasis on round counts and the coloured drip positions; at this scale even a small placement change can affect the look of the bucket. Make the core shape first, then compare the colour sequence, handle position and accessories with the actual pattern photos before attaching the final hardware.',
+    checkBeforeBuying: [
+      'The product page lists specific round counts and colour-coded paint drips; follow those instructions instead of improvising the order.',
+      'Check the hook, yarn, handle and paintbrush materials in the actual PDF, and budget time for finishing small parts.',
+      'Inspect metal loops and keyring connections carefully if this decorative charm will be carried on a bag.',
+    ],
+    questions: [
+      { question: 'Is the paintbrush part of the design?', answer: 'Yes. The listed miniature bucket includes a small paintbrush accessory; check the PDF for the detailed attachment method.' },
+      { question: 'Can I enlarge it by changing yarn?', answer: 'Changing yarn weight and hook size generally changes size and tension. The listed dimensions apply to its stated materials, not to every substitute.' },
+    ],
+  },
+  'no-curl-knit-headband-pattern-flat-ear-warmer-pdf-for-beginners': {
+    introduction: 'The no-curl garter knit headband is a flat-knitted ear-warmer pattern aimed at makers who prefer an uncomplicated accessory. The described edge is intended to stay flat, unlike plain stockinette edges that often roll. That makes stitch consistency, the way the fabric is turned and the final seam especially important. Compare the width and the finished fit using the PDF’s gauge instructions instead of assuming that all headbands made with the same yarn will stretch equally.',
+    checkBeforeBuying: [
+      'The current product description identifies a flat-knitted garter-style structure; confirm yarn and needle requirements in the PDF.',
+      'Read the seaming and finishing directions before casting on, particularly if a twist or decorative join is shown in the photos.',
+      'Measure around the intended head and compare the finished dimensions or sizing method stated in the pattern.',
+    ],
+    questions: [
+      { question: 'Why is this called a no-curl headband?', answer: 'The listing describes a flat edge designed to resist rolling. Actual results depend on yarn, gauge and following the instructions.' },
+      { question: 'Is a finished headband shipped?', answer: 'No. You receive PDF knitting instructions; yarn and the physical accessory are not included.' },
+    ],
+  },
 }
 
 export function productStudioNote(slug: string): StudioNote | null {
