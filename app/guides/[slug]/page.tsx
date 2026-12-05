@@ -46,7 +46,7 @@ export default async function ProCraftGuide({params}:Props){
     {'@type':'ListItem',position:3,name:g.title,item:url},
    ]},
  ]}
- return <article className="min-h-screen bg-[#FCFAF6] text-[#2E3832]">
+ return <article className="min-h-screen bg-[#FAF8F5] text-[#2E3832]">
   <script type="application/ld+json" dangerouslySetInnerHTML={{__html:safeJsonLd(graph)}}/>
   <header className="border-b border-[#E8DDD1] bg-[#F1E9DF] px-5 py-16 sm:px-8 lg:py-20"><div className="mx-auto max-w-5xl">
    <nav aria-label="Breadcrumb" className="flex flex-wrap gap-3 text-xs font-semibold text-[#876879]"><Link href="/">Home</Link><span>/</span><Link href="/guides">Craft guides</Link><span>/</span><span>{g.eyebrow}</span></nav>
