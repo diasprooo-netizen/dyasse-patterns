@@ -11,7 +11,7 @@ export const IS_OFFICIAL_DOMAIN = /^https:\/\/(www\.)?dyasse\.com$/i.test(SITE_U
 export const collectionSeo = {
   'crochet-patterns': {
     title: 'Crochet PDF Patterns: Bags & Accessories',
-    description: 'Discover crochet PDF patterns for baby booties, bags, keychains, wearables and home decor. Compare project details, materials and construction before buying.',
+    description: 'Explore crochet PDF patterns for baby booties, bags, keychains and wearables. Compare photos, materials and construction before buying.',
     label: 'Crochet patterns',
     keyword: 'crochet patterns PDF',
   },
