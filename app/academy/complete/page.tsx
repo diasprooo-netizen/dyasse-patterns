@@ -15,8 +15,9 @@ export default async function AcademyComplete({searchParams}:{searchParams?:{ses
  try{
   const session=await verifyAcademyCardSetup(id)
   const track=session.metadata?.track||''
+  const paidProviderEmail=(session.customer_details?.email||session.customer_email||'').toLowerCase()
   if(!isCraft(track)||session.metadata?.user_id!==me.id ||
-    session.customer_email?.toLowerCase()!==me.email.toLowerCase())
+    paidProviderEmail!==me.email.toLowerCase())
     return <Result title="Account mismatch" body="Sign in with the account used for verification. No access has been granted to another account."/>
   const name=(session.metadata?.full_name||me.name||'').trim().slice(0,100)
   if(name.length<2)return <Result title="Name missing" body="Please complete registration with a full name."/>
