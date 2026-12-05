@@ -7,7 +7,8 @@ export const dynamic='force-dynamic'
 export const metadata={title:'Join Dyasse Academy for Free',robots:{index:false,follow:false}}
 type Props={searchParams?:{track?:string;status?:string}}
 export default async function AcademyJoin({searchParams}:Props){
- const track=isCraft(searchParams?.track)?searchParams!.track!:'crochet'
+ const requestedTrack=searchParams?.track||''
+ const track=isCraft(requestedTrack)?requestedTrack:'crochet'
  const me=await customerIdentity()
  if(me)redirect('/academy/register?track='+track)
  return <main className="bg-[#FAF8F5] px-5 py-16 text-[#1A1715] sm:px-8 lg:py-24">
