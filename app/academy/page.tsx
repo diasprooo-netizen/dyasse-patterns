@@ -4,7 +4,7 @@ import { ArrowRight, BookOpen, CheckCircle2, CreditCard, LockKeyhole, Scissors, 
 import { academy } from '@/lib/academy-course'
 import { AcademyDiagram } from '@/components/academy-diagram'
 export const metadata:Metadata={
- title:'Free Crochet & Knitting Courses | Dyasse Academy',
+ title:{absolute:'Free Crochet & Knitting Courses | Dyasse Academy'},
  description:'Structured crochet and knitting lessons from first stitch to advanced projects. Explore two detailed free course paths with practice and illustrated diagrams. Account and secure card verification required for full access.',
  alternates:{canonical:'/academy'},
  openGraph:{type:'website',title:'Learn to Crochet & Knit | Dyasse Academy',description:'Two structured maker courses with illustrated lessons and practice checkpoints.',url:'/academy'}
