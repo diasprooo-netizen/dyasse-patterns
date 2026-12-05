@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { ArrowRight, BookOpen, CheckCircle2, Scissors } from 'lucide-react'
 import { getPublishedProductCards } from '@/lib/products'
+import { AdSenseReadyPlacement } from '@/components/adsense-ready-placement'
 import { extraGuides,extraGuideSlugs } from '@/lib/pro-craft-guides'
 import { productCoverAlt } from '@/lib/image-seo'
 import { safeJsonLd,SITE_URL } from '@/lib/seo'
@@ -58,6 +59,7 @@ export default async function ProCraftGuide({params}:Props){
      <p className="mt-3 text-sm leading-8 text-[#6A655E]">{g.table.intro}</p>
      <div className="mt-6 overflow-x-auto"><table className="w-full min-w-[560px] text-left text-sm"><thead className="bg-[#F0E5DF]"><tr>{g.table.columns.map(h=><th key={h} className="px-4 py-4 text-[#6B5060]">{h}</th>)}</tr></thead><tbody>{g.table.rows.map((row,i)=><tr key={i} className="border-b border-[#E9DFD7]">{row.map((item,j)=><td key={j} className="px-4 py-4 align-top leading-7 text-[#665F5A]">{item}</td>)}</tr>)}</tbody></table></div>
     </section>
+    <AdSenseReadyPlacement placement="guide-mid"/>
     <section className="my-14"><h2 className="font-serif text-3xl">What to do next</h2><ol className="mt-6 grid gap-3">{g.nextSteps.map((s,i)=><li key={i} className="flex gap-4 rounded-xl border border-[#E5DBD0] bg-white p-5 text-sm leading-8"><span className="font-serif text-lg text-[#9B7783]">{String(i+1).padStart(2,'0')}</span>{s}</li>)}</ol></section>
     {g.sources.length?<section className="my-10 rounded-xl border border-[#E6DED4] bg-[#F4F0EA] p-6"><h2 className="text-sm font-bold text-[#6E5261]">Reference standards &amp; further reading</h2><ul className="mt-3 space-y-2">{g.sources.map(s=><li key={s.href} className="text-sm leading-7 text-[#6A655E]"><a href={s.href} target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-4">{s.label}</a></li>)}</ul><p className="mt-4 text-xs leading-6 text-[#8A8179]">External informational sources are credited for background; no paid relationship or endorsement is implied.</p></section>:null}
     <p className="my-10 border-l-2 border-[#8F6472] pl-5 text-xs leading-7 text-[#746A64]">Partnership disclosure: no compensated product recommendation appears in this guide. If future affiliate links are introduced, they will be explicitly identified and labelled as sponsored.</p>
