@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: 'Frequently asked questions',
   description: 'Buy digital crochet PDF patterns on Dyasse Shop. How PayPal checkout, accounts, downloads and pattern support work.',
   alternates: { canonical: '/faq' },
+  openGraph: {type:'website',title:'Dyasse Shop FAQ — Downloads and Support',description:'Get help with digital PDF orders, payments, file access, corrections and refund requests.',url:'/faq'},
 }
 
 const faqs=[
