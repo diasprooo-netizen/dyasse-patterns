@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import type { Metadata } from 'next'
-import { ArrowRight, BookOpen, CheckCircle2, CreditCard, LockKeyhole, Scissors, Sparkles } from 'lucide-react'
+import { ArrowRight, BookOpen, CheckCircle2, Mail, LockKeyhole, Scissors, Sparkles } from 'lucide-react'
 import { academy } from '@/lib/academy-course'
 import { AcademyDiagram } from '@/components/academy-diagram'
 export const metadata:Metadata={
@@ -14,7 +14,7 @@ const programmes=[
  {craft:'knitting' as const,number:'02',icon:BookOpen,kicker:'THE KNITTING STUDIO',summary:'Casting on, knit and purl, ribbing, shaping, cable work, lace and finishing.',color:'#4E7265'},
 ]
 export default function AcademyHome(){
- return <div className="min-h-screen bg-[#FBF8F3] text-[#293431]">
+ return <div className="min-h-screen bg-[#FAF8F5] text-[#293431]">
   <section className="relative overflow-hidden border-b border-[#E9E1D7] bg-[#EFE7DD] px-5 py-20 sm:px-8 lg:py-28">
    <div className="pointer-events-none absolute -right-32 -top-44 h-[520px] w-[520px] rounded-full border-[90px] border-[#E8DAD0] opacity-80" aria-hidden="true"/>
    <div className="relative mx-auto max-w-7xl">
@@ -50,8 +50,8 @@ export default function AcademyHome(){
    </div></div>
   </div></section>
   <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8"><div className="grid gap-7 rounded-[30px] border border-[#DDD3C7] bg-[#F2EAE1] p-8 sm:p-12 lg:grid-cols-[1fr_1.1fr] lg:items-center">
-    <div><span className="inline-flex gap-2 text-xs font-bold tracking-[.15em] text-[#8D5766]"><LockKeyhole size={16}/> MEMBER LEARNING SPACE</span><h2 className="mt-4 font-serif text-[clamp(2.2rem,4vw,3.4rem)] leading-tight">A place to learn privately.</h2><p className="mt-5 text-sm leading-8 text-[#6E635B]">The first three lessons in each course are public, free and open without an account. The remaining 18 lessons require a Dyasse account and secure verification where available. The course itself has no charge or subscription.</p></div>
-    <div className="grid gap-4"><div className="flex gap-4 rounded-2xl bg-white p-5"><CreditCard size={24} className="shrink-0 text-[#946A63]"/><div><strong className="text-sm">Card verification, not a payment</strong><p className="mt-2 text-xs leading-6 text-[#726A62]">We do not request card numbers on dyasse.com or create recurring course payments. Card setup can be offered only when a supported payment provider is configured; bank verification checks may apply.</p></div></div><Link href="/privacy" className="text-sm font-semibold text-[#7E4055] underline underline-offset-4">Read how your information is handled</Link></div>
+    <div><span className="inline-flex gap-2 text-xs font-bold tracking-[.15em] text-[#8D5766]"><LockKeyhole size={16}/> MEMBER LEARNING SPACE</span><h2 className="mt-4 font-serif text-[clamp(2.2rem,4vw,3.4rem)] leading-tight">A place to learn privately.</h2><p className="mt-5 text-sm leading-8 text-[#6E635B]">The first three lessons in each course are public and free without signing in. The other 18 lessons unlock for free after email sign-in and a short registration. A payment card is never required.</p></div>
+    <div className="grid gap-4"><div className="flex gap-4 rounded-2xl bg-white p-5"><Mail size={24} className="shrink-0 text-[#866534]"/><div><strong className="text-sm">Email sign-in, not a payment</strong><p className="mt-2 text-xs leading-6 text-[#726A62]">Your email-confirmed account unlocks the full course and saved progress. No Stripe account, payment-card setup or subscription is needed. Marketing emails are an entirely separate, optional choice.</p></div></div><div className="flex flex-wrap items-center gap-4"><Link href="/academy/join?track=crochet" className="dyasse-button-primary">Join free by email <ArrowRight size={17}/></Link><Link href="/privacy" className="text-xs font-semibold text-[#866534] underline underline-offset-4">Read our privacy policy</Link></div></div>
    </div></section>
  </div>
 }

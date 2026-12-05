@@ -17,7 +17,7 @@ export default function robots(): MetadataRoute.Robots {
         '/admin', '/account', '/api', '/auth', '/auth-debug',
         '/go', '/cart', '/checkout', '/login', '/products',
         '/favorites', '/studio-preview', '/search',
-        '/academy/register', '/academy/complete',
+        '/academy/register', '/academy/complete', '/academy/join', '/academy/welcome',
         ...(['crochet','knitting'] as const).flatMap(c=>academy[c].lessons.filter(l=>!PUBLIC_LESSONS[c].includes(l.slug)).map(l=>lessonHref(c,l.slug))),
       ],
     }],

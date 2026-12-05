@@ -15,55 +15,55 @@ const collections: Record<string, Collection> = {
     label: 'Crochet patterns', tagline: 'Made with every little stitch.',
     intro: 'Discover crochet ideas for bags, keepsakes and everyday accessories. Only ready-to-purchase PDF patterns appear below.',
     match: p => !['knitting-patterns', 'beaded-bags'].includes(primaryCollection(p)),
-    theme: 'bg-[#E4F2FA] text-[#172231]', icon: Scissors, eyebrow: 'THE CROCHET EDIT',
+    theme: 'bg-[#F1EDE6] text-[#1A1715]', icon: Scissors, eyebrow: 'THE CROCHET EDIT',
   },
   'christmas-crochet': {
     label: 'Christmas crochet patterns', tagline: 'Small handmade ideas for the holidays.',
     intro: 'Shop Christmas crochet pattern PDFs for a miniature layered tree keychain ornament and Santa-inspired baby booties. Compare finished project photos, materials and digital instructions before choosing a holiday make.',
     match: p => /christmas tree keychain|santa baby booties/i.test(p.title),
-    theme: 'bg-[#EDF7FC] text-[#172231]', icon: Gift, eyebrow: 'HOLIDAY CROCHET PATTERNS',
+    theme: 'bg-[#F1EDE6] text-[#1A1715]', icon: Gift, eyebrow: 'HOLIDAY CROCHET PATTERNS',
   },
   'knitting-patterns': {
     label: 'Knitting patterns', tagline: 'For the cosy things in life.',
     intro: 'Hats, headbands, scarves and textured projects. Browse patterns with clear project details when releases are available.',
     match: p => primaryCollection(p) === 'knitting-patterns',
-    theme: 'bg-[#E5F3FC] text-[#172231]', icon: Layers3, eyebrow: 'THE KNITTING EDIT',
+    theme: 'bg-[#F1EDE6] text-[#1A1715]', icon: Layers3, eyebrow: 'THE KNITTING EDIT',
   },
   'baby-shoes': {
     label: 'Crochet baby booties patterns', tagline: 'Tiny projects, thoughtful details.',
     intro: 'Baby shoes, booties and sandals in downloadable pattern form. Review measurements and sizing details before a purchase.',
     match: p => primaryCollection(p) === 'baby-shoes',
-    theme: 'bg-[#EDF7FC] text-[#172231]', icon: Footprints, eyebrow: 'LITTLE BEGINNINGS',
+    theme: 'bg-[#F1EDE6] text-[#1A1715]', icon: Footprints, eyebrow: 'LITTLE BEGINNINGS',
   },
   'crochet-bags': {
     label: 'Crochet bags & purses', tagline: 'A bag worth making yourself.',
     intro: 'Shop crochet bag patterns for handbags, backpacks, purses and pencil cases. Explore photos, materials, sizing and PDF instructions before you make your next handmade bag.',
     match: p => primaryCollection(p) === 'crochet-bags',
-    theme: 'bg-[#E8F3FA] text-[#172231]', icon: Layers3, eyebrow: 'BAGS & PURSES',
+    theme: 'bg-[#F1EDE6] text-[#1A1715]', icon: Layers3, eyebrow: 'BAGS & PURSES',
   },
   'amigurumi': {
     label: 'Amigurumi & plush', tagline: 'Small characters, big imagination.',
     intro: 'Find amigurumi crochet PDF patterns for plush toys and little decorative makes. Read the full project details before choosing your next make.',
     match: p => primaryCollection(p) === 'amigurumi' || /\bamigurumi\b|\bplush\b/i.test(p.title),
-    theme: 'bg-[#EAF6FC] text-[#172231]', icon: Gift, eyebrow: 'THE PLUSH EDIT',
+    theme: 'bg-[#F1EDE6] text-[#1A1715]', icon: Gift, eyebrow: 'THE PLUSH EDIT',
   },
   'crochet-accessories': {
     label: 'Crochet accessories', tagline: 'Wear it. Gift it. Make it.',
     intro: 'Discover crochet wearable PDF patterns and accessories for handmade projects. Check materials, sizing and technique details in each released pattern.',
     match: p => primaryCollection(p) === 'crochet-accessories',
-    theme: 'bg-[#E8F3FA] text-[#172231]', icon: Scissors, eyebrow: 'CROCHET ACCESSORIES',
+    theme: 'bg-[#F1EDE6] text-[#1A1715]', icon: Scissors, eyebrow: 'CROCHET ACCESSORIES',
   },
   'beaded-bags': {
     label: 'Beaded bag patterns', tagline: 'A little sparkle, made stitch by stitch.',
     intro: 'Explore beaded purse and evening bag PDF patterns. Each listing identifies the digital instructions and the materials to consider.',
     match: p => primaryCollection(p) === 'beaded-bags',
-    theme: 'bg-[#EAF6FC] text-[#172231]', icon: Layers3, eyebrow: 'THE BEADED EDIT',
+    theme: 'bg-[#F1EDE6] text-[#1A1715]', icon: Layers3, eyebrow: 'THE BEADED EDIT',
   },
   'keychains': {
     label: 'Crochet keychain patterns', tagline: 'Small makes. So much heart.',
     intro: 'Shop crochet keychain PDF patterns for miniature charms, little crochet bags, sports keychains and tiny gifts. Each download includes instructions for the project pictured.',
     match: p => primaryCollection(p) === 'keychains',
-    theme: 'bg-[#EAF6FC] text-[#172231]', icon: Gift, eyebrow: 'SMALL & LOVELY',
+    theme: 'bg-[#F1EDE6] text-[#1A1715]', icon: Gift, eyebrow: 'SMALL & LOVELY',
   },
 }
 const collectionGuides: Record<string, { heading: string; paragraphs: string[] }> = {
@@ -197,7 +197,7 @@ export default async function Collection({params,searchParams}:{params:{slug:str
       ...(visibleProducts.length>0?[{'@type':'ItemList',itemListElement:visibleProducts.map((p,i)=>({'@type':'ListItem',position:isPaginated?(page-1)*CROCHET_PAGE_SIZE+i+1:i+1,name:productDisplayTitle(p),url:SITE_URL+'/product/'+encodeURIComponent(p.slug)}))}]:[])
     ]
   }
-  return <div className="bg-white text-[#172231]">
+  return <div className="bg-white text-[#1A1715]">
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:safeJsonLd(graph)}}/>
     <section className={'relative overflow-hidden border-b border-[#DAEAF2] '+c.theme}>
       <div className="pointer-events-none absolute -right-24 -top-32 h-[460px] w-[460px] rounded-full border-[1px] border-[#D3C8BA]/50" aria-hidden="true"/>
@@ -207,7 +207,7 @@ export default async function Collection({params,searchParams}:{params:{slug:str
             <Link href="/" className="hover:underline">Home</Link><span>/</span><span>{c.label}</span>
           </nav>
           <p className="mt-12 text-[10px] font-bold uppercase tracking-[.22em]">{c.eyebrow}</p>
-          <h1 className="mt-4 max-w-xl font-serif text-[clamp(3.2rem,6vw,5.7rem)] leading-[1.07] tracking-[-.055em] text-[#172231]">{c.label}{page > 1 ? ' – Page ' + page : ''}<span className="text-[#781D35]">.</span></h1>
+          <h1 className="mt-4 max-w-xl font-serif text-[clamp(3.2rem,6vw,5.7rem)] leading-[1.07] tracking-[-.055em] text-[#1A1715]">{c.label}{page > 1 ? ' – Page ' + page : ''}<span className="text-[#866534]">.</span></h1>
           <p className="mt-6 font-serif text-[26px] italic font-normal opacity-80">{c.tagline}</p>
           <p className="mt-5 max-w-xl text-[15px] leading-8 text-[#4A5F70]">{c.intro}</p>
           <Link href="/#collections" className="mt-8 inline-flex items-center gap-2 text-sm font-semibold underline underline-offset-8"><ArrowLeft size={16}/> All collections</Link>
@@ -226,7 +226,7 @@ export default async function Collection({params,searchParams}:{params:{slug:str
       <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
         <div><span className="dyasse-eyebrow">THE EDIT</span>
           <h2 className="mt-3 font-serif text-[clamp(2.4rem,4vw,3.2rem)] tracking-[-.04em]">Explore the patterns</h2></div>
-        <span className="rounded-full border border-[#DCEAF2] px-4 py-2 text-xs font-semibold text-[#7C786D]">{list.length} available</span>
+        <span className="rounded-full border border-[#E2DCD2] px-4 py-2 text-xs font-semibold text-[#7C786D]">{list.length} available</span>
       </div>
       {list.length ?
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{visibleProducts.map(p=><ProductCard key={p.id} product={p}/>)}</div>
@@ -244,7 +244,7 @@ export default async function Collection({params,searchParams}:{params:{slug:str
           const number=i+1
           return <Link key={number} href={'/collections/crochet-patterns'+(number===1?'':'?page='+number)}
             aria-current={number===page?'page':undefined}
-            className={'rounded-full border px-4 py-2 text-sm font-bold '+(number===page?'border-[#781D35] bg-[#781D35] text-white':'border-[#CFDFE9] bg-white text-[#314A5E] hover:border-[#781D35]')}>{number}</Link>
+            className={'rounded-full border px-4 py-2 text-sm font-bold '+(number===page?'border-[#866534] bg-[#866534] text-white':'border-[#CFDFE9] bg-white text-[#314A5E] hover:border-[#866534]')}>{number}</Link>
         })}
         {page<pageCount ? <Link href={'/collections/crochet-patterns?page='+(page+1)} className="rounded-full border border-[#CFDFE9] bg-white px-4 py-2 text-sm font-semibold text-[#314A5E]">Next</Link> : null}
       </nav> : null}
@@ -256,16 +256,16 @@ export default async function Collection({params,searchParams}:{params:{slug:str
         {['crochet-bags', 'baby-shoes', 'keychains'].includes(params.slug) && visibleProducts.length > 0 ? <div className="mt-7">
           <p className="text-sm font-semibold text-[#35495C]">Explore currently released patterns:</p>
           <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-3">
-            {visibleProducts.slice(0, 3).map(p => <li key={p.id}><Link href={'/product/' + encodeURIComponent(p.slug)} className="text-sm font-semibold text-[#781D35] underline underline-offset-4">{productDisplayTitle(p)}</Link></li>)}
+            {visibleProducts.slice(0, 3).map(p => <li key={p.id}><Link href={'/product/' + encodeURIComponent(p.slug)} className="text-sm font-semibold text-[#866534] underline underline-offset-4">{productDisplayTitle(p)}</Link></li>)}
           </ul>
         </div> : null}
         <div className="mt-6 flex flex-wrap gap-4">
-          {relatedGuide ? <Link href={relatedGuide.href} className="inline-flex items-center gap-2 text-sm font-semibold text-[#781D35] underline underline-offset-4">{relatedGuide.label} <ArrowUpRight size={16}/></Link> : null}
-          <Link href="/guides/crochet-patterns-for-beginners" className="inline-flex items-center gap-2 text-sm font-semibold text-[#781D35] underline underline-offset-4">Learn how to read crochet patterns <ArrowUpRight size={16}/></Link>
+          {relatedGuide ? <Link href={relatedGuide.href} className="inline-flex items-center gap-2 text-sm font-semibold text-[#866534] underline underline-offset-4">{relatedGuide.label} <ArrowUpRight size={16}/></Link> : null}
+          <Link href="/guides/crochet-patterns-for-beginners" className="inline-flex items-center gap-2 text-sm font-semibold text-[#866534] underline underline-offset-4">Learn how to read crochet patterns <ArrowUpRight size={16}/></Link>
         </div>
       </div>
     </section> : null}
-    <section className="border-t border-[#DCEAF2] bg-[#EDF7FC]">
+    <section className="border-t border-[#E2DCD2] bg-[#F1EDE6]">
       <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8">
         <h2 className="font-serif text-3xl tracking-[-.04em]">Plan your next project</h2>
         <p className="mt-4 max-w-3xl text-[15px] leading-8 text-[#667279]">Every listing is for downloadable instructions, not a finished handmade item. Before selecting a pattern, review its materials, project size, techniques and delivery details. Unreviewed drafts are not offered for sale.</p>

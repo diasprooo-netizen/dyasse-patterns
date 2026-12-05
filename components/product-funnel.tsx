@@ -14,7 +14,7 @@ import type { Product } from '@/types/product'
 
 function DetailList({ title, items }: {title:string;items:string[]}) {
   if(!items.length) return null
-  return <section className="border border-[#DDEAF2] bg-white p-7 sm:p-8">
+  return <section className="border border-[#E2DCD2] bg-white p-7 sm:p-8">
     <h3 className="font-serif text-[27px] tracking-[-.04em] text-[#283A4A]">{title}</h3>
     <ul className="mt-5 space-y-3 text-[14px] leading-7 text-[#627079]">
       {items.map((item,i)=><li key={i} className="flex items-start gap-3"><Check size={16} className="mt-1.5 shrink-0 text-[#769077]" strokeWidth={2}/><span>{item}</span></li>)}
@@ -46,22 +46,22 @@ export function ProductFunnel({product,upsells,crossSells}:{product:Product;upse
     {icon:Headphones,title:'Questions about your pattern?',subtitle:'Use your purchase information when contacting support'},
   ]
 
-  return <div className="bg-white text-[#172231]">
+  return <div className="bg-white text-[#1A1715]">
     <section className="mx-auto max-w-7xl px-5 pb-16 pt-8 sm:px-8 lg:pb-24 lg:pt-12">
       <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#7E8585]">
-        <Link href="/" className="inline-flex items-center gap-1 hover:text-[#781D35]"><ArrowLeft size={14}/>Home</Link>
+        <Link href="/" className="inline-flex items-center gap-1 hover:text-[#866534]"><ArrowLeft size={14}/>Home</Link>
         <span>/</span>
-        <Link href={'/collections/'+collection} className="hover:text-[#781D35]">{collectionSeo[collection].label}</Link>
-        <span>/</span><span className="max-w-[240px] truncate text-[#781D35]">{displayTitle}</span>
+        <Link href={'/collections/'+collection} className="hover:text-[#866534]">{collectionSeo[collection].label}</Link>
+        <span>/</span><span className="max-w-[240px] truncate text-[#866534]">{displayTitle}</span>
       </nav>
       <div className="mt-10 grid gap-10 lg:grid-cols-[1.04fr_.96fr] lg:items-start lg:gap-16">
         <div className="min-w-0">
-          <div className="relative aspect-[4/4.5] overflow-hidden border border-[#DDEAF2] bg-[#EDF6FB] sm:aspect-[5/4.5]">
+          <div className="relative aspect-[4/4.5] overflow-hidden border border-[#E2DCD2] bg-[#EDF6FB] sm:aspect-[5/4.5]">
             <Image src={product.image_url} alt={productCoverAlt(product)} fill priority sizes="(min-width:1024px) 50vw,100vw" className="object-cover"/>
-            <span className="absolute left-5 top-5 inline-flex items-center gap-2 border border-[#DDEAF2] bg-[#FFFEFA]/95 px-4 py-2 text-[11px] font-bold uppercase tracking-[.11em] text-[#4E5E60]"><FileText size={15}/> PDF pattern</span>
+            <span className="absolute left-5 top-5 inline-flex items-center gap-2 border border-[#E2DCD2] bg-[#FFFEFA]/95 px-4 py-2 text-[11px] font-bold uppercase tracking-[.11em] text-[#4E5E60]"><FileText size={15}/> PDF pattern</span>
           </div>
           {gallery.length>1?<div className="mt-3 grid grid-cols-4 gap-3">
-            {gallery.slice(1,5).map((image,i)=><div className="relative aspect-square overflow-hidden border border-[#DDEAF2] bg-[#EAF5FC]" key={image}>
+            {gallery.slice(1,5).map((image,i)=><div className="relative aspect-square overflow-hidden border border-[#E2DCD2] bg-[#F1EDE6]" key={image}>
               <Image src={image} alt={productGalleryAlt(product, i + 1)} fill sizes="120px" className="object-cover"/>
             </div>)}
           </div>:null}
@@ -72,20 +72,20 @@ export function ProductFunnel({product,upsells,crossSells}:{product:Product;upse
         </div>
         <div className="lg:sticky lg:top-32">
           <p className="dyasse-eyebrow">{collectionSeo[collection].label} / Digital PDF</p>
-          <h1 className="mt-5 font-serif text-[clamp(2.6rem,4.2vw,4.6rem)] leading-[1.08] tracking-[-.055em] text-[#172231]">{displayTitle}</h1>
+          <h1 className="mt-5 font-serif text-[clamp(2.6rem,4.2vw,4.6rem)] leading-[1.08] tracking-[-.055em] text-[#1A1715]">{displayTitle}</h1>
           {(product.is_featured||product.is_on_sale)?<div className="mt-5"><SaleBadge badge={product.sale_badge} isFeatured={product.is_featured}/></div>:null}
           <p className="mt-6 line-clamp-4 text-[15px] leading-8 text-[#67747D]">{productSeoDescription(product)}</p>
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-y border-[#DDEAF2] py-6">
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-y border-[#E2DCD2] py-6">
             <div><span className="block text-[10px] font-bold uppercase tracking-[.15em] text-[#8B8E88]">Pattern price</span><div className="mt-2"><PriceDisplay price={product.price} salePrice={product.sale_price} currency={product.currency}/></div></div>
             <span className="text-right text-xs leading-6 text-[#8A8F8B]">Digital instructions<br/>No physical delivery</span>
           </div>
           <div className="mt-7"><PatternActions id={product.id} title={displayTitle} image={product.image_url} priceCents={product.paypal_price_usd_cents} paypalEnabled={product.paypal_checkout_enabled} variant="detail"/></div>
           <a href={pinterestShareUrl} target="_blank" rel="noopener noreferrer nofollow" aria-label={'Save '+displayTitle+' on Pinterest'}
-            className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-full border border-[#D6E4ED] bg-white px-4 py-3 text-xs font-bold text-[#5A2733] transition-colors hover:border-[#781D35] hover:bg-[#FFF5F7]">
+            className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-full border border-[#D6E4ED] bg-white px-4 py-3 text-xs font-bold text-[#5A2733] transition-colors hover:border-[#866534] hover:bg-[#FFF5F7]">
             <Share2 size={16} aria-hidden="true" /> Save this pattern idea on Pinterest <ArrowUpRight size={14} aria-hidden="true" />
           </a>
           <div className="mt-5"><BuyButtons slug={product.slug} gumroadLink={product.gumroad_link} gumroadCheckoutVerified={product.gumroad_checkout_verified} gumroadIsPublished={product.gumroad_is_published} lemonCheckoutUrl={product.lemon_checkout_url} paypalCheckoutEnabled={product.paypal_checkout_enabled} paypalPriceUsdCents={product.paypal_price_usd_cents} digitalFilePath={product.digital_file_path}/></div>
-          <div className="mt-7 divide-y divide-[#E8E1D9] border-y border-[#DDEAF2]">
+          <div className="mt-7 divide-y divide-[#E8E1D9] border-y border-[#E2DCD2]">
             {details.map(({icon:Icon,title,subtitle})=><div key={title} className="flex items-center gap-4 py-4">
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#ECF6FC] text-[#9A7466]"><Icon size={19} strokeWidth={1.4}/></span>
               <span><span className="block text-[13px] font-bold text-[#374A56]">{title}</span><span className="mt-1 block text-xs leading-5 text-[#7A8587]">{subtitle}</span></span>
@@ -96,20 +96,20 @@ export function ProductFunnel({product,upsells,crossSells}:{product:Product;upse
       </div>
     </section>
 
-    {studioNote ? <section aria-labelledby="studio-notes-title" className="border-t border-[#DDEAF2] bg-white">
+    {studioNote ? <section aria-labelledby="studio-notes-title" className="border-t border-[#E2DCD2] bg-white">
       <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:py-20">
         <p className="dyasse-eyebrow">A CLOSER LOOK AT THIS DESIGN</p>
-        <h2 id="studio-notes-title" className="mt-3 font-serif text-[clamp(2rem,3vw,2.8rem)] leading-tight text-[#172231]">Making notes for this pattern</h2>
+        <h2 id="studio-notes-title" className="mt-3 font-serif text-[clamp(2rem,3vw,2.8rem)] leading-tight text-[#1A1715]">Making notes for this pattern</h2>
         <p className="mt-5 max-w-4xl text-[15px] leading-8 text-[#536B79]">{studioNote.introduction}</p>
         <div className="mt-9 grid gap-8 lg:grid-cols-2">
           <div className="rounded-xl border border-[#DBE9F0] bg-[#F4FAFD] p-6 sm:p-8">
-            <h3 className="font-serif text-2xl text-[#172231]">Check before buying</h3>
+            <h3 className="font-serif text-2xl text-[#1A1715]">Check before buying</h3>
             <ul className="mt-4 list-disc space-y-3 pl-5 text-sm leading-7 text-[#526B79]">
               {studioNote.checkBeforeBuying.map(item=><li key={item}>{item}</li>)}
             </ul>
           </div>
           <div className="rounded-xl border border-[#DBE9F0] bg-white p-6 sm:p-8">
-            <h3 className="font-serif text-2xl text-[#172231]">Questions specific to this design</h3>
+            <h3 className="font-serif text-2xl text-[#1A1715]">Questions specific to this design</h3>
             <div className="mt-4 divide-y divide-[#E1EBF0]">
               {studioNote.questions.map(q=><details key={q.question} className="py-3">
                 <summary className="cursor-pointer text-sm font-bold leading-7 text-[#283A4A]">{q.question}</summary>
@@ -125,9 +125,9 @@ export function ProductFunnel({product,upsells,crossSells}:{product:Product;upse
     <section className="border-y border-[#E6DED3] bg-[#F0F8FD]">
       <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
         <div className="grid gap-10 lg:grid-cols-[.35fr_.65fr] lg:gap-16">
-          <div><p className="dyasse-eyebrow">THE PROJECT NOTES</p><h2 className="mt-4 max-w-md font-serif text-[clamp(2.5rem,4vw,3.8rem)] leading-[1.1] tracking-[-.05em]">Everything you need<br/><em className="font-normal text-[#781D35]">to know.</em></h2></div>
-          <div className="border border-[#DDEAF2] bg-white p-7 sm:p-10">
-            <h3 className="font-serif text-[28px] text-[#172231]">About this pattern</h3>
+          <div><p className="dyasse-eyebrow">THE PROJECT NOTES</p><h2 className="mt-4 max-w-md font-serif text-[clamp(2.5rem,4vw,3.8rem)] leading-[1.1] tracking-[-.05em]">Everything you need<br/><em className="font-normal text-[#866534]">to know.</em></h2></div>
+          <div className="border border-[#E2DCD2] bg-white p-7 sm:p-10">
+            <h3 className="font-serif text-[28px] text-[#1A1715]">About this pattern</h3>
             <ProductDescription description={product.description}/>
           </div>
         </div>
@@ -136,9 +136,9 @@ export function ProductFunnel({product,upsells,crossSells}:{product:Product;upse
           <DetailList title="Materials & tools" items={product.materials}/>
           <DetailList title="What you’ll learn" items={product.what_you_will_learn}/>
         </div>:null}
-        <div className="mt-6 grid gap-6 border border-[#DDEAF2] bg-[#E8F5FC] p-7 sm:p-10 md:grid-cols-[1fr_auto] md:items-center">
+        <div className="mt-6 grid gap-6 border border-[#E2DCD2] bg-[#E8F5FC] p-7 sm:p-10 md:grid-cols-[1fr_auto] md:items-center">
           <div className="flex items-start gap-4"><BookOpen size={25} strokeWidth={1.4} className="mt-0.5 shrink-0 text-[#718772]"/>
-            <div><h3 className="font-serif text-[25px] text-[#172231]">Before you get started</h3>
+            <div><h3 className="font-serif text-[25px] text-[#1A1715]">Before you get started</h3>
               <p className="mt-3 max-w-2xl text-sm leading-7 text-[#64756B]">Check the listed materials, sizing and skill expectations before buying. Need help understanding how downloads work? Our FAQ explains the delivery process.</p>
             </div>
           </div>
@@ -155,7 +155,7 @@ export function ProductFunnel({product,upsells,crossSells}:{product:Product;upse
     </section>
     {related.length>0?<section className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24">
       <p className="dyasse-eyebrow">YOU MAY ALSO LIKE</p>
-      <h2 className="mt-4 font-serif text-[clamp(2.5rem,4vw,3.8rem)] leading-tight tracking-[-.045em]">More worth <em className="font-normal text-[#781D35]">making.</em></h2>
+      <h2 className="mt-4 font-serif text-[clamp(2.5rem,4vw,3.8rem)] leading-tight tracking-[-.045em]">More worth <em className="font-normal text-[#866534]">making.</em></h2>
       <div className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{related.map(p=><ProductCard key={p.id} product={p}/>)}</div>
     </section>:null}
   </div>

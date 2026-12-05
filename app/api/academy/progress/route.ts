@@ -13,7 +13,7 @@ export async function POST(req:NextRequest){
  const slug=String(form?.get('lesson_slug')||'')
  if(!isCraft(track)||!findLesson(track,slug))return NextResponse.json({error:'Invalid lesson'},{status:400})
  const access=await academyIdentity(track)
- if(!access.user)return NextResponse.redirect(new URL('/account/login?next='+encodeURIComponent('/academy/'+track),req.url),{status:303})
+ if(!access.user)return NextResponse.redirect(new URL('/academy/join?track='+track,req.url),{status:303})
  if(!access.verified)return NextResponse.redirect(new URL('/academy/register?track='+track,req.url),{status:303})
  const db=createServiceClient()
  const {error}=await db.from('academy_progress').upsert({user_id:access.user.id,track,lesson_slug:slug,completed_at:new Date().toISOString()},{onConflict:'user_id,track,lesson_slug'})
