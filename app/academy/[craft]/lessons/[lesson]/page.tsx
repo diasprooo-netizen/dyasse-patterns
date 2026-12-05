@@ -39,7 +39,7 @@ export default async function AcademyLessonPage({params}:Props){
  if(!l)notFound()
  const isPublic=isPublicAcademyLesson(craft,l.slug)
  const access=isPublic?{user:null,verified:false}:await academyIdentity(craft)
- if(!isPublic && !access.user)redirect('/account/login?next='+encodeURIComponent(lessonHref(craft,l.slug)))
+ if(!isPublic && !access.user)redirect('/academy/join?track='+craft)
  if(!isPublic && !access.verified)redirect('/academy/register?track='+craft)
  const done=(access.verified&&access.user)?await academyProgress(access.user.id,craft):new Set<string>()
  const lessons=academy[craft].lessons
@@ -69,7 +69,7 @@ export default async function AcademyLessonPage({params}:Props){
      {lessons.map((x,i)=>{const free=isPublicAcademyLesson(craft,x.slug);const open=isPublic?free:true
        return open?<Link key={x.slug} href={lessonHref(craft,x.slug)} aria-current={x.slug===l.slug?'page':undefined} className={'flex items-start gap-2 rounded-xl px-3 py-3 text-xs leading-5 transition '+(x.slug===l.slug?'bg-[#F4E6E4] font-bold text-[#844F60]':'text-[#6C6962] hover:bg-[#F8F5F0]')}>
         {done.has(x.slug)?<CheckCircle2 size={16} className="mt-0.5 shrink-0 text-[#63826E]"/>:<span className="w-4 shrink-0 text-center font-bold">{i+1}</span>}<span>{x.title}{free?' · Free':''}</span>
-       </Link>:<Link key={x.slug} href={'/academy/register?track='+craft} className="flex items-start gap-2 rounded-xl px-3 py-3 text-xs leading-5 text-[#81766B] hover:bg-[#F8F5F0]"><LockKeyhole size={14} className="mt-1 shrink-0"/><span>{x.title} · Member</span></Link>
+       </Link>:<Link key={x.slug} href={'/academy/join?track='+craft} className="flex items-start gap-2 rounded-xl px-3 py-3 text-xs leading-5 text-[#81766B] hover:bg-[#F8F5F0]"><LockKeyhole size={14} className="mt-1 shrink-0"/><span>{x.title} · Member</span></Link>
      })}
     </nav>
    </aside>
@@ -94,7 +94,7 @@ export default async function AcademyLessonPage({params}:Props){
      {!isPublic?<form action="/api/academy/progress" method="post" className="mt-7"><input type="hidden" name="track" value={craft}/><input type="hidden" name="lesson_slug" value={l.slug}/><button className="dyasse-button-primary" type="submit">{done.has(l.slug)?'Lesson completed — save again':'Mark this lesson complete'} <CheckCircle2 size={17}/></button></form>:<p className="mt-5 text-xs leading-6 text-[#756B62]">Free foundation lesson. No account or payment card is needed to read or practise this material.</p>}
     </section>
     {l.glossary.length>0?<section className="mt-12"><h2 className="font-serif text-3xl">Mini glossary</h2><dl className="mt-5 divide-y divide-[#E6DBD0] border-y border-[#E6DBD0]">{l.glossary.map(g=><div key={g.term} className="grid gap-2 py-4 sm:grid-cols-[170px_1fr]"><dt className="text-sm font-bold text-[#83576C]">{g.term}</dt><dd className="text-sm leading-7 text-[#6D665F]">{g.meaning}</dd></div>)}</dl></section>:null}
-    {isPublic?<section className="mt-14 rounded-[24px] border border-[#D9D5C8] bg-[#EDF2EA] p-8"><p className="text-xs font-bold uppercase tracking-[.13em] text-[#527260]">FREE ACADEMY FOUNDATION</p><h2 className="mt-4 font-serif text-3xl">Continue your learning path.</h2><p className="mt-4 text-sm leading-8 text-[#607064]">The first three lessons in each course are always public and free. Further lessons require a Dyasse member account and an optional secure verification process when available. The course itself has no fee or subscription.</p><Link className="dyasse-button-primary mt-6" href={'/academy/'+craft}>See the full course syllabus <ArrowRight size={17}/></Link></section>:null}
+    {isPublic?<section className="mt-14 rounded-[24px] border border-[#D9D5C8] bg-[#EDF2EA] p-8"><p className="text-xs font-bold uppercase tracking-[.13em] text-[#527260]">FREE ACADEMY FOUNDATION</p><h2 className="mt-4 font-serif text-3xl">Continue your learning path.</h2><p className="mt-4 text-sm leading-8 text-[#607064]">The first three lessons in each course are always public and free. Further lessons are free with an email-confirmed member account. No payment card or recurring subscription is required.</p><Link className="dyasse-button-primary mt-6" href={'/academy/join?track='+craft}>Unlock the rest free by email <ArrowRight size={17}/></Link></section>:null}
     <nav aria-label="Lesson navigation" className="mt-14 flex flex-wrap justify-between gap-4 border-t border-[#E0D7CD] pt-8">
      {prev?<Link className="inline-flex items-center gap-2 text-sm font-bold text-[#8B546A]" href={lessonHref(craft,prev.slug)}><ArrowLeft size={17}/> Previous lesson</Link>:<Link href={'/academy/'+craft} className="text-sm font-bold text-[#8B546A]">Back to syllabus</Link>}
      {next&&(!isPublic||isPublicAcademyLesson(craft,next.slug))?<Link className="inline-flex items-center gap-2 text-sm font-bold text-[#8B546A]" href={lessonHref(craft,next.slug)}>Next lesson <ArrowRight size={17}/></Link>:<Link href={'/academy/'+craft} className="inline-flex items-center gap-2 text-sm font-bold text-[#8B546A]">Course syllabus <BookOpen size={17}/></Link>}
