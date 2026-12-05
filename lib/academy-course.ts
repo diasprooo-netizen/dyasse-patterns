@@ -1,0 +1,182 @@
+export type Craft = 'crochet' | 'knitting'
+export type Level = 'Foundation' | 'Building confidence' | 'Advanced techniques'
+export type DiagramKind = 'materials'|'chain'|'single'|'double'|'rounds'|'increase'|'granny'|'gauge'|'knit'|'purl'|'rib'|'cable'|'lace'|'finish'
+
+export type AcademyLesson = {
+ slug:string
+ title:string
+ level:Level
+ summary:string
+ objective:string
+ diagram:DiagramKind
+ steps:string[]
+ check:string
+ troubleshoot:string
+ practice:string
+ glossary:{term:string;meaning:string}[]
+}
+export type AcademyTrack = {label:string;subtitle:string;description:string;accent:string;lessons:AcademyLesson[]}
+const foundation:Level='Foundation'
+const building:Level='Building confidence'
+const advanced:Level='Advanced techniques'
+
+export const academy:Record<Craft,AcademyTrack> = {
+ crochet:{
+  label:'Crochet Masterclass',
+  subtitle:'From your first chain to original crochet projects',
+  description:'A structured course in US crochet terminology, shaping, gauge, joining and reading patterns. Practice on small swatches before attempting finished accessories.',
+  accent:'#7E4459',
+  lessons:[
+   {slug:'tools-and-yarn',title:'Get to know your yarn and hook',level:foundation,diagram:'materials',summary:'Choose a comfortable first hook, understand yarn labels and make a tiny practice plan.',objective:'Identify yarn weight, hook size, working yarn and tail before starting.',
+    steps:['Choose a smooth, light-coloured, medium-weight practice yarn so you can see each loop clearly; avoid fuzzy yarn for your first stitches.','Read the yarn label for suggested hook size and fibre care. The label is a starting point, not a guarantee of matching gauge.','Hold the hook with a relaxed pencil or knife-style grip. Either grip is fine if you can turn the hook without wrist pain.','Find the working yarn (the strand attached to the ball) and the short tail. Keep the working yarn feeding freely.','Practise wrapping yarn over the hook with a controlled, gentle movement. Avoid pulling the loop tight against the shaft.','Learn the difference between stitch height, tension and gauge before starting a project; consistent loops matter more than speed.'],
+    check:'You can identify the working yarn, a hook size marking and the V-shaped top of a stitch.',
+    troubleshoot:'If loops snag, relax the tension and check that the hook size suits the yarn. If hand pain persists, rest and change grip.',
+    practice:'Prepare a small learning kit: hook, smooth yarn, scissors, tapestry needle and removable stitch marker.',
+    glossary:[{term:'Working yarn',meaning:'Strand connected to the ball.'},{term:'Gauge',meaning:'Stitches and rows made in a measured area.'}]},
+   {slug:'slip-knot-and-chain',title:'Slip knot and foundation chain',level:foundation,diagram:'chain',summary:'Make the adjustable starting knot and a consistent row of chains.',objective:'Crochet a 20-chain practice foundation without accidentally counting the loop on your hook.',
+    steps:['Form a loop with the yarn tail crossing over the working strand. Draw a new loop of the working yarn through it.','Place the adjustable slip knot on the hook; tighten it gently, leaving room for the hook to turn.','Yarn over from back to front, then draw the yarn-over through the loop already on the hook. That produces one chain.','Repeat: yarn over, pull through the loop. Each completed movement adds one new chain.','Count the V-shaped chain links, excluding the active loop on the hook and the initial slip knot.','Make 20 chains, turn them over, and find the upper V and lower bump of each chain.','Undo and try again with slightly looser, even loops. Chains that are too tight distort the first row.'],
+    check:'You can count exactly 20 chains and recognize the active loop as separate from them.',
+    troubleshoot:'A twisted or uneven foundation is common. Work slowly; move each new loop to the thicker shaft of the hook before completing it.',
+    practice:'Make two 20-chain samples: one comfortably loose, one too tight. Compare how easily a hook fits into each link.',
+    glossary:[{term:'ch',meaning:'Chain in US patterns.'},{term:'Yarn over',meaning:'Wrap the working yarn over the hook before pulling through.'}]},
+   {slug:'single-crochet-rows',title:'Single crochet and turning a row',level:foundation,diagram:'single',summary:'Learn the stitch you will use in many bags, amigurumi shapes and small accessories.',objective:'Complete a flat swatch with 10 single crochet stitches per row using US terms.',
+    steps:['Make 11 chains. Insert the hook into the second chain from the hook, not the active loop.','Yarn over and draw up a loop: two loops now sit on the hook.','Yarn over and pull through both loops. You have made one single crochet (sc).','Work one sc into each remaining foundation chain: the first row has 10 stitches.','Chain one to turn the fabric, then turn the work. In this exercise the turning chain does not count as a stitch.','Insert into both top loops of the first actual stitch and make 10 sc for the next row.','Count each row before turning. Keep edges straight by locating the first and last stitch.'],
+    check:'Your practice swatch has 10 stitches on every completed row and no surprise increases at the edges.',
+    troubleshoot:'Accidental extra stitches come from working into the turning chain; missing stitches come from skipping the last top V.',
+    practice:'Work five rows of 10 sc. Mark the first stitch of each row until you can identify it reliably.',
+    glossary:[{term:'sc',meaning:'Single crochet in US terminology; double crochet in UK terminology.'},{term:'Turning chain',meaning:'Chains added to position the yarn for the next row.'}]},
+   {slug:'half-double-and-double',title:'Half double crochet and double crochet',level:building,diagram:'double',summary:'Compare stitch height, yarn-over counts and the order of pulling through loops.',objective:'Produce a small sampler with hdc and dc and understand why they have different heights.',
+    steps:['For US half double crochet (hdc), yarn over, insert the hook, yarn over and draw up a loop: three loops on the hook.','Yarn over and pull through all three loops to finish the hdc.','For US double crochet (dc), yarn over before inserting the hook; draw up a loop to make three loops.','Yarn over, pull through the first two loops, yarn over again and pull through the remaining two.','Work two small swatches following separately written instructions. Do not interchange US and UK stitch abbreviations.','Compare the height and drape of the two samples; a taller stitch may make a more open fabric at the same tension.'],
+    check:'You can identify the moment when hdc pulls through three loops and dc pulls through two loops twice.',
+    troubleshoot:'If your dc looks like sc, check that you yarn over before insertion and complete two separate pull-throughs.',
+    practice:'Make six hdc stitches and six dc stitches as separate practice rows, counting each top V.',
+    glossary:[{term:'hdc',meaning:'Half double crochet (US).'},{term:'dc',meaning:'Double crochet (US); called treble in UK terms.'}]},
+   {slug:'reading-crochet-patterns',title:'Read written instructions and stitch counts',level:building,diagram:'gauge',summary:'Decode repeats, brackets, row numbers and common crochet abbreviations.',objective:'Translate a small US-stitch repeat into an accurate counted sample.',
+    steps:['Read the pattern title, gauge, hook, yarn and terminology convention before the first abbreviation.','Identify the starting chain and note whether the turning chain counts as a stitch in that specific pattern.','Read an instruction such as (sc, inc) x 3: repeat one sc then one increase three times.','An increase typically means two stitches worked into the same stitch, but follow the pattern glossary.','If a row starts with 6 stitches and you work (sc, inc) x 3 across all six, it ends with 9 stitches.','Use a marker for the beginning of a round and compare your counted result with the pattern’s stated stitch count.','Mark completed rows and make a note of any deviations before continuing.'],
+    check:'You can explain why the six-stitch repeat exercise produces nine stitches, not six.',
+    troubleshoot:'If counts differ, unravel only to the most recent verified row and recount each repeat before making a correction.',
+    practice:'Write out the actions for (2 sc, inc) x 3 and determine the resulting total from a nine-stitch starting round.',
+    glossary:[{term:'inc',meaning:'Increase, usually two stitches in one location.'},{term:'rep',meaning:'Repeat the indicated sequence.'}]},
+   {slug:'rounds-and-magic-ring',title:'Work in the round and use a magic ring',level:building,diagram:'rounds',summary:'Understand joined versus spiral rounds and when to mark the starting stitch.',objective:'Make a flat circular sample and distinguish the beginning of each round.',
+    steps:['Make an adjustable magic ring by winding yarn into a loop and drawing the working yarn up through it.','Work six US sc into the ring, keeping the ring open while you count.','Pull the yarn tail to close the centre, but do not cut it until the pattern tells you how to secure it.','Place a removable marker into the first stitch of the round.','For a continuous spiral, begin the next stitch without joining; move the marker up each round.','For a joined round, follow the pattern’s slip-stitch and chain directions instead; joining rules vary by pattern.','Increase evenly only where instructed, checking that the fabric lies flat rather than cups.'],
+    check:'You can tell the difference between a spiral and a joined round and identify the marker’s purpose.',
+    troubleshoot:'A hole in the centre may come from an unsecured ring; do not rely on one loose tail to keep a toy closed.',
+    practice:'Crochet a ring of six sc, then six increases in the next round for a 12-stitch practice circle.',
+    glossary:[{term:'MR',meaning:'Magic ring, an adjustable starting loop.'},{term:'sl st',meaning:'Slip stitch, often used to join rounds.'}]},
+   {slug:'shaping-increases-decreases',title:'Shape with increases and decreases',level:building,diagram:'increase',summary:'Increase width carefully and use decreases to create curves and rounded forms.',objective:'Understand the stitch-count mathematics behind simple shaping.',
+    steps:['For an sc increase, work two sc into one base stitch: one base stitch yields two finished stitches.','For a standard sc decrease, insert and pull up a loop in the next stitch, then in the following stitch, and pull through all loops as directed.','A two-stitch decrease changes two base stitches into one finished stitch, reducing the total by one.','From a 12-stitch round, (sc, inc) x 6 gives 18 stitches; verify both the consumed and produced counts.','From an 18-stitch round, (sc, dec) x 6 returns 12 stitches, provided each decrease consumes two stitches.','Place shaping symmetrically where the pattern instructs; shifting decreases changes the finished silhouette.'],
+    check:'You can predict and check 12 → 18 → 12 stitches in the sample shaping sequence.',
+    troubleshoot:'If a rounded piece develops uneven corners, inspect increase spacing and correct the count before adding more rounds.',
+    practice:'Make a small rounded cup from a six-stitch ring by practising two increase rounds, then a matching decrease round.',
+    glossary:[{term:'dec',meaning:'Decrease by combining stitches.'},{term:'Stitch count',meaning:'The number of finished stitches after an instruction.'}]},
+   {slug:'texture-loops-and-colour',title:'Front/back loops, texture and colour',level:advanced,diagram:'single',summary:'Understand how working only through one loop changes the fabric and how to plan a clean colour change.',objective:'Recognise FLO and BLO and change yarn without leaving unsecured tails.',
+    steps:['Identify the front and back loops of the V-shaped top of a crochet stitch.','For BLO, enter the back loop only, leaving the front loop unworked; the fabric may show a horizontal ridge.','For FLO, enter only the front loop. Compare both effects on a small swatch.','At a planned colour transition, complete the final pull-through of the previous stitch using the new colour if the pattern specifies this technique.','Keep unused yarn secure but not so tight that it distorts the fabric; cut and weave ends according to the project.','Check both sides for colour floats, gaps and loose tails before continuing with the next section.'],
+    check:'You can show a BLO ridge, a FLO sample and a secure yarn tail.',
+    troubleshoot:'If a colour junction leaves a large gap, check the tension at the transition rather than pulling the fabric out of shape.',
+    practice:'Crochet eight rows, alternating normal sc rows with BLO rows; add a controlled colour change halfway.',
+    glossary:[{term:'BLO',meaning:'Back loop only.'},{term:'FLO',meaning:'Front loop only.'}]},
+   {slug:'granny-square-and-joining',title:'Motifs, granny squares and neat joining',level:advanced,diagram:'granny',summary:'Read a basic corner repeat and practise connecting separate crocheted motifs.',objective:'Construct two consistent small motifs and join them without pulling one out of shape.',
+    steps:['Start with a ring and make your first round of groups according to the chosen square instructions.','In a typical basic square, three-dc clusters form sides and chain spaces define corners; exact stitch placement varies by motif.','Identify each corner space before completing another round so the square remains balanced.','Make a second identical motif with the same yarn and hook, counting the clusters on each edge.','Align motifs with their right sides in the required direction before joining.','Practise a sewn join or slip-stitch join on a sample, keeping tension even along the edge.','Inspect the joined piece laid flat; if it puckers, adjust the joining tension.'],
+    check:'Your two sample motifs have matching side counts and sit flat after joining.',
+    troubleshoot:'Rounded rather than square motifs often lack correctly placed or counted corners.',
+    practice:'Work two small motifs, note each corner count and join one matching edge.',
+    glossary:[{term:'Cluster',meaning:'A group of stitches worked together or into the same space, as defined by the pattern.'},{term:'Motif',meaning:'A separately crocheted shape intended to be used alone or joined.'}]},
+   {slug:'gauge-size-and-blocking',title:'Gauge, measurements and blocking',level:advanced,diagram:'gauge',summary:'Learn why the same pattern can produce different measurements with different yarn and tension.',objective:'Measure a swatch and adjust a project using verified calculations rather than assumptions.',
+    steps:['Follow the stitch pattern, yarn, hook and swatch instructions given by the actual project.','Make a sample larger than the measured gauge area so edge stitches do not skew your count.','Lay it flat without stretching; count stitches and rows over the exact distance specified.','If the pattern expects 20 stitches in 10 cm and your swatch has 22, your fabric is tighter at that yarn/hook combination.','Follow the pattern’s adjustment advice, try a new hook size if appropriate, and measure a new swatch.','Block only in a way suitable for the fibre and specific pattern; test heat and water treatment carefully.','For baby footwear and fitted accessories, check actual finished dimensions rather than trusting only an age or general size label.'],
+    check:'You can explain why 22 stitches in 10 cm generally makes a narrower fabric than 20 stitches at the same stitch count.',
+    troubleshoot:'Do not force a too-small swatch to a target size by stretching; remake and remeasure if your tension varies.',
+    practice:'Make two samples using two hook sizes and record stitches/10 cm, rows/10 cm and fabric feel.',
+    glossary:[{term:'Blocking',meaning:'Finishing a piece using a fibre-appropriate method to settle its dimensions.'},{term:'Swatch',meaning:'A small sample used to test stitch pattern and gauge.'}]},
+   {slug:'finishing-and-pattern-design',title:'Finishing, assembly and drafting a pattern',level:advanced,diagram:'finish',summary:'Plan a small original accessory and document reliable instructions for another maker.',objective:'Produce a repeatable mini-pattern with clear counts, materials and construction steps.',
+    steps:['Sketch the desired finished silhouette and identify which parts are worked flat, in rounds or joined.','Choose materials for a trial sample; record yarn, hook, stitch abbreviation convention and approximate dimensions.','Write each round or row and its finished stitch count while you work rather than reconstructing instructions from memory.','Photograph stages that are hard to visualise, especially joins, placement, increases and decreases.','Make a second test sample from the written directions to find missing steps or ambiguous terminology.','Check symmetry, seam placement, tail security and safety notes appropriate to the intended use.','Publish only measurements and claims that you measured or independently verified.'],
+    check:'Another person can follow your mini-pattern without guessing where to turn, join or place stitch markers.',
+    troubleshoot:'A design working once does not prove a pattern repeatable; document corrections and retest.',
+    practice:'Create a 10–15 cm sample accessory, write a complete materials list and test your own instructions from the beginning.',
+    glossary:[{term:'Pattern repeat',meaning:'A sequence of instructions repeated a defined number of times.'},{term:'Pattern test',meaning:'Following written instructions to check clarity, counts and construction.'}]},
+  ]
+ },
+ knitting:{
+  label:'Knitting Masterclass',
+  subtitle:'Build a confident fabric, then explore cables, lace and design',
+  description:'Learn flat knitting, knit/purl structure, clean edges, reading charts, shaping and finishing. Each technique is practised before moving into more complex work.',
+  accent:'#456C63',
+  lessons:[
+   {slug:'needles-yarn-and-tension',title:'Needles, yarn and hand position',level:foundation,diagram:'materials',summary:'Understand needle size, yarn labels, working yarn and comfortable tension.',objective:'Prepare a beginner knitting kit and recognise the leading and trailing leg of a stitch.',
+    steps:['Choose smooth medium-weight yarn in a light colour and knitting needles compatible with its label recommendation.','Inspect both needle tips for snags and make sure they suit the yarn; circular needles can also be used to knit flat.','Identify the working yarn and free tail before casting on.','Practise holding needles with a relaxed grip so stitches slide without falling off the tips.','Observe the leading leg of a stitch; how stitches sit on the needle affects how you insert the needle.','Keep a small written record of yarn, needle size and approximate tension for every practice swatch.'],
+    check:'You can tell the working yarn from the cast-on tail and identify the first live stitch.',
+    troubleshoot:'If yarn squeaks or stitches cannot move, your grip or tension may be too tight; reduce force and try a comfortable needle.',
+    practice:'Collect a pair of needles, smooth practice yarn, tapestry needle, scissors and stitch markers.',
+    glossary:[{term:'Live stitch',meaning:'A loop held on a needle awaiting the next action.'},{term:'Needle size',meaning:'The diameter of the needle, commonly shown in millimetres.'}]},
+   {slug:'cast-on-basics',title:'Cast on an even row of stitches',level:foundation,diagram:'knit',summary:'Build an initial row without making the edge too tight.',objective:'Cast on 20 stitches and be able to count them correctly.',
+    steps:['Make a slip knot and place it on the needle; for this beginner exercise count it as the first stitch.','Choose the knitted cast-on method: insert the other needle through the stitch, knit a new loop and place it onto the holding needle.','Repeat the method until you have 20 stitches in total.','Slide stitches gently along the needle; they must be secure without being squeezed together.','Count each live loop, not the bumps along the cast-on edge.','Notice whether any loops have been twisted around the needle and correct them before continuing.'],
+    check:'You have 20 live loops and can move them along the needle without pulling them excessively tight.',
+    troubleshoot:'When cast-on stitches are too tight, use less tension or a more elastic method appropriate to your final project.',
+    practice:'Cast on 20 stitches, remove the work and repeat twice to practise consistency.',
+    glossary:[{term:'CO',meaning:'Cast on.'},{term:'Long-tail cast-on',meaning:'A different cast-on using both tail and working yarn; learn it after mastering an initial method.'}]},
+   {slug:'knit-stitch-garter',title:'The knit stitch and garter fabric',level:foundation,diagram:'knit',summary:'Work rows of knit stitches and learn to keep edges straight.',objective:'Knit a swatch that stays 20 stitches wide for eight rows.',
+    steps:['Hold the needle with live stitches in the left hand (for standard right-handed English-style knitting).','Insert the right needle through the front of the first stitch from left to right.','Wrap the working yarn around the right needle, then pull a new loop through the original stitch.','Let the old stitch slip off the left needle, keeping the new stitch on the right needle.','Repeat to the end of the row, turn the work and knit the next row.','Count your stitches after each row; knitting every row produces garter stitch in flat knitting.'],
+    check:'Your fabric shows garter ridges and still has 20 live stitches.',
+    troubleshoot:'An extra stitch at the edge can occur when the first stitch’s two legs are mistaken for two separate stitches.',
+    practice:'Knit eight rows and use a ruler to inspect edge straightness and row height.',
+    glossary:[{term:'K',meaning:'Knit stitch.'},{term:'Garter stitch',meaning:'In flat knitting, fabric made by knitting every row.'}]},
+   {slug:'purl-stitch-stockinette',title:'Purl stitch and stockinette',level:foundation,diagram:'purl',summary:'Learn the reverse-facing companion to the knit stitch and understand curling edges.',objective:'Complete a swatch with knit rows on the right side and purl rows on the wrong side.',
+    steps:['Bring the working yarn to the front of the work for a standard purl stitch.','Insert the right needle into the front of the next stitch from right to left.','Wrap the working yarn around the right needle in the required direction for the chosen knitting style.','Draw the loop through and slip the old stitch off the left needle.','In flat stockinette, knit the right-side rows and purl the wrong-side rows.','Observe the smooth V texture on the knit side and horizontal bumps on the purl side.','Notice that stockinette fabric often curls at its edges; add an appropriate border in actual projects.'],
+    check:'You can distinguish the right and wrong sides of stockinette fabric and explain why curling is common.',
+    troubleshoot:'If stitches look twisted, inspect how you insert your needle and how loops are mounted.',
+    practice:'Create a 20-stitch swatch with 4 rows of garter border, 8 stockinette rows and 4 garter rows.',
+    glossary:[{term:'P',meaning:'Purl stitch.'},{term:'RS / WS',meaning:'Right side / wrong side of the fabric.'}]},
+   {slug:'ribbing-and-seed',title:'Ribbing and seed stitch textures',level:building,diagram:'rib',summary:'Combine knit and purl to create stretchy or pebbled fabric.',objective:'Work two visibly different small swatches using the same yarn.',
+    steps:['For 1×1 ribbing with an even stitch count, alternate knit one and purl one across the row.','Move the yarn between front and back between stitch types without accidentally bringing it over the needle.','On subsequent rows, knit the knit columns and purl the purl columns as they appear.','Seed stitch alternates knit and purl so each stitch sits above the opposite type on the next row.','Compare how ribbing contracts sideways while seed stitch produces a more all-over textured surface.','Keep track of the working yarn position at every transition to avoid unintended yarn-over holes.'],
+    check:'You can identify the vertical knit columns in ribbing and the alternating texture in seed stitch.',
+    troubleshoot:'Random holes between stitches usually mean you crossed the working yarn over the needle during a switch.',
+    practice:'Knit 12 rows of 1×1 ribbing and 12 rows of seed stitch on two small samples.',
+    glossary:[{term:'K1, P1',meaning:'Knit one stitch, then purl one stitch.'},{term:'Seed stitch',meaning:'A knit/purl texture that alternates stitch types across rows.'}]},
+   {slug:'binding-off-and-edges',title:'Bind off and finish clean edges',level:building,diagram:'finish',summary:'Close live stitches securely and practise a neat finish.',objective:'Bind off without making the top edge too tight.',
+    steps:['Knit the first two stitches onto the right needle.','Lift the first knitted stitch over the second and off the needle, leaving one stitch.','Knit another stitch and pass the older stitch over it; repeat across the row.','Cut the yarn with enough length to secure the last loop and weave in the end.','Check that the bound-off edge does not constrict a garment opening.','For a project needing stretch, review a more elastic bind-off method suited to the fabric before starting the final edge.'],
+    check:'Your live stitches are secured and the finished edge is not tighter than the knitted fabric.',
+    troubleshoot:'If the bind-off is too tight, undo it and use a looser tension or a suitable larger needle.',
+    practice:'Bind off a garter sample and compare its top edge stretch with the cast-on edge.',
+    glossary:[{term:'BO',meaning:'Bind off, sometimes called cast off.'},{term:'Weave in',meaning:'Secure and hide a yarn tail within fabric on the wrong side.'}]},
+   {slug:'reading-charts-and-gauge',title:'Read knitting patterns and gauge charts',level:building,diagram:'gauge',summary:'Decode row instructions, knit/purl abbreviations and gauge requirements.',objective:'Read a simple repeat and measure a reference swatch accurately.',
+    steps:['Check the pattern’s terminology, stitch gauge, needle size, yarn, finished measurements and size instructions.','Read every abbreviation in the specific pattern glossary before casting on.','In most flat knitting charts, right-side rows are read from right to left and wrong-side rows from left to right, but always follow the chart key.','Track the row number and any repeats using a marker or tally sheet.','Knit a gauge sample larger than the measurement area, then count stitches and rows across the required distance.','If the intended gauge is 18 stitches/10 cm and yours is 20, your fabric will usually be narrower for the same stitch count.','Change needle size or yarn choice only as appropriate, then measure a fresh swatch.'],
+    check:'You can explain how a row-by-row pattern differs from a chart and how to interpret measured gauge.',
+    troubleshoot:'Do not assume a generic chart symbol has the same meaning in every pattern; read the supplied legend.',
+    practice:'Write and knit a 10-stitch, 8-row sequence; chart its knit/purl positions and compare with the fabric.',
+    glossary:[{term:'Gauge',meaning:'Stitches and rows per unit length.'},{term:'Chart key',meaning:'Legend that defines symbols used in a knitted chart.'}]},
+   {slug:'increases-and-decreases',title:'Shape knitted fabric with increases and decreases',level:building,diagram:'increase',summary:'Use basic shaping operations and understand the change in live-stitch count.',objective:'Work a small symmetrical sample with a documented count.',
+    steps:['A common knit-two-together decrease (k2tog) works two live stitches as one, reducing the total by one.','An ssk decrease slips two stitches knitwise one at a time, then knits them together through the back, also reducing the total by one.','Different decreases lean in different directions; the pattern chooses which is suitable for its shape.','A make-one increase (M1) lifts the bar between stitches and knits into it as directed to create an additional stitch.','From a 20-stitch row, one increase on each side gives 22 stitches; two separate decreases return it to 20.','Place markers beside shaped areas and count the full row after completing the operations.'],
+    check:'You can calculate 20 → 22 → 20 stitches and identify the instructions that change the total.',
+    troubleshoot:'Small holes near shaping can come from an incorrectly oriented M1; check the exact front/back-loop variant.',
+    practice:'Knit a small swatch that adds one stitch near each edge, then reduces one stitch near each edge.',
+    glossary:[{term:'K2tog',meaning:'Knit two stitches together.'},{term:'SSK',meaning:'Slip, slip, knit decrease.'}]},
+   {slug:'intro-to-cable-knitting',title:'Cable knitting and stitch crossings',level:advanced,diagram:'cable',summary:'Cross groups of stitches to create braided or rope-like fabric.',objective:'Read a small cable instruction and understand the difference between holding stitches to front and back.',
+    steps:['Work a small flat stockinette sample bordered with garter or seed stitch so the cable panel is easy to see.','Read the cable shorthand and number of stitches involved; a four-stitch cable often crosses two stitches over two.','Transfer the required stitches to a cable needle and hold them to the front or back exactly as the pattern says.','Knit the next group of stitches from the working needle, then knit the held group.','Continue the stated non-crossing rows before repeating the next cable crossing.','Observe how crossing direction and spacing create the cable appearance.','Count live stitches after each cable row; a cable crossing rearranges stitches but should not change the stitch total.'],
+    check:'You can explain why a four-stitch cable crossing still leaves four live stitches.',
+    troubleshoot:'A cable leaning in the wrong direction may mean you held the stitches to the opposite side; inspect the chart key.',
+    practice:'Work a four-stitch cable panel with plain rows between crossings, noting every crossing row.',
+    glossary:[{term:'Cable needle',meaning:'Tool used to hold live stitches temporarily during a crossing.'},{term:'C4F / C4B',meaning:'Common shorthand for four-stitch cable held to front/back; check pattern definitions.'}]},
+   {slug:'lace-and-yarn-overs',title:'Yarn overs and lace stitch control',level:advanced,diagram:'lace',summary:'Create planned openwork while keeping stitch counts balanced.',objective:'Distinguish intentional lace holes from accidental yarn overs.',
+    steps:['A yarn over (yo) brings yarn around the needle to create an intentional extra live stitch and a hole.','Pairing a yarn over with a one-stitch decrease keeps the total unchanged, when specified in the pattern.','Before beginning a lace repeat, mark its boundaries and check the number of stitches it consumes.','Read the chart on the correct side and identify all right-side and wrong-side rows.','After each pattern row, count stitches: a missing yo or decrease shifts the following motif.','Practise correcting a missed yarn over on a small sample before attempting a large lace project.'],
+    check:'You can explain how one yo (+1) and one k2tog (−1) yield no net stitch-count change.',
+    troubleshoot:'If holes appear in random positions, check yarn movement between knit/purl operations.',
+    practice:'Knit a swatch with the repeat yo, k2tog over pairs of stitches, then work a plain return row.',
+    glossary:[{term:'YO',meaning:'Yarn over, an intentional increase that often creates a hole.'},{term:'Lace repeat',meaning:'A repeating pattern combining openings and shaping.'}]},
+   {slug:'circular-knitting',title:'Circular knitting, markers and joins',level:advanced,diagram:'knit',summary:'Understand working in continuous rounds without twisting the cast-on edge.',objective:'Plan a tubular sample and recognise the difference between knitting flat and in the round.',
+    steps:['Use circular needles or double-pointed needles suited to the intended circumference and gauge.','Cast on the instructed stitch count and spread stitches around the cable.','Before joining, check that the cast-on edge points consistently inward and has not twisted.','Place a marker at the beginning of the round and join using the method specified by the project.','In the round, knitting every round makes stockinette; this differs from flat stockinette, which alternates knit and purl rows.','Count the first complete round carefully; avoid treating the marker itself as a stitch.','When shaping in rounds, follow a pattern for a hat or sleeve rather than transferring flat shaping counts without adjustment.'],
+    check:'You can tell whether a round is twisted and explain why knit-all-rounds produces stockinette.',
+    troubleshoot:'A twisted joined round cannot normally be fixed by tugging after several rounds; undo and rejoin correctly.',
+    practice:'Make a small tubular sample following the needle and circumference instructions for your practice yarn.',
+    glossary:[{term:'BOR',meaning:'Beginning of round.'},{term:'DPN',meaning:'Double-pointed needle.'}]},
+   {slug:'finishing-and-original-design',title:'Finishing and writing reliable knit directions',level:advanced,diagram:'finish',summary:'Plan original dimensions, document repeats and test the finished pattern.',objective:'Write a small knitting project others can reproduce from complete instructions.',
+    steps:['Choose a small project such as a scarf panel, textured sleeve sample or simple headband.','Decide its intended dimensions and measure gauge with the actual yarn and stitch pattern.','Calculate starting stitches from the measured gauge and desired width, then verify with a trial swatch.','Write each cast-on, row repeat, shaping operation, bind-off and seam with the total stitch count.','Document how the right and wrong sides are identified and which chart convention is used.','Finish with correct blocking and weave in ends according to the fibre’s care requirements.','Test the written directions from the beginning on a second sample, correcting any unclear counts or abbreviations.'],
+    check:'The written mini-pattern contains yarn, needle, gauge, counts, row repeats and accurate finishing steps.',
+    troubleshoot:'Do not label dimensions “tested” until they have been measured on a finished sample.',
+    practice:'Draft a small scarf-panel pattern, then make it again strictly from your writing and annotate the corrections.',
+    glossary:[{term:'Repeat row',meaning:'A row or set of rows worked again as instructed.'},{term:'Test knit',meaning:'Following instructions to verify clarity, counts and results.'}]},
+  ]
+ }
+}
+export const crafts=Object.keys(academy) as Craft[]
+export function isCraft(value:string): value is Craft {return value==='crochet'||value==='knitting'}
+export function findLesson(craft:Craft,slug:string){return academy[craft].lessons.find(l=>l.slug===slug)}
+export function lessonHref(craft:Craft,slug:string){return '/academy/'+craft+'/lessons/'+slug}
