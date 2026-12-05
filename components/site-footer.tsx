@@ -22,6 +22,9 @@ const help=[
  {label:'Privacy policy',href:'/privacy'},
 ]
 const guides=[
+ {label:'Free Crochet & Knitting Academy',href:'/academy'},
+ {label:'Crochet Academy course',href:'/academy/crochet'},
+ {label:'Knitting Academy course',href:'/academy/knitting'},
  {label:'All pattern guides',href:'/guides'},
  {label:'Read knitting pattern PDFs',href:'/guides/knitting-patterns-for-beginners'},
  {label:'Read crochet patterns',href:'/guides/crochet-patterns-for-beginners'},
@@ -30,12 +33,12 @@ const guides=[
  {label:'Crochet baby shoe sizing',href:'/guides/crochet-baby-shoes-sizing'},
 ]
 export function SiteFooter(){
- return <footer className="border-t border-[#DFECF4] bg-[#F5FAFD] text-[#172231]">
+ return <footer className="border-t border-[#E7DCD0] bg-[#F5F0E8] text-[#27332D]">
   <div className="mx-auto max-w-7xl px-5 pt-14 sm:px-8">
    <div className="grid gap-10 border-b border-[#DCEAF2] pb-12 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_1fr]">
     <div>
       <BrandMark/>
-      <p className="mt-5 max-w-xs text-[13px] leading-7 text-[#586B7A]">Crochet PDF patterns for keychains, bags, baby booties and accessories, with free crochet and knitting instruction guides.</p>
+      <p className="mt-5 max-w-xs text-[13px] leading-7 text-[#586B7A]">Crochet PDF patterns for keychains, bags, baby booties and accessories, with detailed maker guides and two structured free Academy courses.</p>
       <p className="mt-4 inline-flex items-center gap-2 text-xs font-medium text-[#526677]"><FileText size={16}/> Digital patterns, not physical items</p>
       <a href="https://www.pinterest.com/TopStor/" target="_blank" rel="noopener noreferrer"
         className="mt-5 flex w-fit items-center gap-2 text-xs font-bold text-[#781D35] underline-offset-4 hover:underline">
