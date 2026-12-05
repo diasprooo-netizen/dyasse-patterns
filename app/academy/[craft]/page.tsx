@@ -11,7 +11,17 @@ export function generateStaticParams(){return [{craft:'crochet'},{craft:'knittin
 export async function generateMetadata({params}:Props):Promise<Metadata>{
  if(!isCraft(params.craft))return {}
  const c=academy[params.craft]
- return {title:{absolute:c.label+' — Free Guided Lessons | Dyasse Shop'},description:c.description+' Register to enter the free lessons; secure card verification required.',alternates:{canonical:'/academy/'+params.craft}}
+ const title=c.label+' — Free Guided Lessons | Dyasse Shop'
+ const description=c.description+' Explore the free syllabus; full member lessons require verified registration.'
+ const image=params.craft==='crochet'?'https://ouvdzdhpinteofjyccfe.supabase.co/storage/v1/object/public/dyasse-product-images/product-catalog/crochet-rose-bag-pattern-3d-floral-clutch-with-gold-o-ring-handles-pdf/73d521170fa9cf2f52af202f.jpg':'https://ouvdzdhpinteofjyccfe.supabase.co/storage/v1/object/public/dyasse-product-images/product-catalog/ribbed-knit-hat-pattern-pdf-beginner-adult-folded-brim-beanie/7d500fb42ff48e66255f8549.jpg'
+ return {
+  title:{absolute:title},
+  description,
+  alternates:{canonical:'/academy/'+params.craft},
+  openGraph:{type:'website',title,description,url:'/academy/'+params.craft,siteName:'Dyasse Shop',
+    images:[{url:image,alt:'A published Dyasse Shop '+params.craft+' pattern cover, shown as a craft example'}]},
+  twitter:{card:'summary_large_image',title,description,images:[image]},
+ }
 }
 export default async function AcademyTrackPage({params}:Props){
  if(!isCraft(params.craft))notFound()
