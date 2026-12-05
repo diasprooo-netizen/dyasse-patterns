@@ -13,7 +13,7 @@ export type GuideEvidence = {
 export const guideEvidence: Record<string, GuideEvidence> = {
   "crochet-patterns-for-beginners": {
     "published": "2026-10-24",
-    "modified": "2026-11-27",
+    "modified": "2026-12-05",
     "images": [
       {
         "src": "/images/catalog/Lion_Flower_Keychain__01.webp",
@@ -101,7 +101,7 @@ export const guideEvidence: Record<string, GuideEvidence> = {
   },
   "knitting-patterns-for-beginners": {
     "published": "2026-10-24",
-    "modified": "2026-11-27",
+    "modified": "2026-12-05",
     "images": [
       {
         "src": "https://ouvdzdhpinteofjyccfe.supabase.co/storage/v1/object/public/dyasse-product-images/product-catalog/advanced-cable-knit-hat-pattern-lace-charts-folded-brim-beanie-pdf-download/423f35a3cd6e196cd1abe428.jpg",
@@ -186,7 +186,7 @@ export const guideEvidence: Record<string, GuideEvidence> = {
   },
   "crochet-keychain-patterns": {
     "published": "2026-10-28",
-    "modified": "2026-11-27",
+    "modified": "2026-12-05",
     "images": [
       {
         "src": "/images/catalog/Lion_Flower_Keychain__01.webp",
@@ -266,7 +266,7 @@ export const guideEvidence: Record<string, GuideEvidence> = {
   },
   "choosing-yarn-for-crochet-bags": {
     "published": "2026-10-28",
-    "modified": "2026-11-27",
+    "modified": "2026-12-05",
     "images": [
       {
         "src": "/images/catalog/Avocado_Crossbody_Bag__01.webp",
@@ -346,7 +346,7 @@ export const guideEvidence: Record<string, GuideEvidence> = {
   },
   "crochet-baby-shoes-sizing": {
     "published": "2026-10-28",
-    "modified": "2026-11-27",
+    "modified": "2026-12-05",
     "images": [
       {
         "src": "/images/catalog/Cow_Baby_Booties__01.webp",
@@ -439,6 +439,121 @@ export const guideEvidence: Record<string, GuideEvidence> = {
   }
 }
 
+// All links below are to currently published, QA-approved catalog URLs checked
+// against Supabase on 2026-12-05. Keep them in sync if a product is unpublished.
+const guideFeaturedPatterns: Record<string, {slug:string;label:string}[]> = {
+  "crochet-patterns-for-beginners": [
+    {
+      "slug": "crochet-cat-keychain-pattern-pdf-chubby-amigurumi-bag-charm-kawaii-plush-tutorial",
+      "label": "Chubby cat crochet keychain"
+    },
+    {
+      "slug": "bumblebee-keychain-crochet-pattern-pdf",
+      "label": "Bumblebee crochet keychain"
+    },
+    {
+      "slug": "crochet-baby-booties-pattern-pdf-mary-jane-t-bar-shoe-tutorial-digital-download",
+      "label": "Mary Jane and T-bar baby booties"
+    },
+    {
+      "slug": "cocoa-bobble-handbag-crochet-pattern-pdf-chunky-tube-yarn-purse-with-d-shaped-handles",
+      "label": "Cocoa bobble crochet handbag"
+    },
+    {
+      "slug": "crochet-shell-bandana-pattern-pdf-lace-triangle-headscarf-boho-hair-kerchief-tutorial",
+      "label": "Shell-stitch crochet bandana"
+    }
+  ],
+  "knitting-patterns-for-beginners": [
+    {
+      "slug": "knit-scarf-patterns-bundle-pdf-2-beginner-reversible-winter-scarves-easy-gift-knitting-patterns",
+      "label": "Reversible knit scarf pattern bundle"
+    },
+    {
+      "slug": "reversible-ribbed-knit-scarf-pattern-pdf-beginner-2-row-repeat-winter-scarf-with-slip-edge",
+      "label": "Reversible ribbed knit scarf"
+    },
+    {
+      "slug": "reversible-knit-scarf-pattern-pdf-beginner-2-row-repeat-easy-modern-winter-gift-scarf",
+      "label": "Easy reversible knit scarf"
+    },
+    {
+      "slug": "ribbed-hat-knitting-pattern-bundle-pdf-2-beginner-adult-folded-brim-beanies-easy-winter-set",
+      "label": "Ribbed hat pattern bundle"
+    },
+    {
+      "slug": "knitted-sewing-kit-pattern-pdf-modern-travel-organizer-tri-fold-hussif-needle-case-tutorial",
+      "label": "Knitted travel sewing kit"
+    }
+  ],
+  "crochet-keychain-patterns": [
+    {
+      "slug": "crochet-cat-keychain-pattern-pdf-chubby-amigurumi-bag-charm-kawaii-plush-tutorial",
+      "label": "Chubby cat keychain"
+    },
+    {
+      "slug": "bumblebee-keychain-crochet-pattern-pdf",
+      "label": "Bumblebee keychain"
+    },
+    {
+      "slug": "crochet-lion-keychain-pattern-pdf-8-petal-flower-amigurumi-bag-charm",
+      "label": "Lion flower keychain"
+    },
+    {
+      "slug": "blue-whale-crochet-keychain-pattern-pdf-amigurumi-bag-charm",
+      "label": "Blue whale keychain"
+    },
+    {
+      "slug": "crochet-heart-keychain-pattern-pdf-coquette-lace-amigurumi-bag-charm",
+      "label": "Coquette lace heart keychain"
+    }
+  ],
+  "choosing-yarn-for-crochet-bags": [
+    {
+      "slug": "mustard-mesh-crochet-tote-bag-pattern-pdf-macrame-cord-market-bag-beach-shoulder-purse-tutorial",
+      "label": "Mustard mesh crochet market tote"
+    },
+    {
+      "slug": "striped-crochet-hobo-bag-pattern-pdf-origami-fold-geometric-tote",
+      "label": "Striped origami hobo tote"
+    },
+    {
+      "slug": "crochet-clutch-bag-pattern-emerald-ribbed-dumpling-evening-purse-pdf-download",
+      "label": "Emerald dumpling clutch"
+    },
+    {
+      "slug": "cocoa-bobble-handbag-crochet-pattern-pdf-chunky-tube-yarn-purse-with-d-shaped-handles",
+      "label": "Cocoa bobble handbag"
+    },
+    {
+      "slug": "crochet-sling-bag-pattern-cloud-puff-stitch-phone-pouch-pdf-download",
+      "label": "Cloud puff sling bag"
+    }
+  ],
+  "crochet-baby-shoes-sizing": [
+    {
+      "slug": "crochet-baby-booties-pattern-pdf-mary-jane-t-bar-shoe-tutorial-digital-download",
+      "label": "Mary Jane and T-bar baby booties"
+    },
+    {
+      "slug": "baby-mary-jane-espadrille-booties-crochet-pattern-pdf-summer-baby-shoes-heart-charm-0-6m",
+      "label": "Mary Jane espadrille booties"
+    },
+    {
+      "slug": "tuxedo-baby-loafers-crochet-pattern-black-white-bowtie-booties-pdf-download",
+      "label": "Tuxedo baby loafers"
+    },
+    {
+      "slug": "mint-crochet-baby-booties-pattern-t-strap-newborn-shoes-tutorial-pdf-download",
+      "label": "Mint T-strap baby booties"
+    },
+    {
+      "slug": "crochet-baby-booties-pattern-pdf-ballerina-shoes-and-headband-set-with-satin-bow",
+      "label": "Ballerina booties and headband"
+    }
+  ]
+}
+
 export function GuideDeepDive({slug}:{slug:string}) {
   const guide = guideEvidence[slug]
   if (!guide) return null
@@ -469,6 +584,15 @@ export function GuideDeepDive({slug}:{slug:string}) {
           </Link>
         </figure>)}
       </div>
+      {(guideFeaturedPatterns[slug]?.length ?? 0) > 0 ? <section className="mt-12 border-t border-[#D7E5ED] pt-8" aria-label="Relevant published patterns">
+        <h2 className="font-serif text-2xl text-[#172231]">Compare related published PDF patterns</h2>
+        <p className="mt-3 max-w-3xl text-sm leading-7 text-[#536879]">Use the individual listings to check the actual techniques, materials, sizes and photos. These are digital instructions, not finished goods.</p>
+        <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+          {guideFeaturedPatterns[slug].map(item => <li key={item.slug}>
+            <Link href={'/product/' + item.slug} className="block rounded-lg border border-[#D7E5ED] p-4 text-sm font-semibold text-[#781D35] underline underline-offset-4 hover:border-[#AFCDDC]">{item.label}</Link>
+          </li>)}
+        </ul>
+      </section> : null}
       <p className="mt-10 border-t border-[#D7E5ED] pt-5 text-sm text-[#526879]">
         Prepared by <Link href="/about" className="font-semibold text-[#781D35] underline">Dyasse Shop</Link>.
         {' '}First recorded guide version: <time dateTime={guide.published}>{guide.published}</time>.
