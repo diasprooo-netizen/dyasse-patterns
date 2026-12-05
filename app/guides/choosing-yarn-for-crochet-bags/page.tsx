@@ -49,6 +49,13 @@ const sections: GuideSection[] = [
       "These descriptions refer to different projects, not interchangeable material recipes. Each downloadable pattern includes its own design details; the yarn and hardware are purchased separately."
     ]
   }
+  ,{
+    "title": "Check a carrying swatch after it has had time to relax",
+    "paragraphs": [
+      "Make a swatch large enough to show several repeats of the bag body's stitch pattern. Record its width and height while relaxed, then photograph the stitch definition and gaps against a plain background. If the finished design includes lining, test the swatch without assuming lining will compensate for an open or weak crochet structure.",
+      "Let the sample rest, then compare its dimensions and drape. Inspect the edge and note whether the yarn splits or stretches while forming a seam. For a bag with rigid handles, test a short section of the specified handle attachment using scrap yarn and the hardware. This checks material suitability before committing to the full bag; it cannot establish a weight rating."
+    ]
+  }
 ]
 const related: GuideLink[] = [
   {
