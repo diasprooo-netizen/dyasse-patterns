@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import type { Metadata } from 'next'
 import { ArrowLeft, Download, MessageCircle } from 'lucide-react'
-export const metadata:Metadata={title:{absolute:'Digital Download Refund Policy | Dyasse Shop'},description:'Clear refund, duplicate-payment, replacement and pattern-support guidance for Dyasse Shop downloadable PDF crochet and knitting patterns.',alternates:{canonical:'/refund-policy'},robots:{index:true,follow:true}}
+export const metadata:Metadata={title:{absolute:'Digital Download Refund Policy | Dyasse Shop'},description:'Clear refund, duplicate-payment, replacement and pattern-support guidance for Dyasse Shop downloadable PDF crochet and knitting patterns.',alternates:{canonical:'/refund-policy'},openGraph:{type:'website',title:'Digital Download Refund Policy | Dyasse Shop',description:'Clear guidance for PDF download errors, duplicate charges, replacements and pattern support.',url:'/refund-policy'},robots:{index:true,follow:true}}
 export default function RefundPolicyPage(){
  return <main className="min-h-screen bg-[#FCFAF6] px-5 py-16 text-[#2B352E] sm:px-8"><article className="mx-auto max-w-4xl">
   <Link href="/" className="inline-flex items-center gap-2 text-sm font-semibold text-[#785568]"><ArrowLeft size={17}/> Back to the shop</Link>

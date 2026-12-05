@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: 'Contact Support',
   description: 'Contact Dyasse Shop about crochet and knitting PDF patterns, PayPal orders, Gumroad downloads and privacy questions.',
   alternates: { canonical: '/contact' },
+  openGraph: {type:'website',title:'Contact Dyasse Shop',description:'Contact our team directly for digital crochet and knitting patterns, orders, downloads, refunds and privacy.',url:'/contact'},
 }
 
 export default function Contact() {

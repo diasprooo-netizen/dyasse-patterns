@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import type { Metadata } from 'next'
 import { ArrowUpRight, BookOpen, Heart, Leaf, PenLine, Scissors } from 'lucide-react'
-export const metadata: Metadata={title:{absolute:'About Dyasse Shop'},description:'Dyasse shop creates a thoughtful home for crochet and knitting PDF patterns.',alternates:{canonical:'/about'}}
+export const metadata: Metadata={title:{absolute:'About Dyasse Shop'},description:'Dyasse shop creates a thoughtful home for crochet and knitting PDF patterns.',alternates:{canonical:'/about'},openGraph:{type:'website',title:'About Dyasse Shop',description:'How our digital pattern catalog and educational guides are reviewed, made available and supported.',url:'/about'}}
 export default function About(){
  return <div className="bg-[#FFFDFD] text-[#203759]">
   <section className="overflow-hidden bg-[linear-gradient(120deg,#FDE8DB,#F4D6E1_65%,#E7E1F9)] px-5 py-20 sm:px-8 lg:py-28">
