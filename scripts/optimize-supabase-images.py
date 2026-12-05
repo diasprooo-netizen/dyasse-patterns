@@ -27,7 +27,10 @@ MAX_WIDTH = 1200
 
 
 def http(url, method="GET", data=None, content_type=None, key=None):
-    headers = {"apikey": key, "Authorization": "Bearer " + key}
+    # Legacy JWT service_role keys support Bearer; new sb_secret_ keys use apikey.
+    headers = {"apikey": key}
+    if key.startswith("eyJ"):
+        headers["Authorization"] = "Bearer " + key
     if content_type:
         headers["Content-Type"] = content_type
     req = urllib.request.Request(url, data=data, headers=headers, method=method)
