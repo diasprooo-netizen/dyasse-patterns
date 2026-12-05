@@ -12,18 +12,39 @@ export function generateStaticParams() { return [] }
 
 type PageProps = { params: { slug: string } }
 
+type OfferProduct = Awaited<ReturnType<typeof getProductBySlug>>
+function verifiedOffer(product: OfferProduct): { price: number } | null {
+  const paypalReady = product.paypal_checkout_enabled &&
+    !!process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID && !!process.env.PAYPAL_CLIENT_SECRET &&
+    Number.isSafeInteger(product.paypal_price_usd_cents) &&
+    Number(product.paypal_price_usd_cents) > 0 &&
+    typeof product.digital_file_path === 'string' &&
+    /^DYS-\\d{4}\\/Pattern\\.pdf$/.test(product.digital_file_path)
+  const gumroadReady = !!product.gumroad_link &&
+    product.gumroad_is_published && product.gumroad_checkout_verified
+  if (!product.is_published || !product.qa_verified || product.currency !== 'USD' ||
+      !(product.price > 0) || (!paypalReady && !gumroadReady)) return null
+  const price = paypalReady ? Number(product.paypal_price_usd_cents) / 100
+    : product.is_on_sale && product.sale_price != null && product.sale_price < product.price
+      ? product.sale_price : product.price
+  return Number.isFinite(price) && price > 0 ? {price:Number(price.toFixed(2))} : null
+}
+
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   // Only QA-approved, published catalog items are accessible; a draft returns 404.
   const product = await getProductBySlug(params.slug)
   const title = productSeoTitle(product)
   const description = productSeoDescription(product)
   const url = `/product/${encodeURIComponent(product.slug)}`
+  const offer = verifiedOffer(product)
   return {
     title: { absolute: `${title} | Dyasse` },
     description,
     alternates: { canonical: url },
     openGraph: {
-      type: 'website',
+      // The OpenGraph runtime supports product; the TS website cast is needed
+      // because Next.js 14's public OpenGraph type union omits 'product'.
+      type: offer ? ('product' as 'website') : 'website',
       url,
       siteName: SITE_NAME,
       title: `${title} | ${SITE_NAME}`,
@@ -36,6 +57,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       description,
       images: product.image_url ? [product.image_url] : [],
     },
+    // The JSON-LD Product/Offer is the primary rich-pin data source.
+    // Only publish purchase metadata when checkout is verified server-side.
+    ...(offer ? {other:{
+      'product:price:amount': offer.price.toFixed(2),
+      'product:price:currency': 'USD',
+      'product:availability': 'instock',
+    }} : {}),
   }
 }
 
@@ -46,24 +74,9 @@ export default async function ProductPage({ params }: PageProps) {
   const craft = col === 'beaded-bags' ? 'beading' : col === 'knitting-patterns' ? 'knitting' : 'crochet'
   const url = `${SITE_URL}/product/${encodeURIComponent(product.slug)}`
 
-  // An Offer is eligible when the live site offers direct PayPal checkout
-  // with a private PDF path OR a verified published Gumroad checkout.
-  // Gumroad drafts alone must never create search-facing purchase offers.
-  const paypalReady = product.paypal_checkout_enabled &&
-    !!process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID && !!process.env.PAYPAL_CLIENT_SECRET &&
-    Number.isSafeInteger(product.paypal_price_usd_cents) &&
-    Number(product.paypal_price_usd_cents) > 0 &&
-    typeof product.digital_file_path === 'string' &&
-    /^DYS-\d{4}\/Pattern\.pdf$/.test(product.digital_file_path)
-  const gumroadReady = !!product.gumroad_link &&
-    product.gumroad_is_published && product.gumroad_checkout_verified
-  const hasVerifiedOffer = product.is_published && product.qa_verified &&
-    product.currency === 'USD' && product.price > 0 &&
-    (paypalReady || gumroadReady)
-  // The structured offer must reflect the real server-validated PayPal amount.
-  const currentPrice = paypalReady ? Number(product.paypal_price_usd_cents) / 100
-    : product.is_on_sale && product.sale_price != null && product.sale_price < product.price
-    ? product.sale_price : product.price
+  const offer = verifiedOffer(product)
+  const hasVerifiedOffer = offer !== null
+  const currentPrice = offer?.price ?? product.price
   const graph = {
     '@context': 'https://schema.org',
     '@graph': [
