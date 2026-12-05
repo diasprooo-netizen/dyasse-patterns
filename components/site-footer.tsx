@@ -20,6 +20,8 @@ const help=[
  {label:'My orders & downloads',href:'/account/orders'},
  {label:'My profile',href:'/account/profile'},
  {label:'Privacy policy',href:'/privacy'},
+ {label:'Terms of Service',href:'/terms'},
+ {label:'Refunds & pattern support',href:'/refund-policy'},
 ]
 const guides=[
  {label:'Free Crochet & Knitting Academy',href:'/academy'},
@@ -31,6 +33,13 @@ const guides=[
  {label:'Crochet keychain pattern ideas',href:'/guides/crochet-keychain-patterns'},
  {label:'Choose yarn for crochet bags',href:'/guides/choosing-yarn-for-crochet-bags'},
  {label:'Crochet baby shoe sizing',href:'/guides/crochet-baby-shoes-sizing'},
+ {label:'Crochet hook size chart',href:'/guides/crochet-hook-size-chart'},
+ {label:'US vs UK stitch terms',href:'/guides/us-vs-uk-crochet-terms'},
+ {label:'Yarn weights & yardage',href:'/guides/yarn-weight-and-yardage-guide'},
+ {label:'Amigurumi foundations',href:'/guides/amigurumi-for-beginners'},
+ {label:'Crochet & knitting gauge',href:'/guides/how-to-gauge-swatch-crochet-knitting'},
+ {label:'Beaded bag technique guide',href:'/guides/beaded-crochet-bag-basics'},
+ {label:'Washing & blocking crochet',href:'/guides/crochet-care-washing-blocking-guide'},
 ]
 export function SiteFooter(){
  return <footer className="border-t border-[#E7DCD0] bg-[#F5F0E8] text-[#27332D]">

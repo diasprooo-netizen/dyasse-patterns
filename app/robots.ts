@@ -1,5 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { IS_OFFICIAL_DOMAIN, SITE_URL } from '@/lib/seo'
+import { PUBLIC_LESSONS } from '@/lib/academy-public-lessons'
+import { academy, lessonHref } from '@/lib/academy-course'
 
 export default function robots(): MetadataRoute.Robots {
   if (!IS_OFFICIAL_DOMAIN) {
@@ -9,13 +11,14 @@ export default function robots(): MetadataRoute.Robots {
   return {
     rules: [{
       userAgent: '*',
-      allow: '/',
+      // Six introductory lessons are explicitly public. All remaining lesson URLs remain blocked.
+      allow: ['/',...(['crochet','knitting'] as const).flatMap(c=>PUBLIC_LESSONS[c].map(s=>lessonHref(c,s)))],
       disallow: [
         '/admin', '/account', '/api', '/auth', '/auth-debug',
         '/go', '/cart', '/checkout', '/login', '/products',
         '/favorites', '/studio-preview', '/search',
         '/academy/register', '/academy/complete',
-        '/academy/crochet/lessons', '/academy/knitting/lessons',
+        ...(['crochet','knitting'] as const).flatMap(c=>academy[c].lessons.filter(l=>!PUBLIC_LESSONS[c].includes(l.slug)).map(l=>lessonHref(c,l.slug))),
       ],
     }],
     sitemap: SITE_URL + '/sitemap.xml',

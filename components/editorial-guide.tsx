@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { ArrowLeft, ArrowUpRight, BookOpen, CheckCircle2 } from 'lucide-react'
 import { safeJsonLd, SITE_URL } from '@/lib/seo'
 import { GuideDeepDive, guideEvidence, guideImagesForSchema } from '@/components/guide-deep-dive'
+import { AdSenseReadyPlacement } from '@/components/adsense-ready-placement'
 
 export type GuideSection = { title: string; paragraphs: string[]; bullets?: string[] }
 export type GuideLink = { href: string; label: string; context: string }
@@ -70,6 +71,7 @@ export function EditorialGuide({
             </li>)}
           </ul> : null}
         </section>)}
+        <AdSenseReadyPlacement placement="guide-mid"/>
         <div className="border-l-2 border-[#781D35] bg-[#F3F9FD] p-6">
           <p className="text-sm leading-7 text-[#4D6373]">Dyasse Shop sells downloadable crochet instructions, not finished items. The exact materials, pattern sizes and construction details vary by design. Read the linked product page before buying supplies.</p>
         </div>

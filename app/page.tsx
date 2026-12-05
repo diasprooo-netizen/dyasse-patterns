@@ -12,7 +12,7 @@ import { AcademyDiagram } from '@/components/academy-diagram'
 export const revalidate=3600
 export const metadata:Metadata={
  title:{absolute:'Dyasse Shop — Original Crochet & Knitting PDF Patterns'},
- description:'Shop original crochet and knitting PDF patterns for bags, baby booties, keychains and accessories. Explore the Dyasse learning academy and choose a digital project.',
+ description:'Original crochet and knitting PDF patterns for bags, booties and accessories. Explore free stitch lessons in Dyasse Academy.',
  alternates:{canonical:'/'},
 }
 

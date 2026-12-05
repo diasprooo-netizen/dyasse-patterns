@@ -18,7 +18,8 @@ const faqs=[
   { question:'Are all listed patterns available immediately?', answer:'Only reviewed, released digital patterns are shown for sale. A payment option appears when its checkout and PDF file have been configured. Some designs shown as coming soon are not yet available for purchase.' },
   { question:'Can I leave a review?', answer:'Where a verified review form is available for an eligible purchase, customers may share genuine feedback. Reviews are moderated before appearing on Dyasse Shop, and customer email addresses are not published.' },
   { question:'How do I contact Dyasse Shop?', answer:'For PayPal orders, downloads, pattern questions and account privacy requests, sign in to your free Dyasse account and use the Support chat linked from the contact page. Messages stay in your account and replies are not instant. For purchases made through Gumroad, use the seller contact option on your Gumroad order or reply to your receipt.' },
-  { question:'What if I need help understanding a pattern?', answer:'Sign in and send a message through the Dyasse support chat with the pattern title, page number and the row, round or technique you need help with. A brief description can help us answer accurately.' },
+  { question:'How do refunds and PDF replacements work?', answer:'If a PDF is missing, corrupted or a payment was duplicated, contact Dyasse Shop with the order reference. See our transparent Digital Download Refund Policy for how we handle download errors, corrected PDFs and applicable consumer rights.' },
+ { question:'What if I need help understanding a pattern?', answer:'Sign in and send a message through the Dyasse support chat with the pattern title, page number and the row, round or technique you need help with. A brief description can help us answer accurately.' },
   { question:'Are the listing photos a guarantee of a tested sample?', answer:'Not automatically. Please read the individual product details and materials list. Product images should match the listed design, but do not replace testing the written instructions.' },
 ]
 export default function FAQ(){
@@ -48,7 +49,7 @@ export default function FAQ(){
    </div>
    <div className="mt-12 flex flex-wrap items-center justify-between gap-5 rounded-[26px] bg-[#263847] px-7 py-9 text-white sm:px-10">
      <div><Mail size={25} strokeWidth={1.5} className="text-[#d7ac8b]"/><h3 className="mt-3 font-serif text-2xl">Still have a question?</h3><p className="mt-2 max-w-md text-sm leading-7 text-[#e0d1c3]">For order-specific support, use our contact page and include your purchase reference.</p></div>
-     <Link href="/contact" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-6 text-sm font-bold text-[#342b24]">Contact information <ArrowUpRight size={17}/></Link>
+     <div className="flex flex-col gap-3"><Link href="/contact" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-6 text-sm font-bold text-[#342b24]">Contact information <ArrowUpRight size={17}/></Link><Link href="/refund-policy" className="text-sm font-semibold text-white underline underline-offset-4">Read the refund policy</Link></div>
    </div>
   </section>
  </div>

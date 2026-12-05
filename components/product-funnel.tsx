@@ -143,6 +143,7 @@ export function ProductFunnel({product,upsells,crossSells}:{product:Product;upse
             </div>
           </div>
           <Link href="/faq" className="dyasse-button-secondary !border-[#A7B6AA] !bg-white">Digital download FAQ <ArrowUpRight size={17}/></Link>
+          <Link href="/refund-policy" className="text-sm font-semibold text-[#58645B] underline underline-offset-4">Refunds &amp; PDF corrections</Link>
         </div>
         <nav aria-label="Related pattern resources" className="mt-7 flex flex-wrap gap-3">
           {relatedGuide ? <Link href={relatedGuide.href} className="border-b border-[#AE726B] pb-2 text-sm font-semibold text-[#5C6E6A]">{relatedGuide.label} <ArrowUpRight size={14} className="inline"/></Link> : null}

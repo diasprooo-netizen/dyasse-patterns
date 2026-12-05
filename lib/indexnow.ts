@@ -29,7 +29,9 @@ export function canonicalIndexNowUrls(urls: string[]): string[] {
         parsed.hash || parsed.search) throw new Error('Only canonical dyasse.com URLs are allowed')
     // Technical pages are intentionally not submitted.
     if (!(/^\/$/.test(parsed.pathname) || /^\/(?:product|collections|guides)\/[a-z0-9-]+\/?$/.test(parsed.pathname) ||
-        /^\/(?:about|contact|faq|privacy|patterns|guides)$/.test(parsed.pathname))) {
+        /^\/(?:academy\/(?:crochet|knitting)\/lessons\/[a-z0-9-]+)$/.test(parsed.pathname) &&
+          /\/(?:crochet|knitting)\/lessons\/(?:tools-and-yarn|slip-knot-and-chain|single-crochet-rows|needles-yarn-and-tension|cast-on-basics|knit-stitch-garter)$/.test(parsed.pathname) ||
+        /^\/(?:about|contact|faq|privacy|terms|refund-policy|patterns|guides|academy|academy\/crochet|academy\/knitting)$/.test(parsed.pathname))) {
       throw new Error('Noncanonical or utility path in IndexNow list')
     }
     output.add(parsed.href)

@@ -1,6 +1,9 @@
 import type { MetadataRoute } from 'next'
 import { getPublishedProducts } from '@/lib/products'
 import { collectionSeo, IS_OFFICIAL_DOMAIN, primaryCollection, SITE_URL } from '@/lib/seo'
+import { PUBLIC_LESSONS } from '@/lib/academy-public-lessons'
+import { lessonHref } from '@/lib/academy-course'
+import { extraGuideSlugs } from '@/lib/pro-craft-guides'
 
 export const dynamic = 'force-dynamic'
 
@@ -24,10 +27,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // stamp every URL with the build date: Google ignores inaccurate lastmod.
   const sourceModified: Record<string, string> = {
     '/': '2026-12-05',
-    '/about': '2026-11-27',
-    '/contact': '2026-12-04',
+    '/about': '2026-12-05',
+    '/contact': '2026-12-05',
     '/faq': '2026-11-08T11:07:46Z',
-    '/privacy': '2026-11-10T12:11:47Z',
+    '/privacy': '2026-12-05',
+    '/terms': '2026-12-05',
+    '/refund-policy': '2026-12-05',
     '/guides': '2026-12-04',
     '/academy': '2026-12-05',
     '/academy/crochet': '2026-12-05',
@@ -81,6 +86,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       }
     })
 
+  const additionalGuides: MetadataRoute.Sitemap=extraGuideSlugs.map(slug=>({url:SITE_URL+'/guides/'+slug,lastModified:new Date('2026-12-05'),changeFrequency:'monthly' as const,priority:0.7}))
+
+  const publicAcademyPages: MetadataRoute.Sitemap=(['crochet','knitting'] as const).flatMap(c=>PUBLIC_LESSONS[c].map(slug=>({
+    url:SITE_URL+lessonHref(c,slug),lastModified:new Date('2026-12-05'),changeFrequency:'monthly' as const,priority:0.65
+  })))
+
   const productPages = products.map(p => ({
     url: SITE_URL + '/product/' + encodeURIComponent(p.slug),
     lastModified: new Date(p.updated_at ?? p.created_at),
@@ -89,5 +100,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     images: [...new Set([p.image_url, ...p.gallery_images].filter((url): url is string => Boolean(url)))],
   }))
 
-  return [...staticPages, ...collections, ...productPages]
+  return [...staticPages, ...collections, ...additionalGuides, ...publicAcademyPages, ...productPages]
 }
