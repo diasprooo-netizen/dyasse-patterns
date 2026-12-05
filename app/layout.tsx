@@ -45,10 +45,12 @@ export const metadata: Metadata = {
   openGraph: { type: 'website', url: '/', siteName: 'Dyasse Shop', title: 'Crochet PDF Patterns | Dyasse Shop', description: 'Digital crochet PDF patterns for keychains, bags, baby booties and accessories.', images: [{ url: defaultSocialImage, alt: 'Black and white crochet soccer ball keychain pattern from Dyasse Shop' }] },
   twitter: { card: 'summary_large_image', title: 'Dyasse Shop — Crochet PDF Patterns', description: 'Crochet keychain, bag and baby booties PDF patterns for your next handmade project.', images: [defaultSocialImage] },
 }
+const contactEmail=process.env.NEXT_PUBLIC_SUPPORT_EMAIL?.trim() || 'dyasse@gmail.com'
+const officialSocialLinks=['https://www.pinterest.com/TopStor/']
 const websiteSchema = {
  '@context': 'https://schema.org',
  '@graph': [
-  { '@type':'Organization','@id':SITE_URL+'/#organization',name:'Dyasse Shop',url:SITE_URL,logo:{'@type':'ImageObject',url:SITE_URL+'/icon.svg'},contactPoint:{'@type':'ContactPoint',contactType:'customer support',url:SITE_URL+'/contact'} },
+  { '@type':'Organization','@id':SITE_URL+'/#organization',name:'Dyasse Shop',url:SITE_URL,logo:{'@type':'ImageObject',url:SITE_URL+'/icon.svg'},sameAs:officialSocialLinks,contactPoint:{'@type':'ContactPoint',contactType:'customer support',email:contactEmail,url:SITE_URL+'/contact'} },
   { '@type':'WebSite','@id':SITE_URL+'/#website',name:'Dyasse Shop',url:SITE_URL,publisher:{'@id':SITE_URL+'/#organization'},inLanguage:'en' },
  ],
 }
