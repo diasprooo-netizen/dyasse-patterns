@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import type { Metadata } from 'next'
 import { ArrowUpRight, BookOpen, Heart, Leaf, PenLine, Scissors } from 'lucide-react'
-export const metadata: Metadata={title:'The story of dyasse',description:'Dyasse shop creates a thoughtful home for crochet and knitting PDF patterns.',alternates:{canonical:'/about'}}
+export const metadata: Metadata={title:{absolute:'About Dyasse Shop'},description:'Dyasse shop creates a thoughtful home for crochet and knitting PDF patterns.',alternates:{canonical:'/about'}}
 export default function About(){
  return <div className="bg-[#FFFDFD] text-[#203759]">
   <section className="overflow-hidden bg-[linear-gradient(120deg,#FDE8DB,#F4D6E1_65%,#E7E1F9)] px-5 py-20 sm:px-8 lg:py-28">
@@ -59,6 +59,7 @@ export default function About(){
         <section className="border border-[#D9E7EE] bg-white p-6"><h3 className="font-serif text-2xl">How a listing is reviewed</h3><p className="mt-3 text-sm leading-7 text-[#526B7A]">A product only reaches the public catalog after its listing and release status are approved. The page should clearly distinguish the actual digital instructions, cover photographs, supplied materials information and available checkout. Approval of a listing is not a substitute for complete stitch-by-stitch test results.</p></section>
         <section className="border border-[#D9E7EE] bg-white p-6"><h3 className="font-serif text-2xl">Why feedback matters</h3><p className="mt-3 text-sm leading-7 text-[#526B7A]">If a customer reports a miscount, mismatch or unclear assembly step, they can send the page and row number through our <Link href="/contact" className="underline text-[#781D35]">support page</Link>. Specific reports can be checked against the PDF and corrected when needed.</p></section>
       </div>
+      <section className="mt-10 rounded-2xl border border-[#D9E7EE] bg-white p-7"><h3 className="font-serif text-2xl">Editorial accountability</h3><p className="mt-3 text-sm leading-7 text-[#526B7A]">Our learning guides explain general stitches, yarn, gauge and safety; every product-specific dimension or technique must come from the actual PDF. Catalog release review checks listing status, copy, links and downloads, but independent maker test evidence is identified only when it actually exists. If a guide is updated, we show its revision date. Questions and corrections can be submitted by email through the public <Link className="font-semibold underline" href="/contact">contact page</Link>.</p><p className="mt-3 text-xs leading-6 text-[#6B7681]">Founder or editorial lead biography: not publicly verified yet. We will publish a named biography only when confirmed by the shop owner.</p></section>
       <p className="mt-8 text-sm leading-7 text-[#536C7E]">Reviews on product pages are limited to eligible orders through our own purchase-verification process. Older marketplace reviews are not presented as a rating for Dyasse Shop.</p>
     </div>
   </section>
