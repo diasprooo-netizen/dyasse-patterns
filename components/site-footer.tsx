@@ -20,6 +20,8 @@ const help=[
  {label:'My orders & downloads',href:'/account/orders'},
  {label:'My profile',href:'/account/profile'},
  {label:'Privacy policy',href:'/privacy'},
+ {label:'Terms of Service',href:'/terms'},
+ {label:'Refunds & pattern support',href:'/refund-policy'},
 ]
 const guides=[
  {label:'Free Crochet & Knitting Academy',href:'/academy'},
