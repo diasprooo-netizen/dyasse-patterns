@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { Cormorant_Garamond, Plus_Jakarta_Sans } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import Script from 'next/script'
 import { CookielessAnalytics } from '@/components/cookieless-analytics'
@@ -55,8 +56,11 @@ const websiteSchema = {
  ],
 }
 
+const atelierDisplay = Cormorant_Garamond({subsets:['latin'],weight:['400','500','600'],style:['normal','italic'],display:'swap',variable:'--font-atelier-display'})
+const atelierBody = Plus_Jakarta_Sans({subsets:['latin'],weight:['400','500','600'],display:'swap',variable:'--font-atelier-body'})
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body className="min-h-screen bg-background font-sans text-foreground antialiased"><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(websiteSchema) }} /><CartProvider><FavoritesProvider><SiteChrome>{children}</SiteChrome><Toaster richColors position="bottom-right"/></FavoritesProvider></CartProvider>{process.env.NODE_ENV === 'production' && <Analytics />}<CookielessAnalytics />{gaConfigured && process.env.NODE_ENV === 'production' ? <>
+  return <html lang="en" className={atelierDisplay.variable+" "+atelierBody.variable}><body className="min-h-screen bg-background font-sans text-foreground antialiased"><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(websiteSchema) }} /><CartProvider><FavoritesProvider><SiteChrome>{children}</SiteChrome><Toaster richColors position="bottom-right"/></FavoritesProvider></CartProvider>{process.env.NODE_ENV === 'production' && <Analytics />}<CookielessAnalytics />{gaConfigured && process.env.NODE_ENV === 'production' ? <>
     <Script id="dyasse-ga4-consent-bootstrap" strategy="beforeInteractive">{gaBootstrap}</Script>
     <Script id="dyasse-ga4-script" src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaMeasurementId)}`} strategy="afterInteractive" />
   </> : null}</body></html>
