@@ -32,7 +32,7 @@ export default async function AcademyTrackPage({params}:Props){
  const access=await academyIdentity(craft)
  const finished=access.verified&&access.user?await academyProgress(access.user.id,craft):new Set<string>()
  const levels=['Foundation','Building confidence','Advanced techniques'] as const
- return <main className="bg-[#FBF8F3] text-[#2D332F]">
+ return <main className="bg-[#FAF8F5] text-[#2D332F]">
   <section className="border-b border-[#DFD8CF] bg-[#F0E8DE] px-5 py-16 sm:px-8 lg:py-24">
    <div className="mx-auto max-w-7xl"><Link href="/academy" className="inline-flex items-center gap-2 text-sm font-semibold text-[#825D5B]"><ArrowLeft size={16}/> All academy courses</Link>
     <div className="mt-10 grid gap-10 lg:grid-cols-[1.1fr_.9fr] lg:items-center">
