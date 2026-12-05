@@ -11,7 +11,7 @@ export function generateStaticParams(){return [{craft:'crochet'},{craft:'knittin
 export async function generateMetadata({params}:Props):Promise<Metadata>{
  if(!isCraft(params.craft))return {}
  const c=academy[params.craft]
- return {title:c.label+' — Free Guided Lessons',description:c.description+' Register to enter the free lessons; secure card verification required.',alternates:{canonical:'/academy/'+params.craft}}
+ return {title:{absolute:c.label+' — Free Guided Lessons | Dyasse Shop'},description:c.description+' Register to enter the free lessons; secure card verification required.',alternates:{canonical:'/academy/'+params.craft}}
 }
 export default async function AcademyTrackPage({params}:Props){
  if(!isCraft(params.craft))notFound()
