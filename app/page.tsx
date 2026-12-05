@@ -2,7 +2,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import type { Metadata } from 'next'
 import { ArrowRight, ArrowUpRight, BookOpen, CheckCircle2, FileText, Heart, LockKeyhole, Scissors, ShieldCheck, Sparkles } from 'lucide-react'
-import { getPublishedProducts } from '@/lib/products'
+import { getPublishedProductCards } from '@/lib/products'
 import { productCoverAlt } from '@/lib/image-seo'
 import { ProductCard } from '@/components/product-card'
 import { ShopConfidence } from '@/components/shop-confidence'
@@ -38,7 +38,7 @@ const featuredSlugs=[
 ]
 
 export default async function Home(){
- const published=await getPublishedProducts()
+ const published=await getPublishedProductCards()
  const curated=featuredSlugs.flatMap(slug=>{const p=published.find(p=>p.slug===slug);return p?[p]:[]})
  const featured=[...curated,...published.filter(p=>!featuredSlugs.includes(p.slug))].slice(0,8)
  const hero=featured[0]||published[0]
