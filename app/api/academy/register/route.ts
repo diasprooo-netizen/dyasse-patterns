@@ -28,6 +28,7 @@ export async function POST(request:NextRequest){
  if(prior?.status!=='verified'){
   const {error}=await db.from('academy_enrollments').upsert({
    user_id:user.id,track,full_name:safeName,email:user.email.toLowerCase(),status:'verified',verified_at:now,
+   source_url:'/academy/'+track,consent_marketing:marketing,marketing_consented_at:marketing?now:null,
   },{onConflict:'user_id,track'})
   if(error){console.error('Academy free membership write failed',error.code);return NextResponse.redirect(new URL('/academy/register?track='+track+'&error=1',request.url),{status:303})}
  }
