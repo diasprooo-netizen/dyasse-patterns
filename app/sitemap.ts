@@ -23,7 +23,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // File-content modification dates verified from GitHub history. Do not
   // stamp every URL with the build date: Google ignores inaccurate lastmod.
   const sourceModified: Record<string, string> = {
-    '/': '2026-11-27',
+    '/': '2026-12-05',
     '/about': '2026-11-27',
     '/contact': '2026-12-04',
     '/faq': '2026-11-08T11:07:46Z',
