@@ -14,7 +14,7 @@ const programmes=[
  {craft:'knitting' as const,number:'02',icon:BookOpen,kicker:'THE KNITTING STUDIO',summary:'Casting on, knit and purl, ribbing, shaping, cable work, lace and finishing.',color:'#4E7265'},
 ]
 export default function AcademyHome(){
- return <div className="min-h-screen bg-[#FBF8F3] text-[#293431]">
+ return <div className="min-h-screen bg-[#FAF8F5] text-[#293431]">
   <section className="relative overflow-hidden border-b border-[#E9E1D7] bg-[#EFE7DD] px-5 py-20 sm:px-8 lg:py-28">
    <div className="pointer-events-none absolute -right-32 -top-44 h-[520px] w-[520px] rounded-full border-[90px] border-[#E8DAD0] opacity-80" aria-hidden="true"/>
    <div className="relative mx-auto max-w-7xl">
