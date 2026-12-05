@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import type { Metadata } from 'next'
 import { ArrowLeft, FileText, ShieldCheck } from 'lucide-react'
-export const metadata:Metadata={title:{absolute:'Terms of Service | Dyasse Shop'},description:'Terms for purchasing digital crochet, knitting and beading PDF patterns, educational access, licensing and customer support at Dyasse Shop.',alternates:{canonical:'/terms'},robots:{index:true,follow:true}}
+export const metadata:Metadata={title:{absolute:'Terms of Service | Dyasse Shop'},description:'Terms for purchasing digital crochet, knitting and beading PDF patterns, educational access, licensing and customer support at Dyasse Shop.',alternates:{canonical:'/terms'},openGraph:{type:'website',title:'Terms of Service | Dyasse Shop',description:'Terms for digital PDF pattern purchases, licensing, Academy access and buyer support.',url:'/terms'},robots:{index:true,follow:true}}
 export default function TermsPage(){
  return <main className="min-h-screen bg-[#FCFAF6] px-5 py-16 text-[#2B352E] sm:px-8"><article className="mx-auto max-w-4xl">
   <Link href="/" className="inline-flex items-center gap-2 text-sm font-semibold text-[#785568]"><ArrowLeft size={17}/> Return to Dyasse Shop</Link>
