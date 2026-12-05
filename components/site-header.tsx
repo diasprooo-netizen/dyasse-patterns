@@ -13,7 +13,6 @@ const navigation=[
  {href:'/collections/baby-shoes',label:'Baby booties'},
  {href:'/collections/amigurumi',label:'Amigurumi'},
  {href:'/collections/knitting-patterns',label:'Knitting'},
- {href:'/academy',label:'Free Academy'},
 ]
 type AccountState={authenticated:boolean;isAdmin:boolean;email:string|null}
 
