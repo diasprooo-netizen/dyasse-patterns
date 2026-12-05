@@ -9,13 +9,11 @@ import { useFavorites } from '@/context/FavoritesContext'
 
 const navigation=[
  {href:'/collections/crochet-patterns',label:'Crochet'},
- {href:'/collections/crochet-accessories',label:'Accessories'},
- {href:'/collections/baby-shoes',label:'Baby booties'},
  {href:'/collections/crochet-bags',label:'Bags & purses'},
- {href:'/collections/keychains',label:'Keychains'},
+ {href:'/collections/baby-shoes',label:'Baby booties'},
  {href:'/collections/amigurumi',label:'Amigurumi'},
  {href:'/collections/knitting-patterns',label:'Knitting'},
- {href:'/guides',label:'Pattern guides'},
+ {href:'/academy',label:'Free Academy'},
 ]
 type AccountState={authenticated:boolean;isAdmin:boolean;email:string|null}
 
@@ -38,7 +36,7 @@ export function SiteHeader(){
  },[pathname])
  const accountHref=account?.isAdmin?'/admin':account?.authenticated?'/account/orders':'/account/login'
  const accountLabel=account?.isAdmin?'Manager':account?.authenticated?'My account':account===null?'Account':'Sign in'
- return <header className="sticky top-0 z-[70] border-b border-[#DCEAF2] bg-white/95 backdrop-blur-xl">
+ return <header className="sticky top-0 z-[70] border-b border-[#E6DCCF] bg-[#FFFDF9]/95 backdrop-blur-xl">
   <div className="mx-auto flex min-h-[76px] max-w-[1380px] items-center justify-between gap-5 px-5 sm:px-8">
     <BrandMark/>
     <nav aria-label="Main navigation" className="hidden items-center gap-5 2xl:flex">
@@ -63,7 +61,7 @@ export function SiteHeader(){
       </details>:<Link href={accountHref} className="inline-flex min-h-11 items-center gap-2 px-2 text-[12px] font-semibold text-[#223248]"><UserRound size={17}/>{accountLabel}</Link>}
 <Link href="/favorites" aria-label={"Favorites ("+favorites.length+")"} className="inline-flex min-h-11 items-center gap-1 rounded-full px-3 text-xs font-bold text-[#781D35] hover:bg-[#FFF0F3]"><Heart size={19}/>{favorites.length}</Link>
       <Link href="/cart" aria-label={"Cart ("+totalItems+")"} className="inline-flex min-h-11 items-center gap-1 rounded-full px-3 text-xs font-bold text-[#781D35] hover:bg-[#FFF0F3]"><ShoppingBag size={19}/>{totalItems}</Link>
-      <Link href="/patterns" className="dyasse-button-primary !min-h-[42px] !px-5 !text-[12px]">All PDF patterns <ArrowRight size={15}/></Link>
+      <Link href="/academy" className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-[#D8C8C3] bg-[#F3E7E7] px-4 text-[12px] font-bold text-[#7A4658]">Free Academy <ArrowRight size={15}/></Link>
     </div>
     <button type="button" aria-expanded={menu} aria-controls="site-mobile-nav" aria-label={menu?'Close menu':'Open menu'} onClick={()=>setMenu(x=>!x)} className="flex h-11 w-11 items-center justify-center rounded-lg border border-[#DFEBF3] bg-white text-[#172231] 2xl:hidden">{menu?<X size={21}/>:<Menu size={21}/>}</button>
   </div>
@@ -72,6 +70,7 @@ export function SiteHeader(){
       <form action="/search" role="search" className="mb-3 flex items-center gap-2 rounded-xl border border-[#E2EDF3] bg-[#F6FAFD] px-4 py-3"><Search size={17}/><input type="search" name="q" aria-label="Search patterns" placeholder="Search patterns..." className="min-w-0 flex-1 bg-transparent text-sm text-[#172231] outline-none"/></form>
       <nav aria-label="Mobile navigation" className="grid">
        <Link href="/patterns" onClick={()=>setMenu(false)} className="flex items-center justify-between border-b border-[#E8F0F5] py-3.5 text-[15px] font-bold text-[#781D35]">All PDF patterns <ArrowRight size={16}/></Link>
+       <Link href="/academy" onClick={()=>setMenu(false)} className="flex items-center justify-between rounded-xl bg-[#F3E8E2] px-4 py-3.5 text-[15px] font-bold text-[#7B4A5D]">Free Crochet & Knitting Academy <ArrowRight size={16}/></Link>
        {navigation.map(x=><Link key={x.href} href={x.href} onClick={()=>setMenu(false)} className="flex items-center justify-between border-b border-[#E8F0F5] py-3.5 text-[15px] font-semibold text-[#243649]">{x.label}<ArrowRight size={16}/></Link>)}
        <Link href="/favorites" onClick={()=>setMenu(false)} className="flex items-center justify-between border-b border-[#E8F0F5] py-3.5 text-[15px] font-semibold text-[#243649]">Favorites ({favorites.length})<Heart size={17}/></Link>
        <Link href="/cart" onClick={()=>setMenu(false)} className="flex items-center justify-between border-b border-[#E8F0F5] py-3.5 text-[15px] font-semibold text-[#243649]">Shopping cart ({totalItems})<ShoppingBag size={17}/></Link>
