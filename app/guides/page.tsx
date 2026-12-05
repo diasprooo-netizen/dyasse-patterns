@@ -2,6 +2,7 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 import { ArrowUpRight, BookOpen, BriefcaseBusiness, Gift, Footprints, Scissors } from 'lucide-react'
 import { SITE_URL, safeJsonLd } from '@/lib/seo'
+import { extraGuideSlugs,extraGuides } from '@/lib/pro-craft-guides'
 
 export const metadata: Metadata = {
   title: 'Crochet & Knitting Pattern Guides',
@@ -61,7 +62,7 @@ export default function CrochetGuidesIndex() {
       { '@type': 'CollectionPage', '@id': url + '#page', url, name: 'Crochet and Knitting PDF Pattern Guides', description: metadata.description, inLanguage: 'en' },
       {
         '@type': 'ItemList',
-        itemListElement: guides.map((guide, i) => ({
+        itemListElement: [...guides,...extraGuideSlugs.map(slug=>({href:'/guides/'+slug,title:extraGuides[slug].title}))].map((guide, i) => ({
           '@type': 'ListItem',
           position: i + 1,
           name: guide.title,
@@ -98,6 +99,7 @@ export default function CrochetGuidesIndex() {
           <Link href={href} className="mt-7 inline-flex w-fit items-center gap-2 text-sm font-bold text-[#781D35] underline underline-offset-4">Read the guide <ArrowUpRight size={17}/></Link>
         </article>)}
       </div>
+      <section aria-label="Detailed maker reference articles" className="mt-14 border-t border-[#E2D7CA] pt-10"><p className="text-xs font-bold uppercase tracking-[.17em] text-[#875970]">NEW IN THE LEARNING LIBRARY</p><h2 className="mt-4 font-serif text-3xl">Explore seven in-depth technique guides</h2><p className="mt-3 max-w-2xl text-sm leading-8 text-[#62706A]">Detailed crochet terminology, materials, amigurumi, knitting gauge, beadwork and fibre care explained with reference charts and real published pattern examples.</p><div className="mt-7 grid gap-4 md:grid-cols-2">{extraGuideSlugs.map(slug=>{const g=extraGuides[slug];return <article key={slug} className="rounded-2xl border border-[#E0D7CE] bg-[#FBF9F5] p-6"><span className="text-[11px] font-bold uppercase tracking-[.13em] text-[#886777]">{g.eyebrow}</span><h3 className="mt-3 font-serif text-2xl">{g.title}</h3><p className="mt-4 text-sm leading-7 text-[#6F695F]">{g.description}</p><Link href={'/guides/'+slug} className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#854F65] underline underline-offset-4">Read the free guide <ArrowUpRight size={16}/></Link></article>})}</div></section>
       <section className="mt-14 border-t border-[#DCEAF2] pt-9">
         <div className="flex items-start gap-3"><Scissors className="mt-1 shrink-0 text-[#781D35]" size={23}/>
           <div><h2 className="font-serif text-2xl">Ready to choose a pattern?</h2>
