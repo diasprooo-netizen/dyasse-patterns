@@ -9,13 +9,22 @@ import { extraGuides,extraGuideSlugs } from '@/lib/pro-craft-guides'
 import { productCoverAlt } from '@/lib/image-seo'
 import { safeJsonLd,SITE_URL } from '@/lib/seo'
 
+const guideMetaTitles:Record<string,string>={
+ 'crochet-hook-size-chart':'Crochet Hook Sizes: Metric, US & UK | Dyasse',
+ 'us-vs-uk-crochet-terms':'US vs UK Crochet Terms Chart | Dyasse',
+ 'yarn-weight-and-yardage-guide':'Yarn Weights & Yardage Guide | Dyasse',
+ 'amigurumi-for-beginners':'Amigurumi for Beginners: Shaping | Dyasse',
+ 'how-to-gauge-swatch-crochet-knitting':'Crochet & Knitting Gauge Swatches | Dyasse',
+ 'beaded-crochet-bag-basics':'Beaded Bag Crochet vs RAW: Basics | Dyasse',
+ 'crochet-care-washing-blocking-guide':'Crochet Care: Washing & Blocking | Dyasse',
+}
 export const revalidate=3600
 type Props={params:{slug:string}}
 export function generateStaticParams(){return extraGuideSlugs.map(slug=>({slug}))}
 export function generateMetadata({params}:Props):Metadata{
  const g=extraGuides[params.slug]
  if(!g)return {robots:{index:false,follow:false}}
- return {title:{absolute:g.title+' | Dyasse Shop'},description:g.description,alternates:{canonical:'/guides/'+g.slug},
+ return {title:{absolute:guideMetaTitles[g.slug] || g.title},description:g.description,alternates:{canonical:'/guides/'+g.slug},
   openGraph:{type:'article',title:g.title,description:g.description,url:'/guides/'+g.slug},
   robots:{index:true,follow:true}}
 }
