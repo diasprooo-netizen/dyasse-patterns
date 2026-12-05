@@ -14,6 +14,8 @@ export default function robots(): MetadataRoute.Robots {
         '/admin', '/account', '/api', '/auth', '/auth-debug',
         '/go', '/cart', '/checkout', '/login', '/products',
         '/favorites', '/studio-preview', '/search',
+        '/academy/register', '/academy/complete',
+        '/academy/crochet/lessons', '/academy/knitting/lessons',
       ],
     }],
     sitemap: SITE_URL + '/sitemap.xml',

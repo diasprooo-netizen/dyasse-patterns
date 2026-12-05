@@ -36,7 +36,7 @@ export default function LoginPage({searchParams}:Props){
        </label>
        <button type="submit" className="inline-flex min-h-13 w-full items-center justify-center gap-2 rounded-full bg-[#352c25] px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-[#94654d]">Sign in securely <ArrowRight size={17}/></button>
      </form>
-     <p className="mt-7 text-sm text-[#776557]">New here? <Link href="/account/signup" className="font-semibold text-[#916246] underline underline-offset-4">Create an account</Link></p>
+     <p className="mt-7 text-sm text-[#776557]">New here? <Link href={'/account/signup?next='+encodeURIComponent(next)} className="font-semibold text-[#916246] underline underline-offset-4">Create an account</Link></p>
    </div>
   </div>
  </div>

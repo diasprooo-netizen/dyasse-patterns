@@ -1,167 +1,108 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import type { Metadata } from 'next'
-import { ArrowRight, ArrowUpRight, BookOpen, CheckCircle2, Download, FileText, Footprints, Gift, Heart, Layers3, Scissors, ShieldCheck, Sparkles } from 'lucide-react'
-import { getPublishedProducts } from '@/lib/products'
+import { ArrowRight, ArrowUpRight, BookOpen, CheckCircle2, FileText, Heart, LockKeyhole, Scissors, ShieldCheck, Sparkles } from 'lucide-react'
+import { getPublishedProductCards } from '@/lib/products'
 import { productCoverAlt } from '@/lib/image-seo'
 import { ProductCard } from '@/components/product-card'
 import { ShopConfidence } from '@/components/shop-confidence'
-import { CategoryCarousel } from '@/components/category-carousel'
 import { primaryCollection } from '@/lib/seo'
+import { AcademyDiagram } from '@/components/academy-diagram'
 
-export const revalidate = 3600
-export const metadata: Metadata = {
- title: { absolute: 'Dyasse — Original Crochet & Knitting PDF Patterns' },
- description:'Browse crochet and knitting PDF patterns for bags, keychains, baby booties and more. See design photos, project details and digital delivery information.',
+export const revalidate=3600
+export const metadata:Metadata={
+ title:{absolute:'Dyasse Shop — Original Crochet & Knitting PDF Patterns'},
+ description:'Shop original crochet and knitting PDF patterns for bags, baby booties, keychains and accessories. Explore the Dyasse learning academy and choose a digital project.',
  alternates:{canonical:'/'},
 }
 
-const collections=[
- {href:'/collections/crochet-patterns',title:'Crochet patterns',sub:'Handmade accessories & gifts',icon:Scissors,image:'/images/catalog/Lion_Flower_Keychain__01.webp'},
- {href:'/collections/crochet-accessories',title:'Crochet accessories',sub:'Hats & wearable crochet patterns',icon:Layers3,image:'/images/catalog/Burgundy_Bow_Hat__01.webp'},
- {href:'/collections/baby-shoes',title:'Baby booties',sub:'Tiny things worth making',icon:Footprints,image:'/images/catalog/Red_Gold_Baby_Sandals__01.webp'},
- {href:'/collections/crochet-bags',title:'Bags & purses',sub:'Patterns to carry anywhere',icon:Gift,image:'/images/catalog/Avocado_Crossbody_Bag__01.webp'},
- {href:'/collections/keychains',title:'Crochet keychains',sub:'Mini charms & handmade gifts',icon:Heart,image:'/images/catalog/Vintage_Car_Keychain__01.webp'},
- {href:'/collections/amigurumi',title:'Amigurumi PDF patterns',sub:'Crochet plush & tiny characters',icon:Gift,image:'/images/catalog/Crescent_Moon_Plush__01.webp'},
- {href:'/collections/knitting-patterns',title:'Knitting PDF patterns',sub:'Hats, scarves & headbands',icon:Layers3,image:''},
- {href:'/collections/christmas-crochet',title:'Christmas crochet',sub:'Tree ornaments & Santa booties',icon:Gift,image:''},
-]
-const more=[
- {href:'/guides/knitting-patterns-for-beginners',label:'How to read knitting PDFs'},
- {href:'/guides/crochet-keychain-patterns',label:'Crochet keychain ideas'},
- {href:'/guides/choosing-yarn-for-crochet-bags',label:'Yarn for crochet bags'},
- {href:'/guides/crochet-baby-shoes-sizing',label:'Crochet baby shoe sizing'},
+const categories=[
+ {slug:'crochet-patterns',name:'All crochet patterns',hint:'Find your next crochet project'},
+ {slug:'crochet-bags',name:'Bags & purses',hint:'Carry something handmade'},
+ {slug:'baby-shoes',name:'Baby booties',hint:'Small soles and sweet details'},
+ {slug:'keychains',name:'Mini keychains',hint:'Little projects, lovely gifts'},
+ {slug:'amigurumi',name:'Amigurumi',hint:'Characters and plush designs'},
+ {slug:'knitting-patterns',name:'Knitting patterns',hint:'Scarves, hats and headbands'},
+ {slug:'crochet-accessories',name:'Wearable crochet',hint:'Accessories for everyday'},
+ {slug:'beaded-bags',name:'Beaded bags',hint:'Detailed evening accessories'},
+] as const
+const featuredSlugs=[
+ 'crochet-rose-bag-pattern-3d-floral-clutch-with-gold-o-ring-handles-pdf',
+ 'crochet-bow-bag-pattern-pdf-chunky-yarn-shoulder-purse-coquette-ribbon-bag-diy',
+ 'crochet-cat-keychain-pattern-pdf-chubby-amigurumi-bag-charm-kawaii-plush-tutorial',
+ 'crochet-baby-booties-pattern-pdf-mary-jane-t-bar-shoe-tutorial-digital-download',
+ 'striped-crochet-hobo-bag-pattern-pdf-origami-fold-geometric-tote',
+ 'crochet-lion-keychain-pattern-pdf-8-petal-flower-amigurumi-bag-charm',
+ 'cable-knit-scarf-pattern-pdf-easy-textured-winter-scarf',
+ 'pearl-beaded-clutch-pattern-pdf-bridal-wedding-purse-kiss-lock-evening-bag-tutorial',
 ]
 
 export default async function Home(){
- const allProducts=await getPublishedProducts()
- // Merchandising for the direct-shop launch: show verified, seasonal and visually
- // distinctive digital patterns first, rather than the latest imported eight.
- const launchSlugs=[
-   'christmas-tree-keychain-crochet-pattern-pdf-mini-holiday-tree-ornament-festive-crochet-pattern',
-   'crochet-bow-bag-pattern-pdf-chunky-yarn-shoulder-purse-coquette-ribbon-bag-diy',
-   'crochet-rose-bag-pattern-3d-floral-clutch-with-gold-o-ring-handles-pdf',
-   'baby-giraffe-amigurumi-pattern-pdf-overalls-plush-toy-crochet-tutorial-english-nursery-gift',
-   'crochet-baby-sandals-pattern-pdf-criss-cross-double-sole-tutorial',
-   'strawberry-airpods-pro-case-crochet-pattern-pdf-kawaii-earbud-keychain-cover',
-   'crescent-moon-crochet-pattern-pdf-kawaii-moon-plush-amigurumi',
-   'ribbed-knit-hat-pattern-pdf-beginner-adult-folded-brim-beanie',
- ]
- const priority=launchSlugs.flatMap(slug=>{const p=allProducts.find(x=>x.slug===slug);return p?[p]:[]})
- const products=[...priority,...allProducts.filter(p=>!launchSlugs.includes(p.slug))].slice(0,8)
- const christmasProducts=allProducts.filter(p=>/christmas tree keychain|santa baby booties/i.test(p.title))
- const categoryItems=collections.map(({href,title,sub,image})=>{
-   const slug=href.split('/').pop()
-   const representative=slug==='crochet-patterns' ? allProducts[0]
-     : slug==='christmas-crochet' ? christmasProducts[0]
-     : allProducts.find(product=>primaryCollection(product)===slug)
-   return {href,title,sub,image:representative?.image_url || image}
+ const published=await getPublishedProductCards()
+ const curated=featuredSlugs.flatMap(slug=>{const p=published.find(p=>p.slug===slug);return p?[p]:[]})
+ const featured=[...curated,...published.filter(p=>!featuredSlugs.includes(p.slug))].slice(0,8)
+ const hero=featured[0]||published[0]
+ const detail=featured.find(p=>p.id!==hero?.id)||published.find(p=>p.id!==hero?.id)
+ const collectionCards=categories.map(cat=>{
+  const representative=cat.slug==='crochet-patterns'?hero:published.find(p=>primaryCollection(p)===cat.slug)
+  return {...cat,image:representative?.image_url||hero?.image_url||null}
  })
- return <div className="bg-white text-[#172231]">
-   <section className="dyasse-sky-hero relative overflow-hidden">
-     <div className="mx-auto grid max-w-7xl lg:min-h-[405px] lg:grid-cols-[1.04fr_.96fr]">
-       <div className="relative z-10 px-5 pb-10 pt-10 sm:px-8 lg:pb-12 lg:pt-12">
-         <div className="flex items-center gap-3 text-[10px] font-bold uppercase tracking-[.18em] text-[#781D35]"><span className="h-px w-8 bg-[#781D35]"/>THE DYASSE CROCHET PATTERN ATELIER</div>
-         <h1 className="mt-4 max-w-[690px] font-serif text-[clamp(2.55rem,4.1vw,4.35rem)] leading-[1.07] tracking-[-.055em] text-[#172231]">Crochet PDF patterns<br/>for a more <em className="font-normal">handmade</em> world.</h1>
-         <p className="mt-4 max-w-[570px] text-[15px] leading-7 text-[#3F4B57] sm:text-[17px]">Discover crochet PDF patterns for miniature keychains, stylish handmade bags, baby booties and accessories. Choose a project, view materials and download the instructions after checkout.</p>
-         <div className="mt-6 flex flex-wrap gap-3">
-           <Link href="/collections/crochet-patterns" className="dyasse-button-primary">Explore crochet patterns <ArrowRight size={17}/></Link>
-           <Link href="/collections/keychains" className="dyasse-button-secondary">Crochet keychain patterns <ArrowUpRight size={16}/></Link>
-         </div>
-         <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3 border-t border-[#D4E4EE] pt-5 text-xs text-[#354455]">
-           <span className="inline-flex items-center gap-2"><FileText size={16}/> Downloadable PDF patterns</span>
-           <span className="inline-flex items-center gap-2"><Heart size={16}/> Thoughtful handmade projects</span>
-           <span className="inline-flex items-center gap-2"><ShieldCheck size={16}/> Clear product details</span>
-         </div>
-       </div>
-       <div className="relative min-h-[245px] overflow-hidden lg:min-h-full">
-         {products[0]?.image_url ? <Image src={products[0].image_url} alt={productCoverAlt(products[0])} fill priority sizes="(min-width:1024px) 47vw, 100vw" className="object-cover"/> : <div aria-hidden="true" className="dyasse-hero-photo absolute inset-0"/>}
-         <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,#EAF5FC_0%,transparent_24%)] lg:bg-[linear-gradient(90deg,#EFF8FD_0%,transparent_29%)]"/>
-         <div className="absolute bottom-6 left-6 border border-white/65 bg-white/90 p-4 shadow-sm backdrop-blur sm:left-10 lg:bottom-9">
-           <p className="font-serif text-xl italic text-[#172231]">A little more handmade.</p>
-           <p className="mt-1 text-[10px] font-bold uppercase tracking-[.14em] text-[#781D35]">A world of patterns to explore</p>
-         </div>
-       </div>
+ return <div className="bg-[#FCFAF6] text-[#27312E]">
+  <section className="relative overflow-hidden border-b border-[#E5DED5] bg-[#F2E9DF]">
+   <div className="pointer-events-none absolute -left-32 -top-32 h-96 w-96 rounded-full border-[75px] border-[#E8DCD0] opacity-70" aria-hidden="true"/>
+   <div className="relative mx-auto grid max-w-[1420px] lg:min-h-[595px] lg:grid-cols-[1.03fr_.97fr]">
+    <div className="flex flex-col justify-center px-6 py-14 sm:px-10 lg:px-16 lg:py-20">
+     <div className="flex items-center gap-4"><span className="h-px w-12 bg-[#926675]"/><p className="text-[11px] font-bold uppercase tracking-[.24em] text-[#88576C]">THE DYASSE PATTERN ATELIER</p></div>
+     <h1 className="mt-7 max-w-2xl font-serif text-[clamp(3.55rem,5.8vw,6.9rem)] leading-[.99] tracking-[-.065em]">Made with yarn.<br/><em className="font-normal text-[#92576B]">Made with love.</em></h1>
+     <p className="mt-7 max-w-xl text-[16px] leading-9 text-[#655F57]">Discover thoughtful crochet and knitting PDF patterns for bags, tiny keychains, baby booties and more. Browse actual project details, choose a design and download the instructions after checkout.</p>
+     <div className="mt-9 flex flex-wrap gap-3"><Link href="/patterns" className="dyasse-button-primary">Shop all PDF patterns <ArrowRight size={18}/></Link><Link href="/academy" className="dyasse-button-secondary !border-[#BDAFA1] !bg-white/80">Explore the free academy <BookOpen size={18}/></Link></div>
+     <div className="mt-10 flex flex-wrap gap-x-6 gap-y-3 border-t border-[#DDCFC2] pt-6 text-xs font-semibold text-[#696357]"><span><FileText size={16} className="mr-2 inline text-[#815367]"/>Digital PDF patterns</span><span><ShieldCheck size={16} className="mr-2 inline text-[#815367]"/>Secure checkout</span><span><Heart size={16} className="mr-2 inline text-[#815367]"/>Original maker projects</span></div>
+    </div>
+    <div className="relative grid min-h-[400px] grid-cols-[1.15fr_.85fr] grid-rows-2 gap-2 bg-[#E5DCD1] p-2 lg:min-h-full lg:gap-3 lg:p-3">
+     <div className="relative row-span-2 overflow-hidden rounded-[20px] bg-[#D8C7B8]">
+      {hero?.image_url?<Image src={hero.image_url} alt={productCoverAlt(hero)} fill priority sizes="(min-width:1024px) 29vw, 60vw" className="object-cover"/>:null}
+      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#1A2920]/70 via-transparent to-transparent px-6 pb-6 pt-24"><p className="text-xs font-bold uppercase tracking-[.13em] text-white">PDF PATTERNS · DYASSE SHOP</p></div>
      </div>
-   </section>
-
-   <section className="border-b border-[#E3EFF5] bg-white">
-     <div className="mx-auto grid max-w-7xl gap-3 px-5 py-5 text-[12px] font-semibold text-[#364959] sm:grid-cols-3 sm:gap-0 sm:px-8">
-       {[{icon:FileText,t:'Digital downloads',d:'No physical item shipped'},{icon:CheckCircle2,t:'Understand your project',d:'Read details before buying'},{icon:ShieldCheck,t:'Secure PDF checkout',d:'For reviewed patterns ready for sale'}].map(({icon:Icon,t,d})=><div key={t} className="flex items-center gap-3 py-2 sm:justify-center sm:border-r sm:border-[#E3EFF5] sm:last:border-r-0">
-         <Icon size={19} className="shrink-0 text-[#781D35]" strokeWidth={1.6}/><span><strong className="block">{t}</strong><span className="mt-0.5 block text-[11px] font-normal text-[#637587]">{d}</span></span>
-       </div>)}
-     </div>
-   </section>
-
-   <section id="collections" className="mx-auto max-w-7xl scroll-mt-24 px-5 pb-12 pt-12 sm:px-8">
-     <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
-       <div><p className="dyasse-eyebrow">FIND YOUR NEXT PROJECT</p><h2 className="mt-2 font-serif text-[clamp(2.2rem,3vw,3.2rem)] tracking-[-.045em]">Shop by category</h2></div>
-       <Link href="/guides" className="inline-flex items-center gap-2 border-b border-[#781D35] pb-1 text-[13px] font-bold text-[#781D35]">Explore crochet guides <ArrowUpRight size={16}/></Link>
-     </div>
-     <CategoryCarousel items={categoryItems}/>
-     <nav id="all-categories" aria-label="Crochet project guides" className="mt-5 flex flex-wrap gap-2">
-       {more.map(x=><Link key={x.href} href={x.href} className="rounded-full border border-[#DAE8F0] bg-[#F5FAFC] px-4 py-2 text-xs font-semibold text-[#27384B] hover:border-[#AFCAD9]">{x.label} <span className="text-[#781D35]">↗</span></Link>)}
-       <Link href="/patterns" className="rounded-full border border-[#C9DCE7] bg-white px-4 py-2 text-xs font-bold text-[#781D35] hover:border-[#AFCAD9]">Browse all {allProducts.length} released PDF patterns ↗</Link>
-       <Link href="/guides" className="rounded-full border border-[#C9DCE7] bg-white px-4 py-2 text-xs font-bold text-[#781D35] hover:border-[#AFCAD9]">All crochet guides ↗</Link>
-     </nav>
-   </section>
-
-   <section className="border-y border-[#E1EDF4] bg-[#F9FCFE]">
-     <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8">
-       <div className="mb-7 flex items-end justify-between gap-4">
-         <div><p className="dyasse-eyebrow">THE PATTERN LIBRARY</p><h2 className="mt-2 font-serif text-[clamp(2.2rem,3vw,3.2rem)] tracking-[-.045em]">Featured patterns</h2></div>
-         {products.length>0?<Link href="/collections/crochet-patterns" className="text-sm font-bold text-[#781D35]">Explore released patterns <ArrowUpRight size={15} className="inline"/></Link>:null}
-       </div>
-       {products.length>0?<div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{products.map(p=><ProductCard key={p.id} product={p}/>)}</div>
-       :<div className="grid overflow-hidden rounded-[22px] border border-[#DCEAF2] bg-white md:grid-cols-[1fr_.65fr]">
-          <div className="p-8 sm:p-10"><div className="dyasse-eyebrow"><Sparkles size={15}/> From the studio</div>
-            <h3 className="mt-4 font-serif text-[clamp(2rem,4vw,3rem)] leading-[1.14] text-[#172231]">The first patterns are being prepared.</h3>
-            <p className="mt-4 max-w-xl text-sm leading-7 text-[#526475]">We're reviewing PDF instructions, photographs and checkout details before release. Only verified designs will appear here for purchase — no placeholders or untested files.</p>
-            <Link href="/collections/keychains" className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-[#781D35]">Shop crochet keychain patterns <ArrowUpRight size={17}/></Link>
-          </div>
-          <div className="dyasse-hero-photo min-h-[190px] bg-center"/>
-         </div>}
-     </div>
-   </section>
-
-   {christmasProducts.length > 0 ? <section aria-labelledby="holiday-patterns-heading" className="mx-auto max-w-7xl px-5 py-12 sm:px-8">
-     <div className="flex flex-wrap items-end justify-between gap-5">
-       <div><p className="dyasse-eyebrow">HANDMADE HOLIDAY IDEAS · DIGITAL PDF PATTERNS</p>
-         <h2 id="holiday-patterns-heading" className="mt-2 font-serif text-[clamp(2rem,3vw,3rem)] tracking-[-.04em]">Christmas crochet PDF patterns</h2>
-         <p className="mt-3 max-w-2xl text-sm leading-7 text-[#4A6071]">Make a miniature Christmas tree keychain or Santa-inspired baby booties. Compare the real finished design, required materials and pattern details before buying downloadable crochet instructions.</p></div>
-       <Link href="/collections/christmas-crochet" className="inline-flex items-center gap-2 text-sm font-bold text-[#781D35] underline underline-offset-4">Explore Christmas crochet patterns <ArrowUpRight size={16}/></Link>
-     </div>
-     <div className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{christmasProducts.slice(0,4).map(p=><ProductCard key={p.id} product={p}/>)}</div>
-   </section> : null}
-
-   <section aria-labelledby="shop-crochet-patterns" className="mx-auto max-w-7xl px-5 py-12 sm:px-8">
-     <div className="max-w-4xl">
-       <p className="dyasse-eyebrow">DIGITAL CROCHET PATTERN LIBRARY</p>
-       <h2 id="shop-crochet-patterns" className="mt-3 font-serif text-[clamp(2rem,3vw,2.9rem)] tracking-[-.04em]">Find your next crochet PDF pattern</h2>
-       <p className="mt-4 text-[15px] leading-8 text-[#4A5F70]">Browse downloadable crochet instructions by the project you want to make. Discover <Link className="font-semibold text-[#781D35] underline underline-offset-4" href="/collections/keychains">crochet keychain patterns</Link> for miniature bag charms, <Link className="font-semibold text-[#781D35] underline underline-offset-4" href="/collections/crochet-bags">crochet bag patterns</Link> for handbags and pouches, and <Link className="font-semibold text-[#781D35] underline underline-offset-4" href="/collections/baby-shoes">crochet baby booties patterns</Link>. Discover <Link className="font-semibold text-[#781D35] underline underline-offset-4" href="/collections/amigurumi">amigurumi crochet PDF patterns</Link> for small plush characters and <Link className="font-semibold text-[#781D35] underline underline-offset-4" href="/collections/knitting-patterns">knitting PDF patterns</Link> for scarves, headbands and hats. Each product page shows its actual design, digital format and project information so you can select the PDF that suits you.</p>
-     </div>
-   </section>
-
-
-   <ShopConfidence/>
-
-   <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8">
-     <div className="grid items-center gap-9 rounded-[24px] border border-[#DDECF4] bg-[#EAF6FC] p-8 sm:p-11 lg:grid-cols-[.9fr_1.1fr]">
-       <div><p className="dyasse-eyebrow">LEARN THE LITTLE DETAILS</p><h2 className="mt-4 font-serif text-[clamp(2.3rem,4vw,3.3rem)] leading-[1.12]">Create with confidence.</h2>
-         <p className="mt-4 text-[15px] leading-8 text-[#435468]">Learn crochet abbreviations, read stitch counts and check gauge. Knitting too? Explore our free row-by-row knitting PDF guide.</p>
-       </div>
-       <div className="grid gap-3">
-         <Link href="/guides/crochet-patterns-for-beginners" className="flex items-center justify-between gap-5 rounded-xl bg-white px-6 py-5 font-semibold text-[#172231] shadow-sm">How to read crochet patterns <ArrowUpRight size={18} className="text-[#781D35]"/></Link>
-         <Link href="/guides/choosing-yarn-for-crochet-bags" className="flex items-center justify-between gap-5 rounded-xl bg-white px-6 py-5 font-semibold text-[#172231] shadow-sm">Choosing yarn for crochet bags <ArrowUpRight size={18} className="text-[#781D35]"/></Link>
-       </div>
-     </div>
-   </section>
-
-   <section className="border-t border-[#E3EFF5] bg-white px-5 py-16 text-center sm:px-8">
-     <BookOpen size={28} className="mx-auto text-[#781D35]" strokeWidth={1.4}/>
-     <h2 className="mt-4 font-serif text-[clamp(2.2rem,4vw,3.4rem)]">Questions before you begin?</h2>
-     <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-[#56697C]">Read how digital patterns work, what a purchase includes and how to get support.</p>
-     <Link href="/faq" className="dyasse-button-primary mt-7">Digital pattern FAQ <ArrowUpRight size={17}/></Link>
-   </section>
+     <div className="relative overflow-hidden rounded-[18px] bg-[#DCD0C3]">{detail?.image_url?<Image src={detail.image_url} alt={productCoverAlt(detail)} fill priority sizes="(min-width:1024px) 19vw, 40vw" className="object-cover"/>:null}</div>
+     <div className="flex flex-col justify-between rounded-[18px] bg-[#5F796A] p-5 text-white sm:p-7"><Sparkles size={26} strokeWidth={1.3}/><div><p className="font-serif text-[clamp(1.4rem,2.5vw,2.3rem)] leading-tight">Learn the craft.<br/>Make it yours.</p><Link href="/academy" className="mt-5 inline-flex items-center gap-2 text-xs font-bold underline underline-offset-4">Visit the Academy <ArrowUpRight size={16}/></Link></div></div>
+    </div>
+   </div>
+  </section>
+  <section className="border-b border-[#E9E2D9] bg-white"><div className="mx-auto grid max-w-7xl gap-4 px-6 py-6 text-xs text-[#625E58] sm:grid-cols-3 sm:px-8">
+   {[{Icon:FileText,title:'Download the PDF',desc:'Digital files, not finished objects'},{Icon:CheckCircle2,title:'Read the details',desc:'Materials and design notes before buying'},{Icon:BookOpen,title:'Learn the stitches',desc:'Crochet and knitting course paths'}].map(({Icon,title,desc})=><div key={title} className="flex items-center gap-3 sm:justify-center"><Icon size={23} strokeWidth={1.5} className="shrink-0 text-[#916378]"/><span><strong className="block text-[#2D3A33]">{title}</strong><span className="mt-0.5 block">{desc}</span></span></div>)}
+  </div></section>
+  <section className="mx-auto max-w-7xl px-6 py-16 sm:px-8 lg:py-24">
+   <div className="mb-9 flex flex-wrap items-end justify-between gap-5"><div><p className="text-xs font-bold uppercase tracking-[.2em] text-[#996C75]">FIND YOUR NEXT MAKE</p><h2 className="mt-3 font-serif text-[clamp(2.6rem,4vw,4.2rem)] tracking-[-.04em]">Explore the collections.</h2></div><Link href="/patterns" className="text-sm font-bold text-[#85566A] underline underline-offset-4">All {published.length} released patterns <ArrowUpRight size={16} className="inline"/></Link></div>
+   <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    {collectionCards.map((cat,i)=><Link key={cat.slug} href={'/collections/'+cat.slug} className="group overflow-hidden rounded-[24px] border border-[#E5DCD1] bg-white transition hover:-translate-y-1 hover:shadow-[0_15px_40px_rgba(40,32,25,.07)]">
+     <div className="relative aspect-[4/3] overflow-hidden bg-[#EDE5DC]">{cat.image?<Image src={cat.image} alt={cat.name+' — Dyasse pattern collection'} fill sizes="(min-width:1024px) 23vw,(min-width:640px) 44vw,90vw" className="object-cover transition duration-500 group-hover:scale-105" loading="lazy" decoding="async"/>:null}<span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1.5 text-[10px] font-bold tracking-[.1em] text-[#6A4E53]">{String(i+1).padStart(2,'0')}</span></div>
+     <div className="flex items-start justify-between gap-3 p-5"><div><h3 className="font-serif text-[22px] leading-tight">{cat.name}</h3><p className="mt-2 text-xs text-[#81766E]">{cat.hint}</p></div><ArrowUpRight size={18} className="mt-1 shrink-0 text-[#87566C]"/></div>
+    </Link>)}
+   </div>
+  </section>
+  <section className="border-y border-[#D9DAD1] bg-[#E6EEE6]">
+   <div className="mx-auto grid max-w-7xl gap-12 px-6 py-16 sm:px-8 lg:grid-cols-[.9fr_1.1fr] lg:items-center lg:py-20">
+    <div><span className="inline-flex items-center gap-2 rounded-full bg-[#D3E3D5] px-4 py-2 text-[11px] font-bold uppercase tracking-[.13em] text-[#456A56]"><BookOpen size={16}/> FREE MAKER ACADEMY</span>
+     <h2 className="mt-6 font-serif text-[clamp(2.8rem,4.6vw,4.9rem)] leading-[1.06] tracking-[-.05em]">Learn the stitch.<br/><em className="font-normal text-[#4D7864]">Love the process.</em></h2>
+     <p className="mt-6 max-w-lg text-sm leading-8 text-[#576D5F]">From the first slip knot or cast-on to shaping, cables, swatches and small original designs. Explore 24 detailed lessons across two structured courses with diagrams, practice tasks and progress tracking.</p>
+     <Link href="/academy" className="dyasse-button-primary mt-7">Discover the free courses <ArrowRight size={17}/></Link>
+     <p className="mt-4 flex max-w-lg items-start gap-2 text-xs leading-6 text-[#587063]"><LockKeyhole size={16} className="mt-1 shrink-0"/> Full lessons require an account and secure card verification. No course fee or subscription. Verification is available only when the payment provider is configured.</p>
+    </div>
+    <div className="grid gap-4 sm:grid-cols-2">
+     <Link href="/academy/crochet" className="group overflow-hidden rounded-[24px] border border-[#CAD9CA] bg-white"><AcademyDiagram kind="chain" colour="#906477"/><div className="flex items-center justify-between px-6 pb-6 pt-3"><span><strong className="block font-serif text-2xl">Crochet course</strong><span className="mt-1 block text-xs text-[#7A7166]">12 guided lessons</span></span><ArrowRight size={20} className="text-[#87586E]"/></div></Link>
+     <Link href="/academy/knitting" className="group overflow-hidden rounded-[24px] border border-[#CAD9CA] bg-white"><AcademyDiagram kind="knit" colour="#4D7465"/><div className="flex items-center justify-between px-6 pb-6 pt-3"><span><strong className="block font-serif text-2xl">Knitting course</strong><span className="mt-1 block text-xs text-[#7A7166]">12 guided lessons</span></span><ArrowRight size={20} className="text-[#4D7465]"/></div></Link>
+    </div>
+   </div>
+  </section>
+  <section className="mx-auto max-w-7xl px-6 py-16 sm:px-8 lg:py-24"><div className="mb-9 flex flex-wrap items-end justify-between gap-5"><div><p className="text-xs font-bold uppercase tracking-[.2em] text-[#996C75]">FROM THE PATTERN LIBRARY</p><h2 className="mt-3 font-serif text-[clamp(2.6rem,4vw,4.1rem)] tracking-[-.04em]">Pieces worth making.</h2><p className="mt-4 max-w-2xl text-sm leading-7 text-[#746D63]">Every item below is a downloadable pattern. Check its materials, measurements and construction in the individual listing before purchase.</p></div><Link href="/patterns" className="text-sm font-bold text-[#85566A] underline underline-offset-4">Explore the full pattern library <ArrowUpRight size={16} className="inline"/></Link></div>
+   {featured.length>0?<div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{featured.map(p=><ProductCard key={p.id} product={p}/>)}</div>:<p className="text-sm">Products are temporarily unavailable. Please check again later.</p>}
+  </section>
+  <ShopConfidence/>
+  <section className="border-t border-[#E8DDD2] bg-[#F1E8DD] px-6 py-16 text-center sm:px-8 lg:py-20">
+   <Scissors size={28} className="mx-auto text-[#935D72]" strokeWidth={1.5}/>
+   <h2 className="mx-auto mt-5 max-w-3xl font-serif text-[clamp(2.4rem,4vw,4rem)] leading-tight">A beautiful pattern starts with the right details.</h2>
+   <p className="mx-auto mt-5 max-w-2xl text-sm leading-8 text-[#70665C]">Need to decode a crochet abbreviation, choose yarn for a handmade bag or understand a PDF? Browse the free practical guides, or visit the Academy for a structured lesson path.</p>
+   <div className="mt-7 flex flex-wrap justify-center gap-3"><Link href="/guides" className="dyasse-button-primary">Read the maker guides <ArrowRight size={16}/></Link><Link href="/academy" className="dyasse-button-secondary !bg-white">View the Academy <BookOpen size={17}/></Link></div>
+  </section>
  </div>
 }

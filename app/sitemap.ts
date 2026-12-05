@@ -23,12 +23,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // File-content modification dates verified from GitHub history. Do not
   // stamp every URL with the build date: Google ignores inaccurate lastmod.
   const sourceModified: Record<string, string> = {
-    '/': '2026-11-27',
+    '/': '2026-12-05',
     '/about': '2026-11-27',
     '/contact': '2026-12-04',
     '/faq': '2026-11-08T11:07:46Z',
     '/privacy': '2026-11-10T12:11:47Z',
     '/guides': '2026-12-04',
+    '/academy': '2026-12-05',
+    '/academy/crochet': '2026-12-05',
+    '/academy/knitting': '2026-12-05',
     '/patterns': '2026-11-27',
     '/guides/crochet-patterns-for-beginners': '2026-12-05',
     '/guides/knitting-patterns-for-beginners': '2026-12-05',
