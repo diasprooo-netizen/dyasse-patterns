@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 import { ArrowLeft, FileText, ShieldCheck } from 'lucide-react'
 export const metadata:Metadata={title:{absolute:'Terms of Service | Dyasse Shop'},description:'Terms for purchasing digital crochet, knitting and beading PDF patterns, educational access, licensing and customer support at Dyasse Shop.',alternates:{canonical:'/terms'},openGraph:{type:'website',title:'Terms of Service | Dyasse Shop',description:'Terms for digital PDF pattern purchases, licensing, Academy access and buyer support.',url:'/terms'},robots:{index:true,follow:true}}
 export default function TermsPage(){
- return <main className="min-h-screen bg-[#FCFAF6] px-5 py-16 text-[#2B352E] sm:px-8"><article className="mx-auto max-w-4xl">
+ return <main className="min-h-screen bg-[#FAF8F5] px-5 py-16 text-[#2B352E] sm:px-8"><article className="mx-auto max-w-4xl">
   <Link href="/" className="inline-flex items-center gap-2 text-sm font-semibold text-[#785568]"><ArrowLeft size={17}/> Return to Dyasse Shop</Link>
   <div className="mt-10 rounded-[28px] bg-[#EFE7DC] p-8 sm:p-12"><p className="text-xs font-bold uppercase tracking-[.2em] text-[#906776]">CUSTOMER INFORMATION</p><h1 className="mt-4 font-serif text-5xl tracking-[-.04em]">Terms of Service</h1><p className="mt-5 max-w-2xl text-sm leading-8 text-[#675F57]">These terms explain what you receive when you buy a digital pattern or use the learning resources at Dyasse Shop. Last updated: 5 December 2026.</p></div>
   <div className="mt-10 grid gap-8 rounded-[25px] border border-[#E6DCD0] bg-white p-7 sm:p-11">
