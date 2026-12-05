@@ -25,6 +25,8 @@ export type Database = {
       product_reviews: Table
       customer_favorites: Table
       customer_offer_preferences: Table
+      academy_enrollments: Table
+      academy_progress: Table
       paypal_cart_orders: Table
       paypal_cart_order_items: Table
     }
