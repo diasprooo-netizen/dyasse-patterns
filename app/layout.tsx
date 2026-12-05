@@ -4,6 +4,8 @@ import { Analytics } from '@vercel/analytics/next'
 import Script from 'next/script'
 import { CookielessAnalytics } from '@/components/cookieless-analytics'
 import { SiteChrome } from '@/components/site-chrome'
+import { AdSenseLoader } from '@/components/adsense-loader'
+import { adsenseConfig } from '@/lib/adsense-config'
 import { CartProvider } from '@/context/CartContext'
 import { FavoritesProvider } from '@/context/FavoritesContext'
 import { Toaster } from 'sonner'
@@ -39,7 +41,7 @@ const gaBootstrap = gaConfigured ? `
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   // Pinterest website-claim code from the seller's verification file.
-  other: { 'p:domain_verify': 'a0af1bd1feb8136add284518f1977505' },
+  other: { 'p:domain_verify': 'a0af1bd1feb8136add284518f1977505', ...(adsenseConfig.clientId ? {'google-adsense-account':adsenseConfig.clientId} : {}) },
   title: { default: 'Crochet PDF Patterns: Keychains, Bags & Accessories | Dyasse Shop', template: '%s | Dyasse Shop' },
   description: 'Shop crochet PDF patterns for miniature keychains, handmade bags, baby booties and accessories. Browse designs, materials and digital downloads.',
   robots: { index: IS_OFFICIAL_DOMAIN, follow: IS_OFFICIAL_DOMAIN },
@@ -60,7 +62,7 @@ const atelierDisplay = Cormorant_Garamond({subsets:['latin'],weight:['400','500'
 const atelierBody = Plus_Jakarta_Sans({subsets:['latin'],weight:['400','500','600'],display:'swap',variable:'--font-atelier-body'})
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en" className={atelierDisplay.variable+" "+atelierBody.variable}><body className="min-h-screen bg-background font-sans text-foreground antialiased"><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(websiteSchema) }} /><CartProvider><FavoritesProvider><SiteChrome>{children}</SiteChrome><Toaster richColors position="bottom-right"/></FavoritesProvider></CartProvider>{process.env.NODE_ENV === 'production' && <Analytics />}<CookielessAnalytics />{gaConfigured && process.env.NODE_ENV === 'production' ? <>
+  return <html lang="en" className={atelierDisplay.variable+" "+atelierBody.variable}><body className="min-h-screen bg-background font-sans text-foreground antialiased"><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(websiteSchema) }} /><CartProvider><FavoritesProvider><SiteChrome>{children}</SiteChrome><Toaster richColors position="bottom-right"/></FavoritesProvider></CartProvider>{process.env.NODE_ENV === 'production' && <Analytics />}<CookielessAnalytics /><AdSenseLoader/>{gaConfigured && process.env.NODE_ENV === 'production' ? <>
     <Script id="dyasse-ga4-consent-bootstrap" strategy="beforeInteractive">{gaBootstrap}</Script>
     <Script id="dyasse-ga4-script" src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaMeasurementId)}`} strategy="afterInteractive" />
   </> : null}</body></html>
