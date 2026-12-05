@@ -19,8 +19,17 @@ export async function generateMetadata({params}:Props):Promise<Metadata>{
  const published=isPublicAcademyLesson(params.craft,lesson.slug)
  if(!published)return {title:'Member lesson',robots:{index:false,follow:false}}
  const title=lesson.title+' — Free '+academy[params.craft].label+' Lesson'
+ const shortTitles:Record<string,string>={
+  'crochet/tools-and-yarn':'Crochet Hooks & Yarn Basics | Dyasse Shop',
+  'crochet/slip-knot-and-chain':'Crochet Slip Knot & Foundation Chain | Dyasse',
+  'crochet/single-crochet-rows':'Single Crochet Rows: Beginner Tutorial | Dyasse',
+  'knitting/needles-yarn-and-tension':'Knitting Needles & Yarn Tension | Dyasse',
+  'knitting/cast-on-basics':'How to Cast On Knitting Stitches | Dyasse',
+  'knitting/knit-stitch-garter':'Knit Stitch & Garter Fabric Guide | Dyasse',
+ }
+ const searchTitle=shortTitles[params.craft+'/'+lesson.slug]||title
  const description=lesson.summary+' Follow the illustrated, step-by-step maker exercise and skill checks.'
- return {title:{absolute:title+' | Dyasse Shop'},description:description.slice(0,153),
+ return {title:{absolute:searchTitle},description:description.slice(0,153),
    alternates:{canonical:lessonHref(params.craft,lesson.slug)},robots:{index:true,follow:true},
    openGraph:{type:'article',title,description:description.slice(0,153),url:lessonHref(params.craft,lesson.slug)}}
 }
