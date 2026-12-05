@@ -1,0 +1,51 @@
+name: Notify IndexNow of published page updates
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'app/**'
+      - 'components/**'
+      - 'lib/**'
+      - 'public/**'
+      - 'scripts/submit-indexnow-sitemap.mjs'
+      - '.github/workflows/indexnow.yml'
+  workflow_dispatch:
+    inputs:
+      all:
+        description: 'One-time full sitemap submission (only after deployment)'
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow-dyasse-prod
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Submit changed canonical sitemap URLs
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.all || false }}" = "true" ]; then
+            node scripts/submit-indexnow-sitemap.mjs --apply --all
+          elif git diff --name-only HEAD^ HEAD | grep -Fqx 'public/47493421c2204e44b658f3c76470a80f.txt'; then
+            # First-time activation. The key file must be live before submission.
+            node scripts/submit-indexnow-sitemap.mjs --apply --all
+          else
+            # Ongoing deploys: only URLs with recent truthful sitemap lastmod.
+            node scripts/submit-indexnow-sitemap.mjs --apply --recent-days=3
+          fi
