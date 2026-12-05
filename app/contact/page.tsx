@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import { ArrowLeft, ArrowUpRight, Download, FileText, HelpCircle, LockKeyhole, MessageCircle, ShieldCheck, Mail } from 'lucide-react'
 
 const supportEmail=process.env.NEXT_PUBLIC_SUPPORT_EMAIL?.trim() || 'dyasse@gmail.com'
+const [supportLocalPart,supportDomainPart]=supportEmail.split('@')
 
 export const metadata: Metadata = {
   title: 'Contact Support',
@@ -22,7 +23,7 @@ export default function Contact() {
           Have a question about a crochet pattern, payment or PDF download? Choose the support route that matches your order.
         </p>
         <div className="mt-8 rounded-2xl border border-[#DCCDBF] bg-white p-5"><p className="text-xs font-bold uppercase tracking-[.12em] text-[#7E5264]">Email us — no account required</p><a className="mt-2 inline-flex items-center gap-2 break-all text-lg font-semibold text-[#273C32] underline underline-offset-4" href={'mailto:'+supportEmail}><Mail size={20}/>{supportEmail}</a><p className="mt-2 text-xs leading-6 text-[#706B63]">For downloads, pattern corrections, refunds or privacy requests. We aim to respond within 2 business days; timing is not guaranteed.</p></div>
-        <div className="mt-4 text-sm leading-7 text-[#4A4540]"><strong className="font-semibold">Readable support address:</strong>{' '}<span>dyasse</span><span>@gmail.com</span><span className="ml-2 text-xs text-[#73695F]">(also displayed without an email hyperlink for browsers with Cloudflare email protection)</span></div>
+        <div className="mt-4 text-sm leading-7 text-[#4A4540]"><strong className="font-semibold">Readable support address:</strong>{' '}<span>{supportLocalPart}</span><span>@{supportDomainPart}</span><span className="ml-2 text-xs text-[#73695F]">(also displayed without an email hyperlink for browsers with Cloudflare email protection)</span></div>
         <Link href="/support" className="mt-8 inline-flex min-h-12 items-center gap-2 rounded-full bg-[#781D35] px-6 text-sm font-bold text-white hover:bg-[#60162A]">
           <MessageCircle size={18} /> Open Dyasse support chat <ArrowUpRight size={16} />
         </Link>
