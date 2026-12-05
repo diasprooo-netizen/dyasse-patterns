@@ -42,9 +42,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     description,
     alternates: { canonical: url },
     openGraph: {
-      // The OpenGraph runtime supports product; the TS website cast is needed
-      // because Next.js 14's public OpenGraph type union omits 'product'.
-      type: offer ? ('product' as 'website') : 'website',
+      // Next.js 14 throws at runtime for unsupported OpenGraph type "product".
+      // Keep supported og:type=website; verified Product/Offer JSON-LD
+      // and price metadata still describe the purchasable digital pattern.
+      type: 'website',
       url,
       siteName: SITE_NAME,
       title: `${title} | ${SITE_NAME}`,
