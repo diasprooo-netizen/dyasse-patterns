@@ -73,7 +73,13 @@ async function ensurePrivateBackup(){
 }
 async function ensureBackup(key,bytes,contentType){
  const {data,error}=await storage.from(BACKUP).download(key)
- if(!error&&data){const backupSize=(await data.arrayBuffer()).byteLength;if(backupSize!==bytes)throw new Error('Existing backup size mismatch: '+key);return}
+ if(!error&&data){const backupSize=(await data.arrayBuffer()).byteLength;if(backupSize!==bytes)throw new Error('Existing backup size mismatch: '+key)
+  const current=await storage.from(BUCKET).download(key)
+  if(current.error||!current.data)throw new Error('Cannot download original: '+key)
+  const original=Buffer.from(await current.data.arrayBuffer())
+  if(original.length!==bytes)throw new Error('Original size changed since backup: '+key)
+  return original
+ }
  const downloaded=await storage.from(BUCKET).download(key)
  if(downloaded.error||!downloaded.data)throw new Error('Original download failed: '+key)
  const body=Buffer.from(await downloaded.data.arrayBuffer())
@@ -125,12 +131,12 @@ WHERE p.image_url IN (SELECT old_url FROM dyasse_image_rewrites)
 -- Atomic update of both image_url and ordered gallery_images per record:
 UPDATE public.products p SET
  image_url=coalesce((SELECT m.new_url FROM dyasse_image_rewrites m WHERE m.old_url=p.image_url),p.image_url),
- gallery_images=ARRAY(
+ gallery_images=CASE WHEN p.gallery_images IS NULL THEN NULL ELSE ARRAY(
    SELECT coalesce(m.new_url,g.url)
    FROM unnest(coalesce(p.gallery_images,ARRAY[]::text[])) WITH ORDINALITY g(url,ordinal)
    LEFT JOIN dyasse_image_rewrites m ON m.old_url=g.url
    ORDER BY g.ordinal
- )
+ ) END
 WHERE p.image_url IN (SELECT old_url FROM dyasse_image_rewrites)
    OR EXISTS (SELECT 1 FROM unnest(coalesce(p.gallery_images,ARRAY[]::text[])) g(url) JOIN dyasse_image_rewrites m ON m.old_url=g.url);
 COMMIT;
@@ -138,15 +144,16 @@ COMMIT;
 }
 async function run(){
  const all=await listAll()
- const candidates=all.filter(x=>x.bytes>SIZE||/\.(?:jpe?g|png)$/i.test(x.key)).sort((a,b)=>b.bytes-a.bytes).slice(0,LIMIT)
- const baseStats={mode:APPLY?'staged-upload':'dry-run',bucket:BUCKET,objectsSeen:all.length,eligible:all.filter(x=>x.bytes>SIZE||/\.(?:jpe?g|png)$/i.test(x.key)).length,selected:candidates.length,over200KiB:all.filter(x=>x.bytes>204800).length,limit:Number.isFinite(LIMIT)?LIMIT:null,sourceImageConfig:'images.unoptimized=true (unchanged)'}
+ const candidates=all.filter(x=>!x.key.endsWith('.optimized.webp')&&(x.bytes>SIZE||/\.(?:jpe?g|png)$/i.test(x.key))).sort((a,b)=>b.bytes-a.bytes).slice(0,LIMIT)
+ const baseStats={mode:APPLY?'staged-upload':'dry-run',bucket:BUCKET,objectsSeen:all.length,eligible:all.filter(x=>!x.key.endsWith('.optimized.webp')&&(x.bytes>SIZE||/\.(?:jpe?g|png)$/i.test(x.key))).length,selected:candidates.length,over200KiB:all.filter(x=>x.bytes>204800).length,limit:Number.isFinite(LIMIT)?LIMIT:null,sourceImageConfig:'images.unoptimized=true (unchanged)'}
  console.log(JSON.stringify(baseStats,null,2))
  if(!APPLY){console.log('Dry-run only. NO images, database records or image URLs were modified.');return}
  await ensurePrivateBackup()
  const replacements=[],skipped=[],errors=[]
  for(const item of candidates){
-  const key=item.key.replace(/\.(?:jpe?g|png|webp)$/i,'.webp')
-  if(item.key===key){skipped.push({key:item.key,reason:'Already WebP; no in-place replacement'});continue}
+  const key=/\.webp$/i.test(item.key)
+   ? item.key.replace(/\.webp$/i,'.optimized.webp')
+   : item.key.replace(/\.(?:jpe?g|png)$/i,'.webp')
   try{
    // First establish an independent private copy of the exact original.
    const original=await ensureBackup(item.key,item.bytes,item.contentType)
