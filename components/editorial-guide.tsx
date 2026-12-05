@@ -1,3 +1,4 @@
+import { EditorialDisclosure } from '@/components/editorial-disclosure'
 import Link from 'next/link'
 import { ArrowLeft, ArrowUpRight, BookOpen, CheckCircle2 } from 'lucide-react'
 import { safeJsonLd, SITE_URL } from '@/lib/seo'
@@ -75,7 +76,7 @@ export function EditorialGuide({
         <div className="border-l-2 border-[#B08D57] bg-white p-6">
           <p className="text-sm leading-7 text-[#4D6373]">Dyasse Shop sells downloadable crochet instructions, not finished items. The exact materials, pattern sizes and construction details vary by design. Read the linked product page before buying supplies.</p>
         </div>
-        <p className="border-l-2 border-[#B08D57] bg-[#FAF8F5] px-5 py-4 text-xs leading-7 text-[#62594F]">Editorial transparency: This is an original Dyasse Shop educational guide. Links to our own published PDF patterns are product references, not undisclosed paid affiliate placements. Each pattern listing must be checked for actual materials and construction before purchase.</p>
+        <EditorialDisclosure/>
         <Link href="/guides/crochet-patterns-for-beginners" className="inline-flex items-center gap-2 font-semibold text-[#866534] underline underline-offset-4">
           <BookOpen size={17}/> How to read crochet PDF patterns <ArrowUpRight size={15}/>
         </Link>
