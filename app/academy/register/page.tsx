@@ -1,42 +1,38 @@
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
-import { CheckCircle2, CreditCard, ShieldCheck, LockKeyhole } from 'lucide-react'
-import { isCraft } from '@/lib/academy-course'
-import { academyCardVerificationReady } from '@/lib/academy-stripe'
+import { ArrowRight, CheckCircle2, Mail, ShieldCheck } from 'lucide-react'
+import { isCraft,academy } from '@/lib/academy-course'
 import { academyIdentity } from '@/lib/academy-access'
+
 export const dynamic='force-dynamic'
-export const metadata={title:'Register for Dyasse Academy',robots:{index:false,follow:false}}
-export default async function AcademyRegister({searchParams}:{searchParams?:{track?:string;cancel?:string;unavailable?:string}}){
+export const metadata={title:'Activate Your Free Academy Membership',robots:{index:false,follow:false}}
+export default async function AcademyRegister({searchParams}:{searchParams?:{track?:string;error?:string}}){
  const track=searchParams?.track||'crochet'
  if(!isCraft(track))redirect('/academy')
  const access=await academyIdentity(track)
- if(!access.user)redirect('/account/login?next='+encodeURIComponent('/academy/register?track='+track))
- if(access.verified)redirect('/academy/'+track)
- const enabled=academyCardVerificationReady()
- return <main className="min-h-[70vh] bg-[#FAF6F0] px-5 py-16 text-[#302F2A] sm:px-8">
-  <div className="mx-auto max-w-3xl overflow-hidden rounded-[30px] border border-[#E7DCCF] bg-white shadow-[0_20px_70px_rgba(54,43,33,.055)]">
-   <div className="border-b border-[#E9DED3] bg-[#F3E7DE] px-8 py-10 sm:px-12">
-    <p className="text-xs font-bold tracking-[.2em] text-[#925C6B]">ACADEMY MEMBER REGISTRATION</p>
-    <h1 className="mt-4 font-serif text-4xl tracking-[-.045em]">Your learning space starts here.</h1>
-    <p className="mt-4 text-sm leading-7 text-[#70655F]">Enrol in the free {track} course with your existing Dyasse account. The syllabus is public; full lessons and progress tracking are member-only.</p>
+ if(!access.user)redirect('/academy/join?track='+track)
+ if(access.verified)redirect('/academy/welcome?track='+track)
+ return <main className="min-h-[70vh] bg-[#FAF8F5] px-5 py-16 text-[#1A1715] sm:px-8 lg:py-24">
+  <div className="mx-auto grid max-w-5xl overflow-hidden border border-[#E2DCD2] bg-white lg:grid-cols-[.85fr_1.15fr]">
+   <div className="flex flex-col justify-between bg-[#1A1715] p-8 text-[#FAF8F5] sm:p-12">
+    <div><p className="text-[11px] font-semibold uppercase tracking-[.2em] text-[#D1B47E]">ONE LAST STEP — FREE MEMBERSHIP</p><h1 className="mt-6 font-serif text-[clamp(3.2rem,5vw,5.4rem)] font-medium leading-[.96]">Your next<br/>chapter<br/><em className="font-normal italic text-[#E6CFA8]">begins here.</em></h1><p className="mt-7 text-sm leading-8 text-[#D6CDBF]">Your secure Dyasse sign-in is ready. Activate your complete {academy[track].label.toLowerCase()} course. You can keep your membership strictly educational or opt into occasional shop news.</p></div>
+    <div className="mt-16 grid gap-3 border-t border-[#544735] pt-7 text-xs text-[#E6D9C5]"><p className="flex items-center gap-3"><CheckCircle2 size={18} className="text-[#D7B77F]"/>12 guided {track} lessons</p><p className="flex items-center gap-3"><CheckCircle2 size={18} className="text-[#D7B77F]"/>Progress saved to your account</p><p className="flex items-center gap-3"><CheckCircle2 size={18} className="text-[#D7B77F]"/>No card. No course fee. No subscription.</p></div>
    </div>
-   <div className="p-8 sm:p-12">
-    <div className="mb-7 grid gap-3 sm:grid-cols-2">
-     <div className="flex gap-3 rounded-xl bg-[#F5F8F0] p-4"><CheckCircle2 className="shrink-0 text-[#5C7D69]" size={22}/><p className="text-sm leading-6"><strong>Free lessons.</strong> No course charge and no recurring subscription.</p></div>
-     <div className="flex gap-3 rounded-xl bg-[#F5F8F0] p-4"><ShieldCheck className="shrink-0 text-[#5C7D69]" size={22}/><p className="text-sm leading-6"><strong>Secure card setup.</strong> We never see your card number or CVC.</p></div>
-    </div>
-    {!enabled?<div role="status" className="mb-7 rounded-xl border border-[#DCC7B9] bg-[#FFF8EF] p-5 text-sm leading-7 text-[#6F5548]"><strong>Card verification is not available yet.</strong> The secure payment provider is not connected. Registration cannot be completed, and Dyasse will not collect card details through a homemade form. <Link href="/contact" className="font-bold underline">Contact support</Link> for availability.</div>:null}
-    {searchParams?.unavailable?<p role="alert" className="mb-6 rounded-xl bg-[#FFF3ED] p-4 text-sm text-[#9A493C]">We could not start secure card verification. No course payment was made. Please try again later.</p>:null}
-    {searchParams?.cancel?<p className="mb-6 rounded-xl bg-[#F6F3EC] p-4 text-sm text-[#635D52]">You cancelled the verification. No course payment was made.</p>:null}
-    <form action="/api/academy/register" method="post" className="grid gap-5">
+   <div className="p-8 sm:p-12 lg:p-16">
+    <span className="inline-flex h-12 w-12 items-center justify-center border border-[#D7C9AE] text-[#866534]"><Mail size={23} strokeWidth={1.3}/></span>
+    <h2 className="mt-7 font-serif text-4xl font-medium">Activate your access.</h2>
+    <p className="mt-4 text-sm leading-8 text-[#61594F]">Your email is confirmed by Supabase sign-in. Adding a first name is optional. We never ask for a payment card to open the Academy.</p>
+    {searchParams?.error?<div role="alert" className="mt-6 border border-[#DEC5BA] bg-[#FFF7F2] p-4 text-sm leading-7 text-[#844A3B]">We couldn't save your membership. Please retry or <Link href="/contact" className="underline">contact support</Link>.</div>:null}
+    <form action="/api/academy/register" method="post" className="mt-7 grid gap-6">
      <input type="hidden" name="track" value={track}/>
-     <label className="text-sm font-semibold">Full name<input name="full_name" type="text" required minLength={2} maxLength={100} autoComplete="name" defaultValue={access.user.name||''} placeholder="Your full name" className="mt-2 w-full rounded-xl border border-[#DCCFC3] bg-white px-4 py-3.5 text-sm outline-none focus:border-[#87536D]"/></label>
-     <label className="text-sm font-semibold">Account email<input value={access.user.email} readOnly aria-readonly="true" type="email" className="mt-2 w-full rounded-xl border border-[#E2D8CE] bg-[#F8F5F1] px-4 py-3.5 text-sm text-[#5D6860]"/></label>
-     <label className="flex items-start gap-3 rounded-xl border border-[#E7DFD6] bg-[#FBF9F6] p-4 text-xs leading-6 text-[#625A53]"><input name="card_ack" type="checkbox" required className="mt-1 h-4 w-4 accent-[#784C63]"/><span>I understand this course is free, but access requires a card setup through Stripe. Stripe processes and may store the payment method. No course fee or automatic subscription will be created. My bank might show a temporary authorisation. Dyasse will not charge this card for future purchases without a separate explicit authorisation. I can request help or deletion through support.</span></label>
-     <button type="submit" disabled={!enabled} className="flex min-h-13 items-center justify-center gap-3 rounded-full bg-[#25372E] px-6 py-4 text-sm font-bold text-white disabled:cursor-not-allowed disabled:bg-[#9FA7A0]"><CreditCard size={19}/> {enabled?'Continue to secure card verification':'Card verification unavailable'}</button>
-     <p className="text-center text-xs leading-6 text-[#82776F]"><LockKeyhole size={13} className="mr-1 inline"/> No payment-card fields appear on dyasse.com. <Link href="/privacy" className="font-bold underline">Privacy details</Link>.</p>
+     <input type="hidden" name="source_url" value={'/academy/'+track}/>
+     <label className="block text-[11px] font-semibold uppercase tracking-[.12em] text-[#4A4540]">Account email<input type="email" readOnly aria-readonly="true" value={access.user.email} className="mt-3 block min-h-14 w-full border border-[#E2DCD2] bg-[#F1EDE6] px-5 text-sm font-normal tracking-normal text-[#61594F]"/></label>
+     <label className="block text-[11px] font-semibold uppercase tracking-[.12em] text-[#4A4540]">First name <span className="normal-case tracking-normal text-[#867D72]">(optional)</span><input name="first_name" type="text" minLength={2} maxLength={100} autoComplete="given-name" placeholder="What should we call you?" className="mt-3 block min-h-14 w-full border border-[#E2DCD2] bg-white px-5 text-sm font-normal tracking-normal outline-none focus:border-[#866534]"/></label>
+     <label className="flex cursor-pointer items-start gap-4 border border-[#E2DCD2] bg-[#FAF8F5] p-5 text-xs leading-7 text-[#61594F]"><input name="consent_marketing" type="checkbox" value="on" className="mt-1 h-[18px] w-[18px] shrink-0 accent-[#866534]"/><span><strong className="text-[#1A1715]">Optional:</strong> Send me occasional Dyasse Shop new pattern releases and creative inspiration. This is separate from Academy access; I can unsubscribe at any time.</span></label>
+     <button type="submit" className="flex min-h-14 items-center justify-center gap-3 bg-[#1A1715] px-6 text-sm font-semibold text-white transition hover:bg-[#3F3328]">Unlock all free lessons <ArrowRight size={17}/></button>
+     <p className="flex items-start gap-2 text-[11px] leading-6 text-[#736A61]"><ShieldCheck size={15} className="mt-1 shrink-0 text-[#866534]"/>We use your email for secure membership and service messages. Marketing consent is never preselected. <Link className="font-semibold underline" href="/privacy">Privacy policy</Link>.</p>
     </form>
-    <Link href={'/academy/'+track} className="mt-7 inline-block text-sm font-semibold text-[#81526B] underline underline-offset-4">Return to course syllabus</Link>
+    <Link href={'/academy/'+track} className="mt-7 inline-block text-xs font-semibold text-[#866534] underline underline-offset-4">Back to the course roadmap</Link>
    </div>
   </div>
  </main>
