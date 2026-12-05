@@ -22,7 +22,8 @@ function canonical(raw) {
   const url = new URL(raw)
   if (url.origin !== HOST || url.hash || url.search ||
       !(/^\/$/.test(url.pathname) || /^\/(?:product|collections|guides)\/[a-z0-9-]+\/?$/.test(url.pathname) ||
-        /^\/(?:about|contact|faq|privacy|patterns|guides)$/.test(url.pathname))) {
+        /^\/academy\/(?:crochet\/lessons\/(?:tools-and-yarn|slip-knot-and-chain|single-crochet-rows)|knitting\/lessons\/(?:needles-yarn-and-tension|cast-on-basics|knit-stitch-garter))$/.test(url.pathname) ||
+        /^\/(?:about|contact|faq|privacy|terms|refund-policy|patterns|guides|academy|academy\/crochet|academy\/knitting)$/.test(url.pathname))) {
     throw new Error('Noncanonical site URL from sitemap: ' + raw)
   }
   return url.toString()
