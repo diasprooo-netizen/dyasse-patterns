@@ -13,7 +13,9 @@ export async function generateMetadata({params}:Props):Promise<Metadata>{
  if(!isCraft(params.craft))return {}
  const c=academy[params.craft]
  const title=c.label+' — Free Guided Lessons | Dyasse Shop'
- const description=c.description+' Explore the free syllabus; full member lessons require verified registration.'
+ const description=params.craft==='crochet'
+  ? 'Learn crochet with 3 free beginner lessons, stitch illustrations, gauge tips and a complete 12-lesson course syllabus.'
+  : 'Learn knitting with 3 free beginner lessons, clear stitch diagrams, cast-on exercises and a 12-lesson course syllabus.'
  const image=params.craft==='crochet'?'https://ouvdzdhpinteofjyccfe.supabase.co/storage/v1/object/public/dyasse-product-images/product-catalog/crochet-rose-bag-pattern-3d-floral-clutch-with-gold-o-ring-handles-pdf/73d521170fa9cf2f52af202f.jpg':'https://ouvdzdhpinteofjyccfe.supabase.co/storage/v1/object/public/dyasse-product-images/product-catalog/ribbed-knit-hat-pattern-pdf-beginner-adult-folded-brim-beanie/7d500fb42ff48e66255f8549.jpg'
  return {
   title:{absolute:title},
