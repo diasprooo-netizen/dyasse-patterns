@@ -24,10 +24,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // stamp every URL with the build date: Google ignores inaccurate lastmod.
   const sourceModified: Record<string, string> = {
     '/': '2026-12-05',
-    '/about': '2026-11-27',
-    '/contact': '2026-12-04',
+    '/about': '2026-12-05',
+    '/contact': '2026-12-05',
     '/faq': '2026-11-08T11:07:46Z',
-    '/privacy': '2026-11-10T12:11:47Z',
+    '/privacy': '2026-12-05',
+    '/terms': '2026-12-05',
+    '/refund-policy': '2026-12-05',
     '/guides': '2026-12-04',
     '/academy': '2026-12-05',
     '/academy/crochet': '2026-12-05',
