@@ -1,6 +1,8 @@
 import Link from 'next/link'
 import type { Metadata } from 'next'
-import { ArrowLeft, ArrowUpRight, Download, FileText, HelpCircle, LockKeyhole, MessageCircle, ShieldCheck } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, Download, FileText, HelpCircle, LockKeyhole, MessageCircle, ShieldCheck, Mail } from 'lucide-react'
+
+const supportEmail=process.env.NEXT_PUBLIC_SUPPORT_EMAIL?.trim() || 'dyasse@gmail.com'
 
 export const metadata: Metadata = {
   title: 'Contact Support',
@@ -18,10 +20,11 @@ export default function Contact() {
         <p className="mt-6 max-w-2xl text-[16px] leading-8 text-[#526A7C]">
           Have a question about a crochet pattern, payment or PDF download? Choose the support route that matches your order.
         </p>
+        <div className="mt-8 rounded-2xl border border-[#DCCDBF] bg-white p-5"><p className="text-xs font-bold uppercase tracking-[.12em] text-[#7E5264]">Email us — no account required</p><a className="mt-2 inline-flex items-center gap-2 break-all text-lg font-semibold text-[#273C32] underline underline-offset-4" href={'mailto:'+supportEmail}><Mail size={20}/>{supportEmail}</a><p className="mt-2 text-xs leading-6 text-[#706B63]">For downloads, pattern corrections, refunds or privacy requests. We aim to respond within 2 business days; timing is not guaranteed.</p></div>
         <Link href="/support" className="mt-8 inline-flex min-h-12 items-center gap-2 rounded-full bg-[#781D35] px-6 text-sm font-bold text-white hover:bg-[#60162A]">
           <MessageCircle size={18} /> Open Dyasse support chat <ArrowUpRight size={16} />
         </Link>
-        <p className="mt-3 text-xs leading-6 text-[#526A7C]">A free Dyasse account and sign-in are required to send a message. Conversations are saved to your account; replies are not instant.</p>
+        <p className="mt-3 text-xs leading-6 text-[#526A7C]">Sign-in is required only for the optional account-linked support chat above, not for email contact.</p>
       </div>
     </section>
 
@@ -61,9 +64,10 @@ export default function Contact() {
           <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#F4E9E3] text-[#94566D]"><LockKeyhole size={27} strokeWidth={1.5} /></div>
           <h2 className="mt-6 font-serif text-[29px] leading-tight">Privacy &amp; personal data</h2>
           <p className="mt-4 text-[15px] leading-8 text-[#536B7C]">
-            To ask about personal information connected to your Dyasse account, or request access, correction or deletion, use support chat while signed in to the relevant account.
+            To ask about personal information connected to your Dyasse account, or request access, correction or deletion, email the address shown above without logging in, or use the optional secure support chat if you have an account.
           </p>
           <Link href="/privacy" className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-[#781D35] underline underline-offset-4">Read our privacy notice <ArrowUpRight size={17} /></Link>
+          <p className="mt-4 text-xs text-[#526A7C]">Other useful policies: <Link href="/terms" className="underline">Terms</Link> · <Link href="/refund-policy" className="underline">Refunds &amp; corrections</Link>.</p>
         </article>
       </div>
 
