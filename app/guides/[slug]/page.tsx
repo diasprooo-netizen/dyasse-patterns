@@ -1,3 +1,4 @@
+import { EditorialDisclosure } from '@/components/editorial-disclosure'
 import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -71,7 +72,7 @@ export default async function ProCraftGuide({params}:Props){
     <AdSenseReadyPlacement placement="guide-mid"/>
     <section className="my-14"><h2 className="font-serif text-3xl">What to do next</h2><ol className="mt-6 grid gap-3">{g.nextSteps.map((s,i)=><li key={i} className="flex gap-4 rounded-xl border border-[#E5DBD0] bg-white p-5 text-sm leading-8"><span className="font-serif text-lg text-[#9B7783]">{String(i+1).padStart(2,'0')}</span>{s}</li>)}</ol></section>
     {g.sources.length?<section className="my-10 rounded-xl border border-[#E6DED4] bg-[#F4F0EA] p-6"><h2 className="text-sm font-bold text-[#6E5261]">Reference standards &amp; further reading</h2><ul className="mt-3 space-y-2">{g.sources.map(s=><li key={s.href} className="text-sm leading-7 text-[#6A655E]"><a href={s.href} target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-4">{s.label}</a></li>)}</ul><p className="mt-4 text-xs leading-6 text-[#8A8179]">External informational sources are credited for background; no paid relationship or endorsement is implied.</p></section>:null}
-    <p className="my-10 border-l-2 border-[#8F6472] pl-5 text-xs leading-7 text-[#746A64]">Partnership disclosure: no compensated product recommendation appears in this guide. If future affiliate links are introduced, they will be explicitly identified and labelled as sponsored.</p>
+    <EditorialDisclosure/>
     <div className="mt-14 flex flex-wrap gap-3"><Link className="dyasse-button-primary" href="/guides">More free guides <ArrowRight size={17}/></Link><Link className="dyasse-button-secondary !bg-white" href="/academy">Learn in the free Academy <BookOpen size={17}/></Link></div>
    </div>
    <aside className="self-start lg:sticky lg:top-28"><div className="rounded-[24px] border border-[#E1D7CC] bg-white p-6">
