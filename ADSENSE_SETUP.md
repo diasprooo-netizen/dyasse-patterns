@@ -21,7 +21,7 @@ In Vercel → Dyasse production environment variables, set:
 
 1. Have AdSense approve the site. Confirm Google's site setup and policies and ensure the pages comply with applicable local laws.
 2. In AdSense → Privacy & messaging, publish **Google CMP** (or another Google-certified IAB TCF CMP) for the EEA, UK and Switzerland. Audit behavior before ad scripts run; existing analytics consent preferences are **not** a replacement for the advertising CMP.
-3. In AdSense, create ad units and use their real numeric slot IDs. Restrict **Auto ads** to exclude checkout, account, legal, and private Academy pages, or keep Auto ads disabled. Our script loader itself runs only on the seven public guide routes and other public educational routes (/guides/*, 6 public lessons).
+3. In AdSense, create ad units and use their real numeric slot IDs. Restrict **Auto ads** to exclude checkout, account, legal, and private Academy pages, or keep Auto ads disabled. Our script loader runs only on the 12 public guide routes (/guides/*) and 6 public Academy lessons.
 4. Set `NEXT_PUBLIC_ADSENSE_CMP_READY=true` **only after** the CMP is configured and tested, then set `NEXT_PUBLIC_ADSENSE_ENABLED=true`. Redeploy Vercel to apply environment changes.
 5. Check `https://dyasse.com/ads.txt` returns `google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0` exactly, and verify the `google-adsense-account` meta tag and page fetch status. Ads can remain empty until Google fills them.
 
