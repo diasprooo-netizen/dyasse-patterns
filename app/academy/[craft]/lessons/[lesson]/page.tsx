@@ -58,7 +58,7 @@ export default async function AcademyLessonPage({params}:Props){
      {'@type':'ListItem',position:4,name:l.title,item:url}
     ]}
    ]}:null
- return <main className="min-h-screen bg-[#FBF8F3] text-[#2F3631]">
+ return <main className="min-h-screen bg-[#FAF8F5] text-[#2F3631]">
   {schema?<script type="application/ld+json" dangerouslySetInnerHTML={{__html:safeJsonLd(schema)}}/>:null}
   <div className="mx-auto max-w-7xl px-5 py-8 sm:px-8"><nav aria-label="Breadcrumbs" className="flex flex-wrap items-center gap-3 text-xs font-semibold text-[#8E786C]"><Link href="/academy">Academy</Link><span>/</span><Link href={'/academy/'+craft}>{academy[craft].label}</Link><span>/</span><span>Lesson {idx+1}</span></nav></div>
   <div className="mx-auto grid max-w-7xl gap-10 px-5 pb-24 sm:px-8 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-14">
