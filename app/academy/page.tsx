@@ -5,7 +5,7 @@ import { academy } from '@/lib/academy-course'
 import { AcademyDiagram } from '@/components/academy-diagram'
 export const metadata:Metadata={
  title:{absolute:'Free Crochet & Knitting Courses | Dyasse Academy'},
- description:'Structured crochet and knitting lessons from first stitch to advanced projects. Explore two detailed free course paths with practice and illustrated diagrams. Account and secure card verification required for full access.',
+ description:'Learn crochet and knitting with 6 free public lessons and 18 member lessons, step-by-step exercises, stitch diagrams and maker tips.',
  alternates:{canonical:'/academy'},
  openGraph:{type:'website',title:'Learn to Crochet & Knit | Dyasse Academy',description:'Two structured maker courses with illustrated lessons and practice checkpoints.',url:'/academy'}
 }
@@ -50,7 +50,7 @@ export default function AcademyHome(){
    </div></div>
   </div></section>
   <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8"><div className="grid gap-7 rounded-[30px] border border-[#DDD3C7] bg-[#F2EAE1] p-8 sm:p-12 lg:grid-cols-[1fr_1.1fr] lg:items-center">
-    <div><span className="inline-flex gap-2 text-xs font-bold tracking-[.15em] text-[#8D5766]"><LockKeyhole size={16}/> MEMBER LEARNING SPACE</span><h2 className="mt-4 font-serif text-[clamp(2.2rem,4vw,3.4rem)] leading-tight">A place to learn privately.</h2><p className="mt-5 text-sm leading-8 text-[#6E635B]">Course outlines are public. Complete lessons require a Dyasse account with your name and verified email, plus a card setup through a secure independent payment provider. The training itself has no charge or subscription.</p></div>
+    <div><span className="inline-flex gap-2 text-xs font-bold tracking-[.15em] text-[#8D5766]"><LockKeyhole size={16}/> MEMBER LEARNING SPACE</span><h2 className="mt-4 font-serif text-[clamp(2.2rem,4vw,3.4rem)] leading-tight">A place to learn privately.</h2><p className="mt-5 text-sm leading-8 text-[#6E635B]">The first three lessons in each course are public, free and open without an account. The remaining 18 lessons require a Dyasse account and secure verification where available. The course itself has no charge or subscription.</p></div>
     <div className="grid gap-4"><div className="flex gap-4 rounded-2xl bg-white p-5"><CreditCard size={24} className="shrink-0 text-[#946A63]"/><div><strong className="text-sm">Card verification, not a payment</strong><p className="mt-2 text-xs leading-6 text-[#726A62]">We do not request card numbers on dyasse.com or create recurring course payments. Card setup can be offered only when a supported payment provider is configured; bank verification checks may apply.</p></div></div><Link href="/privacy" className="text-sm font-semibold text-[#7E4055] underline underline-offset-4">Read how your information is handled</Link></div>
    </div></section>
  </div>
