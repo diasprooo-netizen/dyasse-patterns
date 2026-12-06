@@ -559,45 +559,45 @@ export function GuideDeepDive({slug}:{slug:string}) {
   if (!guide) return null
   return <section aria-label="Additional practical guide reference" className="mx-auto max-w-6xl px-5 pb-16 sm:px-8">
     <div className="border-t border-[#D7E9F1] pt-12">
-      <h2 className="font-serif text-3xl text-[#172231]">Practical reference and examples</h2>
-      <p className="mt-3 text-sm leading-7 text-[#536879]">Examples are for learning and comparison. The instructions and measurements of the specific PDF always take priority.</p>
+      <h2 className="font-serif text-3xl text-[#1A1715]">Practical reference and examples</h2>
+      <p className="mt-3 text-sm leading-7 text-[#61594F]">Examples are for learning and comparison. The instructions and measurements of the specific PDF always take priority.</p>
       <div className="mt-9 grid gap-8 lg:grid-cols-2">
         {guide.sections.map(section=><section key={section.heading}>
           <h3 className="font-serif text-2xl text-[#273B50]">{section.heading}</h3>
           <p className="mt-3 text-[15px] leading-8 text-[#4F6575]">{section.paragraph}</p>
         </section>)}
       </div>
-      <div className="mt-12 overflow-x-auto rounded-lg border border-[#D7E5ED]">
+      <div className="mt-12 overflow-x-auto rounded-lg border border-[#E2DCD2]">
         <table className="w-full min-w-[580px] border-collapse text-left text-sm text-[#344D5F]">
           <caption className="bg-[#ECF6FC] px-5 py-4 text-left font-bold text-[#1C3348]">{guide.table.heading}</caption>
-          <thead><tr>{guide.table.columns.map(name=><th key={name} scope="col" className="border-b border-[#D7E5ED] px-5 py-3 font-bold">{name}</th>)}</tr></thead>
+          <thead><tr>{guide.table.columns.map(name=><th key={name} scope="col" className="border-b border-[#E2DCD2] px-5 py-3 font-bold">{name}</th>)}</tr></thead>
           <tbody>{guide.table.rows.map((row,i)=><tr key={i} className={i%2===0?'bg-white':'bg-[#F7FBFD]'}>{row.map((cell,j)=><td key={j} className="border-b border-[#E5EDF2] px-5 py-4 align-top">{cell}</td>)}</tr>)}</tbody>
         </table>
       </div>
-      <h2 className="mt-12 font-serif text-3xl text-[#172231]">Related project photographs</h2>
-      <p className="mt-3 text-sm leading-7 text-[#536879]">These are examples of released patterns, not step-by-step photographs for the guide.</p>
+      <h2 className="mt-12 font-serif text-3xl text-[#1A1715]">Related project photographs</h2>
+      <p className="mt-3 text-sm leading-7 text-[#61594F]">These are examples of released patterns, not step-by-step photographs for the guide.</p>
       <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {guide.images.map(item=><figure key={item.src} className="overflow-hidden rounded-lg border border-[#D7E5ED] bg-white">
+        {guide.images.map(item=><figure key={item.src} className="overflow-hidden rounded-lg border border-[#E2DCD2] bg-white">
           <Link href={item.href} className="block">
             <Image src={item.src} alt={item.alt} width={640} height={560} sizes="(min-width:1024px) 30vw,(min-width:640px) 45vw,90vw" className="aspect-[6/5] w-full object-cover"/>
             <figcaption className="p-4 text-sm leading-6 text-[#344D5F]">{item.caption}</figcaption>
           </Link>
         </figure>)}
       </div>
-      {(guideFeaturedPatterns[slug]?.length ?? 0) > 0 ? <section className="mt-12 border-t border-[#D7E5ED] pt-8" aria-label="Relevant published patterns">
-        <h2 className="font-serif text-2xl text-[#172231]">Compare related published PDF patterns</h2>
-        <p className="mt-3 max-w-3xl text-sm leading-7 text-[#536879]">Use the individual listings to check the actual techniques, materials, sizes and photos. These are digital instructions, not finished goods.</p>
+      {(guideFeaturedPatterns[slug]?.length ?? 0) > 0 ? <section className="mt-12 border-t border-[#E2DCD2] pt-8" aria-label="Relevant published patterns">
+        <h2 className="font-serif text-2xl text-[#1A1715]">Compare related published PDF patterns</h2>
+        <p className="mt-3 max-w-3xl text-sm leading-7 text-[#61594F]">Use the individual listings to check the actual techniques, materials, sizes and photos. These are digital instructions, not finished goods.</p>
         <ul className="mt-5 grid gap-3 sm:grid-cols-2">
           {guideFeaturedPatterns[slug].map(item => <li key={item.slug}>
-            <Link href={'/product/' + item.slug} className="block rounded-lg border border-[#D7E5ED] p-4 text-sm font-semibold text-[#781D35] underline underline-offset-4 hover:border-[#AFCDDC]">{item.label}</Link>
+            <Link href={'/product/' + item.slug} className="block rounded-lg border border-[#E2DCD2] p-4 text-sm font-semibold text-[#866534] underline underline-offset-4 hover:border-[#AFCDDC]">{item.label}</Link>
           </li>)}
         </ul>
       </section> : null}
-      <p className="mt-10 border-t border-[#D7E5ED] pt-5 text-sm text-[#526879]">
-        Prepared by <Link href="/about" className="font-semibold text-[#781D35] underline">Dyasse Shop</Link>.
+      <p className="mt-10 border-t border-[#E2DCD2] pt-5 text-sm text-[#526879]">
+        Prepared by <Link href="/about" className="font-semibold text-[#866534] underline">Dyasse Shop</Link>.
         {' '}First recorded guide version: <time dateTime={guide.published}>{guide.published}</time>.
         {' '}Last content update: <time dateTime={guide.modified}>{guide.modified}</time>.
-        For corrections, use <Link href="/contact" className="font-semibold text-[#781D35] underline">contact and support</Link>.
+        For corrections, use <Link href="/contact" className="font-semibold text-[#866534] underline">contact and support</Link>.
       </p>
     </div>
   </section>

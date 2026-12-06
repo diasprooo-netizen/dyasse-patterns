@@ -48,6 +48,13 @@ const sections: GuideSection[] = [
       "Compare the actual product photos, pattern notes, required supplies and digital delivery instructions before purchase. If you need help reading stitches, use our crochet abbreviation guide before beginning."
     ]
   }
+  ,{
+    "title": "Test a keychain attachment before everyday use",
+    "paragraphs": [
+      "Before fitting a split ring, make a test loop with the same yarn and hook used for the charm. Secure the tail as directed, then inspect where the ring contacts the fabric. A loose stitch may stretch when the charm catches on a zipper or key. If the pattern specifies a reinforced attachment, follow that method instead of improvising a thin chain.",
+      "Hold the finished piece by its attachment and move it in directions it will normally experience. Inspect sewn-on ears, flowers and miniature straps afterward. Keep metal fittings clear of delicate decorative stitches and check for loose ends that could snag. This is a durability check for a decorative accessory, not a toy-safety test or a guaranteed load rating."
+    ]
+  }
 ]
 const related: GuideLink[] = [
   {
