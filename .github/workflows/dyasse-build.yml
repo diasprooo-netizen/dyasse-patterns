@@ -1,7 +1,7 @@
 name: Dyasse build checks
 on:
   push:
-    branches: [feat/dyasse-storefront-seo-20261023]
+    branches: [main, feat/dyasse-storefront-seo-20261023]
   pull_request:
     branches: [main]
 permissions:
@@ -15,8 +15,13 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
-          node-version: '20'
+          node-version: '22'
       - run: corepack enable && corepack prepare pnpm@10.28.1 --activate
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec tsc --noEmit
-      - run: pnpm build
+      - run: pnpm run lint
+      - name: Production build
+        run: pnpm build
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}

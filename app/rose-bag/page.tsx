@@ -87,7 +87,7 @@ export default async function RoseBagOffer({ searchParams }: { searchParams?: { 
 
     <section className="border-y border-[#DBEAF1] bg-[#F1F8FC] px-5 py-14">
       <div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-[1fr_.85fr] md:items-center">
-        <div><h2 className="font-serif text-4xl">Know exactly what you're buying.</h2><p className="mt-4 text-sm leading-8 text-[#4C6375]">You'll receive downloadable crochet PDF instructions, not a completed handbag. Yarn, hook, lining fabric, chain and gold handles are purchased separately. The pattern is intended for crocheters comfortable with shaping and assembling 3D pieces.</p></div>
+        <div><h2 className="font-serif text-4xl">Know exactly what you&apos;re buying.</h2><p className="mt-4 text-sm leading-8 text-[#4C6375]">You&apos;ll receive downloadable crochet PDF instructions, not a completed handbag. Yarn, hook, lining fabric, chain and gold handles are purchased separately. The pattern is intended for crocheters comfortable with shaping and assembling 3D pieces.</p></div>
         <div className="rounded-2xl border border-[#D4E6F0] bg-white p-7">
           <p className="text-xs font-bold uppercase tracking-[.15em] text-[#781D35]">Your digital pattern</p>
           <p className="mt-3 font-serif text-4xl">{price}</p>

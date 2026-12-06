@@ -28,7 +28,7 @@ export default async function AdminOrders(){
    <p className="mt-2 text-sm text-[#51687B]">{gumroadConfigured() ? 'View verified Gumroad purchases alongside PayPal reporting.' : 'Gumroad reporting is not connected yet. Connect its private API access token to import sales.'}</p>
    <Link href="/admin/gumroad-sales" className="mt-4 inline-block rounded-full bg-[#781D35] px-5 py-3 text-sm font-bold text-white">Open Gumroad sales and sync</Link>
   </section>
- <p className="max-w-3xl text-sm leading-7 text-[#566D80]">PayPal order numbers and registered customer emails are saved here for download support. Buyers can download completed orders again through their own account. Never share another customer's private link.</p>
+ <p className="max-w-3xl text-sm leading-7 text-[#566D80]">PayPal order numbers and registered customer emails are saved here for download support. Buyers can download completed orders again through their own account. Never share another customer&apos;s private link.</p>
  {error?<p role="alert" className="rounded-xl bg-red-50 p-4">Could not load orders.</p>:null}
  <p className="text-sm font-semibold text-[#587187]">{orders?.length||0} recent PayPal orders</p>
 {cartOrders?.length?<section className="mt-8"><h2 className="font-serif text-2xl">Multi-pattern PayPal orders</h2>

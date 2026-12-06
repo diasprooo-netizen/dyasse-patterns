@@ -49,7 +49,7 @@ export default function Contact() {
           <p className="mt-4 text-[15px] leading-8 text-[#536B7C]">
             Bought your PDF on Gumroad? Open your Gumroad receipt to download the file. For purchase-specific assistance, reply to that receipt or use the seller contact option provided with your Gumroad order.
           </p>
-          <p className="mt-3 text-sm leading-7 text-[#536B7C]">If you prefer Dyasse's support chat, you can also contact us through a free Dyasse account.</p>
+          <p className="mt-3 text-sm leading-7 text-[#536B7C]">If you prefer Dyasse&apos;s support chat, you can also contact us through a free Dyasse account.</p>
           <Link href="/support" className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-[#866534] underline underline-offset-4">Contact us through Dyasse <ArrowUpRight size={17} /></Link>
         </article>
 
