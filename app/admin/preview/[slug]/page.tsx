@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Image from 'next/image'
 import { notFound } from 'next/navigation'
 import { requireAdmin } from '@/lib/admin-products'
 import { createClient } from '@/lib/supabase/server'
@@ -21,9 +22,9 @@ export default async function DraftPreview({ params }: { params: { slug: string 
       </div>
       <div className="mt-8 grid gap-9 lg:grid-cols-2">
         <div className="space-y-4">
-          {gallery[0] ? <img src={gallery[0]} alt={product.title} className="aspect-[4/3] w-full rounded-[22px] object-cover" /> : null}
+          {gallery[0] ? <Image unoptimized width={1200} height={900} src={gallery[0]} alt={product.title} className="aspect-[4/3] w-full rounded-[22px] object-cover" /> : null}
           {gallery.length > 1 ? <div className="grid grid-cols-4 gap-2">{gallery.slice(1,9).map((src:string)=>
-            <img key={src} src={src} alt="Unverified catalog photo" className="aspect-square rounded-xl object-cover"/>)}</div>:null}
+            <Image unoptimized width={300} height={300} key={src} src={src} alt="Unverified catalog photo" className="aspect-square rounded-xl object-cover"/>)}</div>:null}
           <p className="text-xs text-[#786756]">Photos were imported from Etsy and must be checked against a real finished sample.</p>
         </div>
         <div>

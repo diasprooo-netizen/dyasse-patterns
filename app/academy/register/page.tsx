@@ -22,7 +22,7 @@ export default async function AcademyRegister({searchParams}:{searchParams?:{tra
     <span className="inline-flex h-12 w-12 items-center justify-center border border-[#D7C9AE] text-[#866534]"><Mail size={23} strokeWidth={1.3}/></span>
     <h2 className="mt-7 font-serif text-4xl font-medium">Activate your access.</h2>
     <p className="mt-4 text-sm leading-8 text-[#61594F]">Your email is confirmed by Supabase sign-in. Adding a first name is optional. We never ask for a payment card to open the Academy.</p>
-    {searchParams?.error?<div role="alert" className="mt-6 border border-[#DEC5BA] bg-[#FFF7F2] p-4 text-sm leading-7 text-[#844A3B]">We couldn't save your membership. Please retry or <Link href="/contact" className="underline">contact support</Link>.</div>:null}
+    {searchParams?.error?<div role="alert" className="mt-6 border border-[#DEC5BA] bg-[#FFF7F2] p-4 text-sm leading-7 text-[#844A3B]">We couldn&apos;t save your membership. Please retry or <Link href="/contact" className="underline">contact support</Link>.</div>:null}
     <form action="/api/academy/register" method="post" className="mt-7 grid gap-6">
      <input type="hidden" name="track" value={track}/>
      <input type="hidden" name="source_url" value={'/academy/'+track}/>

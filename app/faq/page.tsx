@@ -29,7 +29,7 @@ export default function FAQ(){
    <div className="mx-auto max-w-4xl text-center">
     <Link href="/" className="inline-flex items-center gap-2 text-xs font-semibold text-[#80684f]"><ArrowLeft size={15}/> Back to home</Link>
     <div className="mx-auto mt-8 flex h-16 w-16 items-center justify-center rounded-[20px] bg-white text-[#b47c5b]"><HelpCircle size={29} strokeWidth={1.5}/></div>
-    <p className="dyasse-eyebrow mt-6 justify-center">WE'RE HERE TO HELP</p>
+    <p className="dyasse-eyebrow mt-6 justify-center">WE&apos;RE HERE TO HELP</p>
     <h1 className="mt-5 font-serif text-[clamp(3.25rem,6vw,5.4rem)] leading-[1.05] tracking-[-.055em]">A little clarity goes <em className="font-normal text-[#D94D65]">a long way.</em></h1>
     <p className="mx-auto mt-6 max-w-2xl text-[16px] leading-8 text-[#716254]">Find out how to shop directly from Dyasse, pay securely, and access your PDF knitting or crochet pattern.</p>
    </div>
