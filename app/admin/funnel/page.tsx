@@ -47,7 +47,7 @@ export default async function RoseBagFunnelDashboard() {
       <div className="flex items-start gap-3"><BarChart3 className="mt-1 text-[#781D35]"/><div>
         <p className="text-xs font-bold uppercase tracking-[.15em] text-[#781D35]">ONE PRODUCT · ONE CLEAR FUNNEL</p>
         <h2 className="mt-3 font-serif text-4xl text-[#172231]">Rose Bag sales funnel</h2>
-        <p className="mt-3 max-w-2xl text-sm leading-7 text-[#4E687C]">Last 14 days. Counts come from Dyasse's first-party landing page, Gumroad checkout redirects and verified imported payment records. Page views and checkout clicks are actions, not unique customers.</p>
+        <p className="mt-3 max-w-2xl text-sm leading-7 text-[#4E687C]">Last 14 days. Counts come from Dyasse&apos;s first-party landing page, Gumroad checkout redirects and verified imported payment records. Page views and checkout clicks are actions, not unique customers.</p>
       </div></div>
       <div className="mt-5 flex flex-wrap gap-3">
         <Link href="/rose-bag" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#781D35] px-5 text-sm font-bold text-white">Open funnel landing page <ArrowUpRight size={15}/></Link>

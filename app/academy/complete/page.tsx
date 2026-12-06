@@ -31,7 +31,7 @@ export default async function AcademyComplete({searchParams}:{searchParams?:{ses
   if(error)throw error
   return <main className="mx-auto max-w-2xl px-5 py-24 text-center">
     <p className="text-xs font-bold uppercase tracking-[.2em] text-[#81604B]">DYASSE ACADEMY</p>
-    <h1 className="mt-5 font-serif text-5xl text-[#272F2C]">You're enrolled.</h1>
+    <h1 className="mt-5 font-serif text-5xl text-[#272F2C]">You&apos;re enrolled.</h1>
     <p className="mt-5 text-base leading-8 text-[#665F55]">Your {track} course is free. Card verification was completed securely by Stripe; no course payment or subscription was created.</p>
     <Link href={'/academy/'+track+'/lessons/'+(track==='crochet'?'tools-and-yarn':'needles-yarn-and-tension')} className="dyasse-button-primary mt-9">Start the first lesson</Link>
   </main>

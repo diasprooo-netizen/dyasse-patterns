@@ -232,8 +232,8 @@ export default async function Collection({params,searchParams}:{params:{slug:str
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{visibleProducts.map(p=><ProductCard key={p.id} product={p}/>)}</div>
       : <div className="grid gap-8 overflow-hidden rounded-[6px] border border-[#DAEAF2] bg-white p-8 sm:p-12 md:grid-cols-[1fr_auto] md:items-center">
           <div><p className="dyasse-eyebrow">A NOTE FROM THE STUDIO</p>
-            <h3 className="mt-4 max-w-lg font-serif text-[clamp(2rem,4vw,3rem)] leading-[1.12] tracking-[-.04em]">We're putting the finishing touches on this collection.</h3>
-            <p className="mt-5 max-w-xl text-[15px] leading-8 text-[#6C787E]">Our patterns are reviewed before they appear for purchase. Nothing in this collection is listed for sale yet, and we won't show unreviewed drafts as ready-to-buy items.</p>
+            <h3 className="mt-4 max-w-lg font-serif text-[clamp(2rem,4vw,3rem)] leading-[1.12] tracking-[-.04em]">We&apos;re putting the finishing touches on this collection.</h3>
+            <p className="mt-5 max-w-xl text-[15px] leading-8 text-[#6C787E]">Our patterns are reviewed before they appear for purchase. Nothing in this collection is listed for sale yet, and we won&apos;t show unreviewed drafts as ready-to-buy items.</p>
             <Link href="/faq" className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-[#92555C] underline underline-offset-8">Learn how our PDF patterns work <ArrowUpRight size={17}/></Link>
           </div>
           <div aria-hidden="true" className="flex h-36 w-36 items-center justify-center rounded-[35px] bg-[#E5EAE3] text-[#68806D]"><BookOpen size={62} strokeWidth={.95}/></div>

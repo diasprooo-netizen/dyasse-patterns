@@ -8,6 +8,7 @@ on:
       - 'context/**'
       - 'lib/**'
       - 'types/**'
+      - '.eslintrc.json'
       - 'package.json'
       - 'pnpm-lock.yaml'
       - 'next.config.mjs'
@@ -24,16 +25,19 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - name: Confirm runner Node environment
-        shell: bash
-        run: node --version && npm --version
-      - name: Install pinned package manager
-        run: npm install --global pnpm@10.28.1
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Activate pinned package manager
+        run: corepack enable && corepack prepare pnpm@10.28.1 --activate
       - name: Install verified lockfile dependencies
         run: pnpm install --frozen-lockfile
       - name: TypeScript strict verification
         run: pnpm exec tsc --noEmit
-      - name: Production Next.js build (environment-availability permitting)
-        run: npm run build
       - name: ESLint check
         run: pnpm run lint
+      - name: Production Next.js build
+        run: pnpm build
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
