@@ -94,9 +94,22 @@ async function withCatalogRetry<T extends ReadResult>(
   throw new Error('Catalog temporarily unavailable')
 }
 
+function allowUnconfiguredCatalogInCI(): boolean {
+  // A CI-only static build may lack public Supabase credentials. Production,
+  // Vercel previews, partially configured environments and real query errors
+  // must fail normally rather than presenting an empty public catalog.
+  return process.env.GITHUB_ACTIONS === 'true' &&
+    !process.env.VERCEL && !process.env.VERCEL_ENV &&
+    !process.env.NEXT_PUBLIC_SUPABASE_URL &&
+    !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+}
+
 /** Memoize only within a server render/request, not across publication changes. */
 export const getPublishedProducts = cache(async (): Promise<Product[]> => {
-  if (!hasSupabaseConfig()) throw new Error('Catalog is not configured')
+  if (!hasSupabaseConfig()) {
+    if (allowUnconfiguredCatalogInCI()) return []
+    throw new Error('Catalog is not configured')
+  }
 
   const supabase = createCatalogClient()
   const { data, error } = await withCatalogRetry('published-products', () =>
@@ -111,7 +124,10 @@ export const getPublishedProducts = cache(async (): Promise<Product[]> => {
 
 /** Lightweight, request-cached catalog for cards, collection links and collection metadata. */
 export const getPublishedProductCards = cache(async (): Promise<Product[]> => {
-  if (!hasSupabaseConfig()) throw new Error('Catalog is not configured')
+  if (!hasSupabaseConfig()) {
+    if (allowUnconfiguredCatalogInCI()) return []
+    throw new Error('Catalog is not configured')
+  }
   const supabase = createCatalogClient()
   const { data, error } = await withCatalogRetry('published-product-cards', () =>
     supabase.from('products').select(productCardSelect)
