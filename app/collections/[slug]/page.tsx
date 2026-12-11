@@ -66,6 +66,33 @@ const collections: Record<string, Collection> = {
     theme: 'bg-[#F1EDE6] text-[#1A1715]', icon: Gift, eyebrow: 'SMALL & LOVELY',
   },
 }
+const patternComparisons: Record<string, { slug: string; label: string; note: string }[]> = {
+  'crochet-bags': [
+    {
+      slug: 'crochet-rose-bag-pattern-3d-floral-clutch-with-gold-o-ring-handles-pdf',
+      label: '3D Rose Clutch',
+      note: 'Choose this if you want a flower-shaped statement clutch with raised petals and round handles. Use the project photos to decide whether the sculpted silhouette suits the occasion.',
+    },
+    {
+      slug: 'crochet-bow-bag-pattern-pdf-chunky-yarn-shoulder-purse-coquette-ribbon-bag-diy',
+      label: 'Chunky Bow Shoulder Bag',
+      note: 'Choose this for a shoulder bag with a functional pouch and sculptural bow. The intermediate PDF includes gauge checkpoints, finished measurements and the hardware list.',
+    },
+  ],
+  'baby-shoes': [
+    {
+      slug: 'watermelon-baby-mary-jane-crochet-pattern-03-month-prewalker-shoes-pdf',
+      label: 'Watermelon Mary Janes',
+      note: 'This prewalker design is written for 0–3 months. Check the finished sole measurement and crochet gauge before picking yarn; age alone is not a reliable fit guide.',
+    },
+    {
+      slug: 'baby-booties-crochet-pattern-pdf-floral-mary-jane-baby-shoes',
+      label: 'Floral Mary Janes',
+      note: 'Compare the sole measurement, fastening and decorative details on this listing with the watermelon pair. If you are making a gift, check the intended foot length before deciding.',
+    },
+  ],
+}
+
 const collectionGuides: Record<string, { heading: string; paragraphs: string[] }> = {
   'christmas-crochet': {
     heading: 'Pick the right Christmas crochet PDF pattern',
@@ -184,6 +211,8 @@ export default async function Collection({params,searchParams}:{params:{slug:str
   const visibleProducts=isPaginated
     ?list.slice((page-1)*CROCHET_PAGE_SIZE,page*CROCHET_PAGE_SIZE)
     :list
+  const comparisons = (patternComparisons[params.slug] ?? [])
+    .filter(item => list.some(product => product.slug === item.slug))
   const heroProduct = list.find(p => Boolean(p.image_url))
   const canonical=SITE_URL+'/collections/'+params.slug+(isPaginated&&page>1?'?page='+page:'')
   const graph={
@@ -222,6 +251,17 @@ export default async function Collection({params,searchParams}:{params:{slug:str
         </div>}
       </div>
     </section>
+    {comparisons.length > 1 ? <section aria-label="Pattern comparison" className="mx-auto max-w-7xl px-5 pt-12 sm:px-8">
+      <div className="rounded-lg border border-[#E2DCD2] bg-[#F9F6F1] p-6 sm:p-8">
+        <h2 className="font-serif text-2xl text-[#1A1715]">Which PDF pattern fits your project?</h2>
+        <dl className="mt-5 grid gap-5 md:grid-cols-2">
+          {comparisons.map(item => <div key={item.slug}>
+            <dt><Link href={'/product/' + encodeURIComponent(item.slug)} className="font-semibold text-[#755626] underline underline-offset-4">{item.label}</Link></dt>
+            <dd className="mt-2 text-sm leading-7 text-[#4A5F70]">{item.note}</dd>
+          </div>)}
+        </dl>
+      </div>
+    </section> : null}
     <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24">
       <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
         <div><span className="dyasse-eyebrow">THE EDIT</span>
