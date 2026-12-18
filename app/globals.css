@@ -195,3 +195,17 @@
 .atelier-overline { color:var(--luxury-bronze); font-size:.69rem; line-height:1.5; letter-spacing:.23em; text-transform:uppercase; font-weight:600; }
 .atelier-eyebrow-line::before { content:''; width:28px; height:1px; background:var(--luxury-gold); display:inline-block; vertical-align:middle; margin-right:12px; }
 @media(max-width:639px){.dyasse-button-primary,.dyasse-button-secondary{min-height:48px}}
+
+@media print {
+  @page { margin: 14mm; }
+  body:has(.starter-print) { background: white !important; }
+  body:has(.starter-print) :is(header, footer, nav, .starter-actions, [role="dialog"], [data-sonner-toaster]) { display: none !important; }
+  .starter-print { background: white !important; }
+  .starter-paper { padding: 0 !important; max-width: none !important; }
+  .starter-print h1 { font-size: 30pt; }
+  .starter-pattern { break-inside: avoid; }
+  .starter-next { break-before: page; margin-top: 0 !important; }
+  .starter-columns { grid-template-columns: 1fr .9fr; gap: 16px; }
+  .starter-columns p, .starter-columns li { font-size: 10pt; line-height: 1.45; }
+  .starter-print svg { max-height: 148mm; }
+}
