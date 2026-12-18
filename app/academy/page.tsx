@@ -15,6 +15,7 @@ const programmes=[
 ]
 export default function AcademyHome(){
  return <div className="min-h-screen bg-[#FAF8F5] text-[#293431]">
+  <div className="bg-[#23413c] px-5 py-3 text-center text-sm text-[#faf5ec]"><Link className="font-semibold underline underline-offset-4" href="/academy/starter-kit">New: Free crochet and knitting starter kit</Link></div>
   <section className="relative overflow-hidden border-b border-[#E9E1D7] bg-[#EFE7DD] px-5 py-20 sm:px-8 lg:py-28">
    <div className="pointer-events-none absolute -right-32 -top-44 h-[520px] w-[520px] rounded-full border-[90px] border-[#E8DAD0] opacity-80" aria-hidden="true"/>
    <div className="relative mx-auto max-w-7xl">

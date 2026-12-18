@@ -20,7 +20,7 @@ export default async function AcademyJoin({searchParams}:Props){
      <div className="flex flex-col justify-center p-8 sm:p-12 lg:p-16">
       <span className="inline-flex h-12 w-12 items-center justify-center border border-[#DBC9AB] text-[#866534]"><Mail size={23} strokeWidth={1.3}/></span>
       <h2 className="mt-6 font-serif text-4xl font-medium">Your seat in the atelier.</h2>
-      <p className="mt-4 text-sm leading-8 text-[#61594F]">Enter your email and we’ll send a secure, single-use sign-in link. You can add your name and choose whether to hear from us about new patterns after signing in.</p>
+      <p className="mt-4 text-sm leading-8 text-[#61594F]">Enter your email and we’ll send a secure, single-use sign-in link. After signing in, activate your course to unlock both starter patterns. Adding your name and signing up for pattern news are optional. Open the link in the same browser you use to request it.</p>
       {searchParams?.status==='sent'?<div role="status" className="mt-8 border border-[#BCCEB5] bg-[#F2F6F0] p-5 text-sm leading-7 text-[#42613D]"><strong>Check your inbox.</strong> If the address can receive sign-in messages, the link has been sent. Open it to continue. Check your spam folder if necessary.</div>:null}
       {searchParams?.status==='unavailable'?<div role="alert" className="mt-7 border border-[#E8CCBB] bg-[#FFF8F2] p-5 text-sm leading-7 text-[#8A4D3F]">Email sign-in could not be started. Please use <Link href="/account/login" className="underline">your existing account</Link> or try again.</div>:null}
       <form action="/api/academy/request-link" method="post" className="mt-8 grid gap-5">
