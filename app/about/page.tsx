@@ -47,7 +47,7 @@ export default function About(){
         </article>
         <article className="border border-[#D9E7EE] bg-white p-7">
           <h3 className="font-serif text-2xl text-[#203759]">Design previews and actual samples</h3>
-          <p className="mt-4 text-sm leading-7 text-[#526B7A]">Our catalog may use AI-generated or edited design previews, and AI tools may assist with developing or revising pattern instructions. An illustration is not evidence of a physical result. We distinguish physical sample evidence only when it is documented. Finished sizes vary with yarn, tension and gauge. Our <Link href="/guides" className="font-semibold text-[#866534] underline underline-offset-4">free guides</Link> help you make those choices before starting.</p>
+          <p className="mt-4 text-sm leading-7 text-[#526B7A]">Our catalog includes AI-generated or edited design previews and pattern instructions created or revised with AI. An illustration is not evidence of a physical result. We distinguish physical sample evidence only when it is documented. Finished sizes vary with yarn, tension and gauge. Our <Link href="/guides" className="font-semibold text-[#866534] underline underline-offset-4">free guides</Link> help you make those choices before starting.</p>
         </article>
         <article className="border border-[#D9E7EE] bg-white p-7">
           <h3 className="font-serif text-2xl text-[#203759]">Questions and corrections</h3>
