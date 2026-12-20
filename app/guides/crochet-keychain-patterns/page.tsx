@@ -45,7 +45,7 @@ const sections: GuideSection[] = [
     "title": "Choosing the right PDF for a gift",
     "paragraphs": [
       "Consider who will receive the finished item: a sports fan may like a soccer ball, a traveler may appreciate a miniature Eiffel Tower, and someone who loves accessories may prefer a tiny backpack or beanie charm. If it is a gift for a child, check small-part warnings and avoid treating a decorative keychain as a toy.",
-      "Compare the actual product photos, pattern notes, required supplies and digital delivery instructions before purchase. If you need help reading stitches, use our crochet abbreviation guide before beginning."
+      "Compare the design previews, pattern notes, required supplies and digital delivery instructions before purchase. If you need help reading stitches, use our crochet abbreviation guide before beginning."
     ]
   }
   ,{

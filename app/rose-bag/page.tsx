@@ -3,6 +3,8 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 import { ArrowRight, Check, Download, FileText, LockKeyhole, ShieldCheck, Scissors } from 'lucide-react'
 import { getProductBySlug } from '@/lib/products'
+import { catalogPrice } from '@/lib/catalog-pricing'
+import { PatternTransparency } from '@/components/pattern-transparency'
 import { RoseFunnelView } from '@/components/rose-funnel-view'
 
 export const dynamic = 'force-dynamic'
@@ -10,7 +12,7 @@ const SLUG = 'crochet-rose-bag-pattern-3d-floral-clutch-with-gold-o-ring-handles
 const SOURCES = new Set(['facebook', 'instagram', 'tiktok', 'pinterest', 'google'])
 export const metadata: Metadata = {
   title: 'Crochet Rose Bag PDF Pattern | Make the 3D Flower Handbag',
-  description: 'Make a sculptural red rose handbag with a downloadable crochet PDF pattern. See the real bag photos, details and guest checkout.',
+  description: 'Make a sculptural red rose handbag with a downloadable crochet PDF pattern. See design previews, project details and guest checkout.',
   alternates: { canonical: '/product/' + SLUG },
   robots: { index: false, follow: true },
 }
@@ -27,7 +29,7 @@ export default async function RoseBagOffer({ searchParams }: { searchParams?: { 
   if (source !== 'direct') checkoutTags.set('utm_medium', source === 'google' ? 'cpc' : 'social')
   const checkoutUrl = '/go/' + SLUG + '?' + checkoutTags.toString()
   const productUrl = '/product/' + SLUG
-  const price = product.price.toLocaleString('en-US', { style: 'currency', currency: 'USD' })
+  const price = catalogPrice(product.price, product.sale_price, product.is_on_sale).toLocaleString('en-US', { style: 'currency', currency: 'USD' })
   const photos = [product.image_url, ...product.gallery_images].filter((src): src is string => Boolean(src)).slice(0, 5)
   const cta = guestAvailable
     ? <a href={checkoutUrl} rel="nofollow" className="inline-flex min-h-14 w-full items-center justify-center gap-3 rounded-full bg-[#781D35] px-6 py-4 text-center text-base font-bold text-white shadow-[0_14px_28px_rgba(120,29,53,.18)] transition hover:bg-[#591329] sm:w-auto sm:px-9">Get the PDF pattern — {price} <ArrowRight size={20}/></a>
@@ -45,10 +47,11 @@ export default async function RoseBagOffer({ searchParams }: { searchParams?: { 
     <section className="bg-[linear-gradient(125deg,#EAF6FD_0%,#F8FCFF_52%,#FFFFFF_100%)] px-5 py-9 sm:py-14">
       <div className="mx-auto grid max-w-6xl items-center gap-9 lg:grid-cols-[1.04fr_.96fr] lg:gap-14">
         <div className="order-2 lg:order-1">
-          <p className="text-xs font-extrabold uppercase tracking-[.17em] text-[#781D35]">This is crochet. Yes, really.</p>
+          <p className="text-xs font-extrabold uppercase tracking-[.17em] text-[#781D35]">A floral crochet project</p>
           <h1 className="mt-4 font-serif text-[clamp(2.75rem,5.4vw,5.1rem)] leading-[1.05] tracking-[-.055em]">A rose you can <em className="text-[#781D35]">carry.</em></h1>
           <p className="mt-5 max-w-xl text-base leading-8 text-[#455D70]">Create a show-stopping 3D red rose handbag with layered petals and gold O-ring handles. Follow the digital crochet pattern and make your own floral clutch.</p>
           <p className="mt-4 inline-flex items-center gap-2 rounded-lg border border-[#D9E8F1] bg-white px-4 py-3 text-sm font-bold text-[#243F53]"><FileText size={19}/> Digital PDF instructions — NOT a finished handbag</p>
+          <PatternTransparency slug={product.slug}/>
           <div className="mt-6">{cta}</div>
           {guestAvailable ? <p className="mt-3 text-xs leading-6 text-[#536B7D]">No Dyasse account needed. Secure checkout and PDF delivery are provided by Gumroad.</p> : null}
           <div className="mt-7 flex flex-wrap gap-x-6 gap-y-3 text-xs font-semibold text-[#395267]">
@@ -59,8 +62,8 @@ export default async function RoseBagOffer({ searchParams }: { searchParams?: { 
         </div>
         <div className="order-1 lg:order-2">
           <div className="relative aspect-[4/4.35] overflow-hidden rounded-[24px] border border-white bg-[#EDEFF2] shadow-[0_26px_55px_rgba(33,63,84,.12)] sm:aspect-[5/4]">
-            <Image src={product.image_url} alt="The actual red crochet rose bag with gold ring handles" fill priority sizes="(min-width:1024px) 45vw,100vw" className="object-cover"/>
-            <span className="absolute bottom-4 left-4 rounded-lg bg-white/95 px-4 py-2 text-[11px] font-extrabold uppercase tracking-wide text-[#781D35]">Make it yourself · PDF pattern</span>
+            <Image src={product.image_url} alt="Design preview of a red crochet rose bag with gold ring handles" fill priority sizes="(min-width:1024px) 45vw,100vw" className="object-cover"/>
+            <span className="absolute bottom-4 left-4 rounded-lg bg-white/95 px-4 py-2 text-[11px] font-extrabold uppercase tracking-wide text-[#781D35]">Design preview · PDF pattern</span>
           </div>
           {photos.length>1?<div className="mt-3 grid grid-cols-4 gap-2">{photos.slice(1,5).map((photo,i)=><div key={photo} className="relative aspect-square overflow-hidden rounded-xl border border-[#DDE8EF] bg-[#EAF5FC]"><Image src={photo} alt={'Rose handbag design detail '+(i+1)} fill sizes="(min-width:1024px) 12vw,25vw" className="object-cover"/></div>)}</div>:null}
         </div>

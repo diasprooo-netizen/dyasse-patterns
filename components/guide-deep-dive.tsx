@@ -197,7 +197,7 @@ export const guideEvidence: Record<string, GuideEvidence> = {
       {
         "src": "/images/catalog/Vintage_Car_Keychain__01.webp",
         "href": "/product/crochet-vintage-car-keychain-pattern-pdf-retro-amigurumi-auto-bag-charm",
-        "alt": "Small crocheted vintage car keychain in a finished-product photograph",
+        "alt": "Design preview of a miniature crocheted vintage car keychain",
         "caption": "A miniature vehicle introduces structural details and hardware"
       },
       {
@@ -320,7 +320,7 @@ export const guideEvidence: Record<string, GuideEvidence> = {
     "sections": [
       {
         "heading": "Start with the structure the design needs",
-        "paragraph": "A tote that carries books, a small clutch and a decorative bag may all use single crochet but must behave differently in use. If the pattern relies on a rigid base or precisely fitted handle slots, the fabric needs to hold its measured form. If the design is deliberately soft, excessive stiffness can change its drape. Read the PDF for the fibre, yarn weight, hook and finished dimensions before substituting. A product photograph tells you how one sample looked, not how every yarn will perform."
+        "paragraph": "A tote that carries books, a small clutch and a decorative bag may all use single crochet but must behave differently in use. If the pattern relies on a rigid base or precisely fitted handle slots, the fabric needs to hold its measured form. If the design is deliberately soft, excessive stiffness can change its drape. Read the PDF for the fibre, yarn weight, hook and finished dimensions before substituting. A design preview illustrates an intended look; it does not establish a physical test or how every yarn will perform."
       },
       {
         "heading": "Compare swatches, not labels alone",
@@ -574,8 +574,8 @@ export function GuideDeepDive({slug}:{slug:string}) {
           <tbody>{guide.table.rows.map((row,i)=><tr key={i} className={i%2===0?'bg-white':'bg-[#F7FBFD]'}>{row.map((cell,j)=><td key={j} className="border-b border-[#E5EDF2] px-5 py-4 align-top">{cell}</td>)}</tr>)}</tbody>
         </table>
       </div>
-      <h2 className="mt-12 font-serif text-3xl text-[#1A1715]">Related project photographs</h2>
-      <p className="mt-3 text-sm leading-7 text-[#61594F]">These are examples of released patterns, not step-by-step photographs for the guide.</p>
+      <h2 className="mt-12 font-serif text-3xl text-[#1A1715]">Related design previews</h2>
+      <p className="mt-3 text-sm leading-7 text-[#61594F]">These are illustrations of released patterns and may include AI-generated or edited previews, not documented samples or step-by-step photographs for the guide.</p>
       <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {guide.images.map(item=><figure key={item.src} className="overflow-hidden rounded-lg border border-[#E2DCD2] bg-white">
           <Link href={item.href} className="block">

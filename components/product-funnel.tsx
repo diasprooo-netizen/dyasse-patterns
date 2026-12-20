@@ -5,6 +5,7 @@ import { BuyButtons } from '@/components/buy-buttons'
 import { PriceDisplay } from '@/components/price-display'
 import { productCoverAlt, productGalleryAlt } from '@/lib/image-seo'
 import { ProductCard } from '@/components/product-card'
+import { PatternTransparency } from '@/components/pattern-transparency'
 import { ProductDescription } from '@/components/product-description'
 import { SaleBadge } from '@/components/sale-badge'
 import { PatternActions } from '@/components/pattern-actions'
@@ -58,7 +59,7 @@ export function ProductFunnel({product,upsells,crossSells}:{product:Product;upse
         <div className="min-w-0">
           <div className="relative aspect-[4/4.5] overflow-hidden border border-[#E2DCD2] bg-[#EDF6FB] sm:aspect-[5/4.5]">
             <Image src={product.image_url} alt={productCoverAlt(product)} fill priority sizes="(min-width:1024px) 50vw,100vw" className="object-cover"/>
-            <span className="absolute left-5 top-5 inline-flex items-center gap-2 border border-[#E2DCD2] bg-[#FFFEFA]/95 px-4 py-2 text-[11px] font-bold uppercase tracking-[.11em] text-[#4E5E60]"><FileText size={15}/> PDF pattern</span>
+            <span className="absolute left-5 top-5 inline-flex items-center gap-2 border border-[#E2DCD2] bg-[#FFFEFA]/95 px-4 py-2 text-[11px] font-bold uppercase tracking-[.11em] text-[#4E5E60]"><FileText size={15}/> PDF · Design preview</span>
           </div>
           {gallery.length>1?<div className="mt-3 grid grid-cols-4 gap-3">
             {gallery.slice(1,5).map((image,i)=><div className="relative aspect-square overflow-hidden border border-[#E2DCD2] bg-[#F1EDE6]" key={image}>
@@ -67,18 +68,19 @@ export function ProductFunnel({product,upsells,crossSells}:{product:Product;upse
           </div>:null}
           <div className="mt-5 flex items-start gap-3 border-l-2 border-[#BC9B8A] bg-[#EBF6FC] p-5 text-[13px] leading-6 text-[#66716F]">
             <ShieldCheck size={20} className="mt-0.5 shrink-0 text-[#8A8373]" strokeWidth={1.4}/>
-            <p>Look over the images and project details before purchasing. The finished item, yarn and tools are not included in the PDF download.</p>
+            <p>Design previews illustrate the intended look. The finished item, yarn and tools are not included in the PDF download.</p>
           </div>
         </div>
         <div className="lg:sticky lg:top-32">
           <p className="dyasse-eyebrow">{collectionSeo[collection].label} / Digital PDF</p>
           <h1 className="mt-5 font-serif text-[clamp(2.6rem,4.2vw,4.6rem)] leading-[1.08] tracking-[-.055em] text-[#1A1715]">{displayTitle}</h1>
-          {(product.is_featured||product.is_on_sale)?<div className="mt-5"><SaleBadge badge={product.sale_badge} isFeatured={product.is_featured}/></div>:null}
+          {product.is_featured?<div className="mt-5"><SaleBadge isFeatured={product.is_featured}/></div>:null}
           <p className="mt-6 line-clamp-4 text-[15px] leading-8 text-[#67747D]">{productSeoDescription(product)}</p>
           <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-y border-[#E2DCD2] py-6">
-            <div><span className="block text-[10px] font-bold uppercase tracking-[.15em] text-[#8B8E88]">Pattern price</span><div className="mt-2"><PriceDisplay price={product.price} salePrice={product.sale_price} currency={product.currency}/></div></div>
+            <div><span className="block text-[10px] font-bold uppercase tracking-[.15em] text-[#8B8E88]">Pattern price</span><div className="mt-2"><PriceDisplay price={product.price} salePrice={product.sale_price} isOnSale={product.is_on_sale} currency={product.currency}/></div></div>
             <span className="text-right text-xs leading-6 text-[#8A8F8B]">Digital instructions<br/>No physical delivery</span>
           </div>
+          <PatternTransparency slug={product.slug}/>
           <div className="mt-7"><PatternActions id={product.id} title={displayTitle} image={product.image_url} priceCents={product.paypal_price_usd_cents} paypalEnabled={product.paypal_checkout_enabled} variant="detail"/></div>
           <a href={pinterestShareUrl} target="_blank" rel="noopener noreferrer nofollow" aria-label={'Save '+displayTitle+' on Pinterest'}
             className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-full border border-[#D6E4ED] bg-white px-4 py-3 text-xs font-bold text-[#5A2733] transition-colors hover:border-[#866534] hover:bg-[#FFF5F7]">
