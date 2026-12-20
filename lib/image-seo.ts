@@ -139,5 +139,5 @@ export function productGalleryAlt(product: Product, galleryIndex: number): strin
   const subject = productCoverAlt(product)
   // Describe only the item pictured; alternate gallery views may be lifestyle,
   // detail or assembly photos, so do not invent specific angles or attributes.
-  return `${subject} — additional product photo ${galleryIndex + 1}`
+  return `${subject} — additional design preview ${galleryIndex + 1}`
 }

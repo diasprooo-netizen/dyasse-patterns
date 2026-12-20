@@ -17,8 +17,8 @@ export function ProductCard({ product }: { product: Product }) {
       <Image src={product.image_url} alt={productCoverAlt(product)} fill sizes="(min-width:1280px) 25vw,(min-width:768px) 33vw,(min-width:640px) 50vw,100vw"
         className="object-cover transition-transform duration-500 group-hover:scale-[1.035]"/>
       <div className="absolute left-4 top-4 flex flex-wrap gap-2">
-        <span className="inline-flex items-center gap-1.5 border border-[#E2DCD2] bg-[#FAF8F5]/95 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[.12em] text-[#4A4540] shadow-sm"><FileText size={12}/> PDF pattern</span>
-        {product.is_featured || product.is_on_sale ? <SaleBadge badge={product.sale_badge} isFeatured={product.is_featured}/> : null}
+        <span className="inline-flex items-center gap-1.5 border border-[#E2DCD2] bg-[#FAF8F5]/95 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[.12em] text-[#4A4540] shadow-sm"><FileText size={12}/> PDF · Design preview</span>
+        {product.is_featured ? <SaleBadge isFeatured={product.is_featured}/> : null}
       </div>
       <span aria-hidden="true" className="absolute bottom-4 right-4 flex h-11 w-11 items-center justify-center rounded-none bg-[#FAF8F5] text-[#1A1715] shadow-sm transition-transform group-hover:-translate-y-0.5"><ArrowUpRight size={19}/></span>
     </Link>
@@ -28,9 +28,10 @@ export function ProductCard({ product }: { product: Product }) {
         <Link href={href} className="transition hover:text-[#866534]">{displayTitle}</Link>
       </h3>
       <p className="mt-3 line-clamp-2 text-[13px] leading-6 text-[#61594F]">{productSeoDescription(product)}</p>
+      <p className="mt-3 text-xs leading-5 text-[#61594F]">Design preview; see pattern details before buying.</p>
       <div className="mt-5"><PatternActions id={product.id} title={displayTitle} image={product.image_url} priceCents={product.paypal_price_usd_cents} paypalEnabled={product.paypal_checkout_enabled}/></div>
       <div className="mt-auto flex items-center justify-between gap-3 border-t border-[#E2DCD2] pt-5">
-        <PriceDisplay price={product.price} salePrice={product.sale_price} currency={product.currency} size="sm"/>
+        <PriceDisplay price={product.price} salePrice={product.sale_price} isOnSale={product.is_on_sale} currency={product.currency} size="sm"/>
         <Link href={href} className="inline-flex min-h-10 items-center gap-1.5 text-xs font-bold text-[#866534] hover:text-[#5F172A]">View pattern <ArrowUpRight size={15}/></Link>
       </div>
     </div>

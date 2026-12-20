@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 
+import { catalogPrice } from '@/lib/catalog-pricing'
 import { ProductFunnel } from '@/components/product-funnel'
 import { productCoverAlt } from '@/lib/image-seo'
 import { ProductReviews } from '@/components/product-reviews'
@@ -25,8 +26,7 @@ function verifiedOffer(product: OfferProduct): { price: number } | null {
   if (!product.is_published || !product.qa_verified || product.currency !== 'USD' ||
       !(product.price > 0) || (!paypalReady && !gumroadReady)) return null
   const price = paypalReady ? Number(product.paypal_price_usd_cents) / 100
-    : product.is_on_sale && product.sale_price != null && product.sale_price < product.price
-      ? product.sale_price : product.price
+    : catalogPrice(product.price, product.sale_price, product.is_on_sale)
   return Number.isFinite(price) && price > 0 ? {price:Number(price.toFixed(2))} : null
 }
 

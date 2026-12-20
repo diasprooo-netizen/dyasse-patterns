@@ -44,7 +44,7 @@ export async function GET() {
         const about = product.seo_description?.trim() ||
           ('Explore this downloadable PDF crochet or knitting pattern: ' + product.title)
         const description = about.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').slice(0, 450) +
-          ' — Digital pattern, not the finished handmade item.'
+          ' — Design preview (may be AI-generated or edited); digital PDF pattern only, not a finished item.'
         const image = product.image_url
         const published = Number.isNaN(Date.parse(product.created_at))
           ? new Date().toUTCString() : new Date(product.created_at).toUTCString()
@@ -66,7 +66,7 @@ export async function GET() {
       '<channel>',
       '<title>Dyasse Shop — Crochet &amp; Knitting PDF Patterns</title>',
       '<link>' + escapeXml(SITE_URL) + '</link>',
-      '<description>Original product images, project ideas and downloadable digital crochet and knitting patterns from Dyasse Shop.</description>',
+      '<description>Design previews and downloadable digital crochet and knitting patterns from Dyasse Shop.</description>',
       '<language>en-us</language>',
       '<generator>Dyasse Shop</generator>',
       '<lastBuildDate>' + new Date().toUTCString() + '</lastBuildDate>',

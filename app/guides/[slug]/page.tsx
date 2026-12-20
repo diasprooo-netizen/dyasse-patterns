@@ -58,7 +58,7 @@ export default async function ProCraftGuide({params}:Props){
   </div></header>
   <div className="mx-auto grid max-w-7xl gap-12 px-5 py-14 sm:px-8 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-16">
    <div className="min-w-0">
-    <div className="mb-10 flex items-start gap-3 rounded-[20px] border border-[#E3D8CA] bg-white p-6"><BookOpen className="mt-1 shrink-0 text-[#866175]" size={22}/><p className="text-sm leading-8 text-[#6A5D58]">This independent educational guide explains general techniques. Always check a purchased pattern’s actual instructions, yarn, sizes and construction details. Illustrative product photos show real catalog designs, not guaranteed results from the techniques described here.</p></div>
+    <div className="mb-10 flex items-start gap-3 rounded-[20px] border border-[#E3D8CA] bg-white p-6"><BookOpen className="mt-1 shrink-0 text-[#866175]" size={22}/><p className="text-sm leading-8 text-[#6A5D58]">This independent educational guide explains general techniques. Always check a purchased pattern’s actual instructions, yarn, sizes and construction details. Catalog design previews may be AI-generated or edited and do not document a physical test or guaranteed result.</p></div>
     {g.sections.map((section,i)=><section key={section.heading} className="mb-12">
       <p className="text-xs font-bold tracking-[.15em] text-[#9B7881]">SECTION {String(i+1).padStart(2,'0')}</p>
       <h2 className="mt-3 font-serif text-[clamp(1.8rem,3vw,2.5rem)] leading-tight">{section.heading}</h2>
