@@ -38,7 +38,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/academy/starter-kit': '2026-12-18',
     '/academy/crochet': '2026-12-05',
     '/academy/knitting': '2026-12-05',
-    '/patterns': '2026-11-27',
+    '/patterns': '2026-12-23',
     '/guides/crochet-patterns-for-beginners': '2026-12-05',
     '/guides/knitting-patterns-for-beginners': '2026-12-05',
     '/guides/crochet-keychain-patterns': '2026-12-05',
@@ -50,24 +50,33 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const newestCatalogDate = products.length
     ? Math.max(...products.map(productModified))
     : Date.parse('2026-11-27')
+  // A verified day-level source edit is emitted as a date, without an
+  // invented time. A genuinely newer catalog/member timestamp still wins.
+  const sourceOrMemberModified = (edited: string, newestMemberDate: number): string | Date =>
+    Date.parse(edited) >= newestMemberDate ? edited : new Date(newestMemberDate)
   const staticPages: MetadataRoute.Sitemap = Object.entries(sourceModified)
     .map(([path, edited]) => ({
       url: SITE_URL + path,
-      lastModified: new Date(path === '/' || path === '/patterns'
-        ? Math.max(Date.parse(edited), newestCatalogDate)
-        : Date.parse(edited)),
+      lastModified: path === '/patterns'
+        ? sourceOrMemberModified(edited, newestCatalogDate)
+        : new Date(path === '/' ? Math.max(Date.parse(edited), newestCatalogDate) : Date.parse(edited)),
       changeFrequency: 'monthly' as const,
       priority: path === '/' ? 1 : path.startsWith('/guides') ? 0.7 : 0.5,
     }))
 
   // Emit only first-page canonical collection URLs. Pagination is crawlable
   // through the regular HTML links, but not needed in the sitemap.
+  // PR #85 changed the shared collection markup on 2026-12-23.
   const collectionContentModified: Record<string, string> = {
-    'christmas-crochet': '2026-12-04',
-    'knitting-patterns': '2026-12-04',
-    'crochet-bags': '2026-12-04',
-    'baby-shoes': '2026-12-04',
-    'keychains': '2026-12-04',
+    'crochet-patterns': '2026-12-23',
+    'christmas-crochet': '2026-12-23',
+    'knitting-patterns': '2026-12-23',
+    'baby-shoes': '2026-12-23',
+    'keychains': '2026-12-23',
+    'crochet-bags': '2026-12-23',
+    'amigurumi': '2026-12-23',
+    'crochet-accessories': '2026-12-23',
+    'beaded-bags': '2026-12-23',
   }
   const collections: MetadataRoute.Sitemap = Object.keys(collectionSeo)
     .filter(slug => activeCollections.has(slug as keyof typeof collectionSeo))
@@ -81,7 +90,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       )
       return {
         url: SITE_URL + '/collections/' + slug,
-        lastModified: new Date(Math.max(Date.parse(collectionContentModified[slug] ?? '2026-11-22'), ...inCollection.map(productModified))),
+        lastModified: sourceOrMemberModified(collectionContentModified[slug] ?? '2026-11-22', Math.max(...inCollection.map(productModified))),
         changeFrequency: 'weekly' as const,
         priority: 0.8,
       }
