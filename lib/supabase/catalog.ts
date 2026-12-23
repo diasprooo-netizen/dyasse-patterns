@@ -9,12 +9,12 @@ const catalogFetch: typeof fetch = (input, init) => fetch(input, {
   next: { revalidate: 3600 },
 } as RequestInit & { next: { revalidate: number } })
 
-export function createCatalogClient() {
+export function createCatalogClient(fresh = false) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL
   const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
   if (!url || !anonKey) throw new Error('Public catalog is not configured')
   return createClient<Database>(url, anonKey, {
     auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
-    global: { fetch: catalogFetch },
+    global: { fetch: fresh ? (input, init) => fetch(input, { ...init, cache: 'no-store' }) : catalogFetch },
   })
 }
