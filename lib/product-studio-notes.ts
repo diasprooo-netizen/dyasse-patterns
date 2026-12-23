@@ -10,6 +10,24 @@ export type StudioNote = {
 }
 
 const notes: Record<string, StudioNote> = {
+  'christmas-crochet-ornament-patterns-pdf-bundle': {
+    introduction: 'Choose a flat decorative motif such as a star, mitten or snowflake bauble, or try a shaped design such as the golden bell. The collection is written in English using US crochet terms. Check each individual design for row or round counts, color changes and finishing steps.',
+    checkBeforeBuying: [
+      'The bundle is intended for crocheters comfortable with basic stitches, magic rings, increases, decreases, joins and some assembly. Bell and candy cane shaping need added attention.',
+      'Bulky weight 5 yarn and a 5.0 mm hook are recommended; use the size that gives firm stitches and check the individual instructions.',
+      'These are seasonal decorations, not toys. Keep hanging loops and small decorative parts away from young children and pets.',
+    ],
+    questions: [
+      { question: 'What exactly do I receive?', answer: 'One 17-page English PDF containing instructions for 15 crochet Christmas ornament designs, with stitch counts, finishing and assembly notes.' },
+      { question: 'Are these finished Christmas ornaments?', answer: 'No. This is a digital crochet pattern download. No finished decorations, yarn, hooks or supplies are included.' },
+      { question: 'Are the instructions in US or UK terms?', answer: 'The PDF uses English US crochet terminology.' },
+      { question: 'What yarn and hook should I use?', answer: 'The collection recommends bulky weight 5 yarn and a 5.0 mm hook, or a hook that produces firm stitches. Finished dimensions depend on your gauge and supplies.' },
+      { question: 'Can I choose one design at a time?', answer: 'Yes. Each motif has its own instructions in the collection, so you can make only the designs you prefer.' },
+      { question: 'What experience do I need?', answer: 'Be comfortable with basic stitches, magic rings, increases, decreases, joins and simple assembly. Some motifs use embroidery or short rows.' },
+      { question: 'Do the gallery previews prove a finished sample?', answer: 'No. The images show the intended designs, not verified photographs of pieces made from this PDF. The transparency notice explains the review limitations.' },
+      { question: 'How do I receive my file?', answer: 'After confirmed payment, follow the download instructions from the verified checkout. See the site download FAQ or contact support when needed.' },
+    ],
+  },
   'christmas-tree-keychain-crochet-pattern-pdf-mini-holiday-tree-ornament-festive-crochet-pattern': {
     introduction: 'The interest in this little tree comes from its silhouette: a compact stuffed centre with four scalloped tiers, a contrasting trunk and a star at the tip. The ornaments are optional, so the same base can look simple or festive. Before choosing colours, consider where you want to use it: a keyring needs a secure attachment, while a hanging ornament may use a different loop.',
     checkBeforeBuying: [

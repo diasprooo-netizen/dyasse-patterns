@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next'
 import { getPublishedProducts } from '@/lib/products'
-import { collectionSeo, IS_OFFICIAL_DOMAIN, primaryCollection, SITE_URL } from '@/lib/seo'
+import { collectionSeo, isChristmasCollectionProduct, IS_OFFICIAL_DOMAIN, primaryCollection, SITE_URL } from '@/lib/seo'
 import { PUBLIC_LESSONS } from '@/lib/academy-public-lessons'
 import { lessonHref } from '@/lib/academy-course'
 import { extraGuideSlugs } from '@/lib/pro-craft-guides'
@@ -15,7 +15,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const products = await getPublishedProducts()
   const activeCollections = new Set(products.map(primaryCollection))
   // Include the seasonal collection only while its verified patterns are available.
-  if (products.some(p => /christmas tree keychain|santa baby booties/i.test(p.title))) {
+  if (products.some(isChristmasCollectionProduct)) {
     activeCollections.add('christmas-crochet')
   }
   // Include the main crochet collection as the parent for all crochet projects.
@@ -83,7 +83,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     .map(slug => {
       const inCollection = products.filter(p =>
         slug === 'christmas-crochet'
-          ? /christmas tree keychain|santa baby booties/i.test(p.title)
+          ? isChristmasCollectionProduct(p)
           : slug === 'crochet-patterns'
             ? primaryCollection(p) !== 'knitting-patterns' && primaryCollection(p) !== 'beaded-bags'
             : primaryCollection(p) === slug,

@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import type { Metadata } from 'next'
-import { safeJsonLd, SITE_URL } from '@/lib/seo'
+import { CHRISTMAS_ORNAMENT_BUNDLE_SLUG, safeJsonLd, SITE_URL } from '@/lib/seo'
+import { getPublishedProductCards } from '@/lib/products'
 import { GuideDeepDive, guideEvidence, guideImagesForSchema } from '@/components/guide-deep-dive'
 
 export const metadata: Metadata = {
@@ -28,7 +29,9 @@ const checks=[
  ['Look for working method','A continuous spiral and joined rounds are constructed differently. Use a marker when appropriate.'],
  ['Understand what you buy','A PDF pattern is an instruction document; the yarn and finished object are not included.'],
 ]
-export default function CrochetGuide(){
+export const revalidate = 3600
+export default async function CrochetGuide(){
+ const bundle=(await getPublishedProductCards()).find(p=>p.slug===CHRISTMAS_ORNAMENT_BUNDLE_SLUG)
  const url=SITE_URL+'/guides/crochet-patterns-for-beginners'
  const schema={'@context':'https://schema.org','@graph':[
  {'@type':'Article',headline:'How to Read Crochet Patterns: A Beginner Guide',description:metadata.description,url,mainEntityOfPage:url,image:guideImagesForSchema('crochet-patterns-for-beginners'),datePublished:guideEvidence['crochet-patterns-for-beginners'].published,dateModified:guideEvidence['crochet-patterns-for-beginners'].modified,author:{'@type':'Organization','@id':SITE_URL+'/#organization',name:'Dyasse Shop'},publisher:{'@type':'Organization','@id':SITE_URL+'/#organization',name:'Dyasse Shop',logo:{'@type':'ImageObject',url:SITE_URL+'/icon.svg'}}},
@@ -62,6 +65,7 @@ export default function CrochetGuide(){
     <section><h2 className="font-serif text-3xl text-[#243A59]">How rows, rounds and repeats work</h2>
       <p className="mt-4">Rows turn the work at the end unless directed otherwise. Rounds may be joined with a slip stitch or worked continuously in a spiral. A pattern may write a repeat as <strong className="text-[#293F5E]">[sc, inc] × 6</strong>, which means work the bracketed sequence six times. Do not assume how many stitches this creates: read the definitions for the specific project and check its stated end-of-round count.</p>
       <p className="mt-4">Use a stitch marker to find the start of a round, particularly for amigurumi. If a count is unclear, recount before continuing: small early differences compound in shaped pieces.</p>
+      {bundle ? <p className="mt-4">Crocheters already comfortable with the basic stitches can practise counting and shaping on small projects from the <Link href={'/product/'+encodeURIComponent(bundle.slug)} className="font-semibold underline underline-offset-4">15 Christmas crochet ornament pattern PDF bundle</Link>. Some motifs require assembly or short rows; check the skill guidance before purchasing.</p> : null}
     </section>
     <section><h2 className="font-serif text-3xl text-[#243A59]">Checklist before choosing a PDF pattern</h2>
       <div className="mt-5 grid gap-4">{checks.map(([heading,detail])=><div key={heading} className="rounded-xl border border-[#E7DEEA] bg-[#FAF8FC] px-5 py-4"><h3 className="font-bold text-[#263E60]">{heading}</h3><p className="mt-1">{detail}</p></div>)}</div>

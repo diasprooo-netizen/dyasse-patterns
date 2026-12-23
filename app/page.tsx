@@ -5,7 +5,7 @@ import { ArrowRight, ArrowUpRight, BookOpen, Check, FileText, MoveUpRight, Sciss
 import { getPublishedProductCards } from '@/lib/products'
 import { productCoverAlt } from '@/lib/image-seo'
 import { ProductCard } from '@/components/product-card'
-import { primaryCollection } from '@/lib/seo'
+import { CHRISTMAS_ORNAMENT_BUNDLE_SLUG, primaryCollection } from '@/lib/seo'
 import { AcademyDiagram } from '@/components/academy-diagram'
 
 export const revalidate=3600
@@ -37,6 +37,7 @@ const journal=[
 ]
 export default async function Home(){
  const published=await getPublishedProductCards()
+ const seasonalBundle=published.find(p=>p.slug===CHRISTMAS_ORNAMENT_BUNDLE_SLUG)
  const curated=featuredSlugs.flatMap(slug=>{const p=published.find(p=>p.slug===slug);return p?[p]:[]})
  const featured=[...curated,...published.filter(p=>!featuredSlugs.includes(p.slug))].slice(0,8)
  const hero=featured[0]||published[0]
@@ -80,6 +81,17 @@ export default async function Home(){
     </div>
    </div>
   </section>
+  {seasonalBundle ? <section aria-labelledby="seasonal-ornament-title" className="border-b border-[#E2DCD2] bg-[#F1EDE6]">
+   <div className="mx-auto grid max-w-[1340px] gap-8 px-6 py-12 sm:px-8 md:grid-cols-2 md:items-center">
+    <div className="relative aspect-[4/3] overflow-hidden border border-[#E2DCD2] bg-white">
+      <Image src={seasonalBundle.image_url} alt={productCoverAlt(seasonalBundle)} fill sizes="(min-width:768px) 50vw,100vw" className="object-contain"/>
+    </div>
+    <div><p className="atelier-overline">SEASONAL PDF COLLECTION</p><h2 id="seasonal-ornament-title" className="mt-3 font-serif text-[clamp(2.2rem,4vw,3.5rem)] leading-tight">15 Christmas crochet ornament patterns</h2>
+     <p className="mt-4 text-sm leading-8 text-[#61594F]">One 17-page PDF with 15 festive designs in English US crochet terms. Design preview only; no finished ornaments are shipped.</p>
+     <div className="mt-6 flex flex-wrap gap-3"><Link href={'/product/'+encodeURIComponent(seasonalBundle.slug)} className="dyasse-button-primary">View the ornament PDF bundle <ArrowUpRight size={16}/></Link><Link href="/collections/christmas-crochet" className="dyasse-button-secondary">Christmas crochet patterns <ArrowRight size={16}/></Link></div>
+    </div>
+   </div>
+  </section> : null}
   <section className="bg-white">
    <div className="mx-auto grid max-w-[1340px] gap-6 px-6 py-7 sm:grid-cols-3 sm:px-8 lg:py-9">
     {[{n:'01',heading:'Original digital patterns',detail:'Designs and project instructions you can review before purchasing.'},{n:'02',heading:'Instant PDF delivery',detail:'Digital downloads after a confirmed checkout.'},{n:'03',heading:'A place to learn',detail:'Six beginner lessons open to every maker, no sign-in needed.'}].map(x=><div key={x.n} className="flex gap-4 sm:border-r sm:border-[#E2DCD2] sm:last:border-r-0"><span className="font-serif text-[23px] italic text-[#B08D57]">{x.n}</span><div><strong className="block text-[12px] font-semibold text-[#1A1715]">{x.heading}</strong><p className="mt-1 text-[11px] leading-6 text-[#6B6259]">{x.detail}</p></div></div>)}

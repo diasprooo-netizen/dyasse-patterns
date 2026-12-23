@@ -66,6 +66,16 @@ export const collectionSeo = {
 } as const
 
 export type CollectionSlug = keyof typeof collectionSeo
+export const CHRISTMAS_ORNAMENT_BUNDLE_SLUG = 'christmas-crochet-ornament-patterns-pdf-bundle'
+
+/** The flat ornament bundle is seasonal, without duplicating its catalog group. */
+export function isChristmasCollectionProduct(product: Pick<Product, 'slug' | 'title'>): boolean {
+  return product.slug === CHRISTMAS_ORNAMENT_BUNDLE_SLUG || /christmas tree keychain|santa baby booties/i.test(product.title)
+}
+
+export function productBreadcrumbCollection(product: Product): CollectionSlug {
+  return product.slug === CHRISTMAS_ORNAMENT_BUNDLE_SLUG ? 'christmas-crochet' : primaryCollection(product)
+}
 
 export function primaryCollection(product: Product): CollectionSlug {
   const cat = (product.category || '').toLowerCase()
@@ -104,6 +114,7 @@ export function productSeoTitle(product: Product): string {
 
 /** Display the already-edited, comma-free SEO title instead of the old marketplace title. */
 export function productDisplayTitle(product: Product): string {
+  if (product.slug === CHRISTMAS_ORNAMENT_BUNDLE_SLUG) return shorten(compact(product.title), 51)
   return productSeoTitle(product).replace(/\s*\|\s*/g, ' — ')
 }
 

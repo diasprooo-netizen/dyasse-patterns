@@ -1,4 +1,4 @@
-import { primaryCollection } from '@/lib/seo'
+import { CHRISTMAS_ORNAMENT_BUNDLE_SLUG, primaryCollection } from '@/lib/seo'
 import { notFound } from 'next/navigation'
 import { cache } from 'react'
 
@@ -167,6 +167,9 @@ export async function getRelatedProducts(product: Product): Promise<{ upsells: P
   }
   const byId = new Map(products.map((item) => [item.id, item]))
   const selectedUpsells = product.upsell_product_ids.map((id) => byId.get(id)).filter((item): item is Product => Boolean(item))
+  const seasonalBundle = product.slug === 'christmas-tree-keychain-crochet-pattern-pdf-mini-holiday-tree-ornament-festive-crochet-pattern'
+    ? products.find(p => p.slug === CHRISTMAS_ORNAMENT_BUNDLE_SLUG)
+    : undefined
   const selectedCrossSells = product.cross_sell_product_ids.map((id) => byId.get(id)).filter((item): item is Product => Boolean(item))
   // Link neighboring patterns within each collection so older designs are
   // reachable from their peers. Keep explicitly curated suggestions first.
@@ -180,7 +183,7 @@ export async function getRelatedProducts(product: Product): Promise<{ upsells: P
 
   return {
     upsells: selectedUpsells.length > 0 || selectedCrossSells.length > 0 ? selectedUpsells : fallback,
-    crossSells: selectedCrossSells.length > 0 ? selectedCrossSells : fallback,
+    crossSells: [...(selectedCrossSells.length > 0 ? selectedCrossSells : fallback), ...(seasonalBundle ? [seasonalBundle] : [])],
   }
 }
 

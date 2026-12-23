@@ -5,7 +5,7 @@ import { ProductFunnel } from '@/components/product-funnel'
 import { productCoverAlt } from '@/lib/image-seo'
 import { ProductReviews } from '@/components/product-reviews'
 import { getProductBySlug, getRelatedProducts } from '@/lib/products'
-import { collectionSeo, primaryCollection, productDisplayTitle, productSeoDescription, productSeoTitle, safeJsonLd, SITE_NAME, SITE_URL } from '@/lib/seo'
+import { collectionSeo, productBreadcrumbCollection, productDisplayTitle, productSeoDescription, productSeoTitle, safeJsonLd, SITE_NAME, SITE_URL } from '@/lib/seo'
 
 export const revalidate = 3600
 // Generate product ISR pages on first request, then revalidate hourly.
@@ -71,7 +71,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function ProductPage({ params }: PageProps) {
   const product = await getProductBySlug(params.slug)
   const related = await getRelatedProducts(product)
-  const col = primaryCollection(product)
+  const col = productBreadcrumbCollection(product)
   const craft = col === 'beaded-bags' ? 'beading' : col === 'knitting-patterns' ? 'knitting' : 'crochet'
   const url = `${SITE_URL}/product/${encodeURIComponent(product.slug)}`
 
