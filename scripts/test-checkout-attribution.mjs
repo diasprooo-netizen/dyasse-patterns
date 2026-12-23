@@ -40,3 +40,21 @@ assert.deepEqual(Object.fromEntries(target.searchParams), {variant:'blue',coupon
 assert.equal(target.searchParams.has('gclid'), false)
 assert.equal(target.searchParams.has('email'), false)
 console.log('PASS: 27 attribution/handoff assertions (including organic sources, same-origin fallback, privacy and legacy campaign labels)')
+
+// Christmas sales landing: all sponsored labels remain safe and organic.
+const christmasSlug = 'christmas-crochet-ornament-patterns-pdf-bundle'
+const christmasLanding = 'https://dyasse.com/christmas-ornaments'
+const christmasRedirect = 'https://dyasse.com/go/' + christmasSlug
+for (const source of ['facebook','x','pinterest','tiktok']) {
+  const query = '?utm_source=' + source + '&utm_medium=organic_social&utm_campaign=christmas_ornaments_2026'
+  const expected = {source, medium:'organic_social', campaign:'christmas_ornaments_2026'}
+  assert.deepEqual(parse(query), expected)
+  assert.equal(gumroadHandoffPath(christmasSlug, parse(query)), '/go/' + christmasSlug + query)
+  assert.deepEqual(checkoutRequestAttribution(new URL(christmasRedirect), christmasLanding + query, christmasSlug), expected)
+  const checkout = new URL('https://dyasseshop.gumroad.com/l/astflkv?wanted=true')
+  applyGumroadAttribution(checkout, expected)
+  assert.deepEqual(Object.fromEntries(checkout.searchParams), {wanted:'true',utm_source:source,utm_medium:'organic_social',utm_campaign:'christmas_ornaments_2026'})
+}
+assert.deepEqual(parse('', 'https://t.co/demo'), {source:'x',medium:'organic_social',campaign:'dyasse_shop'})
+assert.deepEqual(checkoutRequestAttribution(new URL(redirect), christmasLanding + '?utm_source=x', slug), {source:'direct'})
+console.log('PASS: 18 Christmas landing campaign and X attribution assertions')
