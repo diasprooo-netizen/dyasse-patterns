@@ -15,9 +15,10 @@ On 2026-12-23 at 20:00 UTC, the seller confirmed that manual testing of the supp
 - Written round and row counts were digitally reviewed for consistency; no claim is made that digital review establishes physical shape or exact resemblance to design previews.
 - No time-to-complete guarantee.
 
-## Release status
+## Release checks
 
 - Seller approved a USD 6.99 price on both storefronts.
-- At the time of this initial record, the website and Gumroad listings are private drafts. The website draft is not present in the production sitemap.
-- The exact paid file must be uploaded through protected delivery. Eight approved design previews must be uploaded and checked. Checkout availability and the seller-facing delivered file must be verified before publication. Do not treat this record as evidence that those steps are complete.
+- Gumroad listing was published with the correct title, price, eight selected design previews and one 17-page PDF. Creator test purchase succeeded without charge; the downloaded buyer PDF was 134,333 bytes and its SHA-256 exactly matched the supplied file. This is a test, not a retail sale.
+- On the website's storage service, the private PDF object was confirmed as 134,333 bytes and PDF-only. Eight public PNG preview objects were confirmed by filename, MIME type and matching source byte sizes. The original PNG formats were preserved. Storage metadata is not an independent byte-level re-download of the private file.
+- The storefront's prior draft remained unpublished while these checks were performed. Its final launch remains dependent on successful deployment and publication-gate validation.
 - Gallery imagery is a design preview, not independent physical-sample evidence. The listing is for a digital pattern, not finished ornaments.
