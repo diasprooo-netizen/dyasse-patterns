@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
+import { GumroadCheckoutLink } from '@/components/gumroad-checkout-link'
 import { ExternalLink, ShieldCheck } from 'lucide-react'
 import { PayPalCheckout } from '@/components/paypal-checkout'
 
@@ -43,10 +44,10 @@ export function PaymentMethodChoice({ slug, clientId, priceCents, signInUrl, pro
         {button('paypal', 'PayPal', 'Pay with PayPal · Save downloads to your Dyasse account')}
       </div>
       {method === 'gumroad' ? (
-        <Link href={'/go/' + encodeURIComponent(slug)} rel="nofollow sponsored"
+        <GumroadCheckoutLink slug={slug}
           className="inline-flex min-h-14 w-full items-center justify-center gap-3 rounded-full bg-[#781D35] px-8 py-4 text-center font-bold text-white hover:bg-[#5C1428]">
           Continue to Gumroad checkout <ExternalLink size={18} />
-        </Link>
+        </GumroadCheckoutLink>
       ) : signInUrl ? (
         <div className="rounded-xl border border-[#C8DDE9] bg-[#F0F8FD] p-5">
           <p className="text-sm leading-6 text-[#2D4658]">Sign in to your Dyasse account to purchase with PayPal and receive your secure PDF download. You can still buy through Gumroad without an account.</p>

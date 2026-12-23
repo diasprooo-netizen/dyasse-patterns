@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
+import { GumroadCheckoutLink } from '@/components/gumroad-checkout-link'
 import { ExternalLink } from 'lucide-react'
 import { PaymentMethodChoice } from '@/components/payment-method-choice'
 import { PayPalCheckout } from '@/components/paypal-checkout'
@@ -43,10 +44,10 @@ export function CheckoutAccountChoice({ slug, clientId, priceCents, hasGumroad }
   // Guest Gumroad checkout remains available even during a session outage.
   if (status !== 'ready' && hasGumroad) {
     return <div className="space-y-3">
-      <Link href={'/go/' + encodeURIComponent(slug)} rel="nofollow sponsored"
+      <GumroadCheckoutLink slug={slug}
         className="inline-flex min-h-14 w-full items-center justify-center gap-3 rounded-full bg-[#781D35] px-8 py-4 text-center font-bold text-white">
         Buy & download PDF on Gumroad <ExternalLink size={18}/>
-      </Link>
+      </GumroadCheckoutLink>
       <p className="text-xs text-[#536879]">
         {status === 'loading' ? 'Checking account options for PayPal…' : 'PayPal account options are temporarily unavailable.'}
       </p>
