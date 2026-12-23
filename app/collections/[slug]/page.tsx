@@ -19,7 +19,7 @@ const collections: Record<string, Collection> = {
   },
   'christmas-crochet': {
     label: 'Christmas crochet patterns', tagline: 'Small handmade ideas for the holidays.',
-    intro: 'Shop Christmas crochet pattern PDFs for a miniature layered tree keychain ornament and Santa-inspired baby booties. Compare finished project photos, materials and digital instructions before choosing a holiday make.',
+    intro: 'Shop Christmas crochet pattern PDFs for a miniature layered tree keychain ornament and Santa-inspired baby booties. Compare design previews, materials and digital instructions before choosing a holiday make.',
     match: p => /christmas tree keychain|santa baby booties/i.test(p.title),
     theme: 'bg-[#F1EDE6] text-[#1A1715]', icon: Gift, eyebrow: 'HOLIDAY CROCHET PATTERNS',
   },
@@ -37,7 +37,7 @@ const collections: Record<string, Collection> = {
   },
   'crochet-bags': {
     label: 'Crochet bags & purses', tagline: 'A bag worth making yourself.',
-    intro: 'Shop crochet bag patterns for handbags, backpacks, purses and pencil cases. Explore photos, materials, sizing and PDF instructions before you make your next handmade bag.',
+    intro: 'Shop crochet bag patterns for handbags, backpacks, purses and pencil cases. Explore design previews, materials, sizing and PDF instructions before you make your next handmade bag.',
     match: p => primaryCollection(p) === 'crochet-bags',
     theme: 'bg-[#F1EDE6] text-[#1A1715]', icon: Layers3, eyebrow: 'BAGS & PURSES',
   },
@@ -61,7 +61,7 @@ const collections: Record<string, Collection> = {
   },
   'keychains': {
     label: 'Crochet keychain patterns', tagline: 'Small makes. So much heart.',
-    intro: 'Shop crochet keychain PDF patterns for miniature charms, little crochet bags, sports keychains and tiny gifts. Each download includes instructions for the project pictured.',
+    intro: 'Shop crochet keychain PDF patterns for miniature charms, little crochet bags, sports keychains and tiny gifts. Each download contains written instructions for the depicted design.',
     match: p => primaryCollection(p) === 'keychains',
     theme: 'bg-[#F1EDE6] text-[#1A1715]', icon: Gift, eyebrow: 'SMALL & LOVELY',
   },
@@ -71,12 +71,29 @@ const patternComparisons: Record<string, { slug: string; label: string; note: st
     {
       slug: 'crochet-rose-bag-pattern-3d-floral-clutch-with-gold-o-ring-handles-pdf',
       label: '3D Rose Clutch',
-      note: 'Choose this if you want a flower-shaped statement clutch with raised petals and round handles. Use the project photos to decide whether the sculpted silhouette suits the occasion.',
+      note: 'Choose this if you want a flower-shaped statement clutch with raised petals and round handles. Use the design preview to decide whether the sculpted silhouette suits the occasion.',
     },
     {
       slug: 'crochet-bow-bag-pattern-pdf-chunky-yarn-shoulder-purse-coquette-ribbon-bag-diy',
       label: 'Chunky Bow Shoulder Bag',
-      note: 'Choose this for a shoulder bag with a functional pouch and sculptural bow. The intermediate PDF includes gauge checkpoints, finished measurements and the hardware list.',
+      note: 'Choose this for a shoulder bag with a functional pouch and sculptural bow. The listing describes an intermediate PDF with gauge checkpoints, measurements and hardware details.',
+    },
+    {
+      slug: 'mustard-mesh-crochet-tote-bag-pattern-pdf-macrame-cord-market-bag-beach-shoulder-purse-tutorial',
+      label: 'Mustard Mesh Tote',
+      note: 'Choose an openwork market tote with a dense base and shoulder straps rather than a sculptural clutch. The listing specifies intermediate crochet, 3–4 mm cotton cord and a 5 mm hook, with approximate dimensions of 34 × 28 × 8 cm at gauge. It is not a macramé knotting guide.',
+    },
+  ],
+  'keychains': [
+    {
+      slug: 'mini-crochet-heart-ring-keychain-pdf-pattern-tiny-bag-charm',
+      label: 'Mini Heart Ring',
+      note: 'Choose a padded heart with a braided-look cord and split ring for a small charm. The listing describes an easy-intermediate project about 6 cm high with the ring.',
+    },
+    {
+      slug: 'bumblebee-keychain-crochet-pattern-pdf',
+      label: 'Sleeping Bumblebee',
+      note: 'Choose a shaped character with wings, antennae and embroidered eyes instead. The listing specifies fine or sport cotton, a 2.5 mm hook, around 11.5 cm in length and a confident beginner level.',
     },
   ],
   'baby-shoes': [
@@ -105,13 +122,13 @@ const collectionGuides: Record<string, { heading: string; paragraphs: string[] }
     heading: 'How to choose a crochet PDF pattern',
     paragraphs: [
       'Start with the type of project you want to make, whether that is a miniature crochet keychain, a structured bag, a wearable accessory or baby booties. Open the individual pattern to check the materials, hook size, finished dimensions and techniques actually listed for that design.',
-      'Every available item here is a digital PDF pattern, not a finished handmade product. Use the photos and written project notes to compare designs before choosing a download.'
+      'Every available item here is a digital PDF pattern, not a finished handmade product. Use the design previews and written project notes to compare designs before choosing a download.'
     ]
   },
   keychains: {
     heading: "Choosing a mini crochet keychain pattern",
     paragraphs: [
-      "Compare the finished outline before choosing a miniature keychain. A tiny animal needs defined shaping and neat joins, while a small bag charm, sports design or flat shape may emphasize edging and surface details. Look at the actual product pictures to understand whether you want a soft plush form or a flatter accessory, rather than choosing by a generic skill label.",
+      "Compare the finished outline before choosing a miniature keychain. A tiny animal needs defined shaping and neat joins, while a small bag charm, sports design or flat shape may emphasize edging and surface details. Look at the design previews to understand whether you want a soft plush form or a flatter accessory, rather than choosing by a generic skill label.",
       "Start with the yarn weight and hook listed in that particular PDF. A firmer fabric can help a small piece hold its shape, while changing yarn or tension can change the finished size. Check separately whether the design calls for stuffing, a split ring, jump ring or other attachment hardware; the download provides instructions, not physical materials. Check the finished joins and attachments carefully.",
       "First-time miniature makers can compare a simpler shape with a design containing several assembled parts. Read the pattern listing for any techniques and finishing details it actually documents, then consult our keychain guide for general hardware and assembly considerations. Each individual pattern has its own sequence; there is no universal set of stitch counts for these designs."
     ]
@@ -119,7 +136,7 @@ const collectionGuides: Record<string, { heading: string; paragraphs: string[] }
   'crochet-bags': {
     heading: "Crochet handbag, backpack and pouch PDF patterns",
     paragraphs: [
-      "Choose a bag by its use and structure, not only its colour. A roomy market tote behaves differently from a structured clutch or drawstring backpack. Look at the photographs and compare base shape, handle attachments, opening and closure style. Open the actual listing for the materials and construction notes supplied with that specific PDF rather than assuming every bag uses a lining, zip or particular hardware.",
+      "Choose a bag by its use and structure, not only its colour. A roomy market tote behaves differently from a structured clutch or drawstring backpack. Look at the design previews and compare base shape, handle attachments, opening and closure style. Open the actual listing for the materials and construction notes supplied with that specific PDF rather than assuming every bag uses a lining, zip or particular hardware.",
       "Yarn influences how a crochet bag feels and holds its contents. Cotton and firmer cords are often considered when stitch definition and structure matter, while softer yarns may need different treatment. This is general guidance: the chosen PDF should determine your yarn weight, hook and gauge requirements. Making a small swatch before the base can help you check tension and the fabric you will get.",
       "Plan finishing before buying supplies. Handles, closures, lining, joins and straps can be as important as the main stitchwork, and some techniques require additional tools. Compare two or three available bag patterns in this collection, and use our free guide on choosing yarn for crochet bags for a more detailed explanation. Dyasse sells digital instructions only, not the completed handbag or a materials kit."
     ]
@@ -128,7 +145,7 @@ const collectionGuides: Record<string, { heading: string; paragraphs: string[] }
     heading: "Crochet baby shoes: check the size before starting",
     paragraphs: [
       "Measure the intended foot when possible instead of relying on an age label alone. A 0–3 month or 3–6 month description is a starting point, not a guarantee of fit. Check the individual PDF for stated sole dimensions, yarn, hook and gauge information before starting. At this small scale, changes to tension can change the finished size even if your stitch counts match.",
-      "Baby Mary Jane shoes, tiny sandals, decorative clogs and other prewalker styles have different upper and strap constructions. Compare photos of the finished sole and fastening, then work the first sole carefully before building the upper. Measure it against the pattern’s actual instructions and make the second sole with similar tension; do not copy a measurement or a strap count from another design.",
+      "Baby Mary Jane shoes, tiny sandals, decorative clogs and other prewalker styles have different upper and strap constructions. Compare the design previews of the sole and fastening, then work the first sole carefully before building the upper. Measure it against the pattern’s actual instructions and make the second sole with similar tension; do not copy a measurement or a strap count from another design.",
       "Check safety as closely as fit. Decorative buttons, loose beads or detachable accents can become choking hazards; avoid unsecured pieces and supervise use. Handmade prewalker accessories are not protective footwear for walking. For general sizing and gauge explanations, read our baby-shoe guide, and follow each purchased PDF’s own finishing steps and safety instructions. The listing is for a digital pattern, not a finished pair of shoes."
     ]
   },
@@ -136,7 +153,7 @@ const collectionGuides: Record<string, { heading: string; paragraphs: string[] }
     heading: 'Wearable crochet patterns and accessories',
     paragraphs: [
       'Browse crochet PDF patterns for hats, bun covers and decorative hair accessories. For wearable projects, pay particular attention to measurements, stretch, yarn choice and any elastic, bead or attachment requirements.',
-      'Look through the product images and project notes to understand the finished design before purchasing its written instructions.'
+      'Look through the design previews and project notes to understand the intended design before purchasing its written instructions.'
     ]
   },
   'knitting-patterns': {
@@ -149,7 +166,7 @@ const collectionGuides: Record<string, { heading: string; paragraphs: string[] }
   'beaded-bags': {
     heading: 'Choosing a beaded bag PDF project',
     paragraphs: [
-      'Beaded evening bags vary by bead size, cord or thread, frame shape, closures and finishing technique. Compare the actual product images and individual materials lists before buying instructions for a purse.',
+      'Beaded evening bags vary by bead size, cord or thread, frame shape, closures and finishing technique. Compare the design previews and individual materials lists before buying instructions for a purse.',
       'Each item is a digital pattern rather than a finished handbag or materials kit. Use the product listing to confirm what the selected PDF includes.'
     ]
   },
@@ -202,7 +219,11 @@ export default async function Collection({params,searchParams}:{params:{slug:str
   const relatedGuide = params.slug === 'keychains' ? { href: '/guides/crochet-keychain-patterns', label: 'Crochet keychain ideas and hardware' }
     : params.slug === 'crochet-bags' ? { href: '/guides/choosing-yarn-for-crochet-bags', label: 'How to choose yarn for crochet bags' }
     : params.slug === 'baby-shoes' ? { href: '/guides/crochet-baby-shoes-sizing', label: 'Crochet baby shoe sizing and gauge' }
+    : params.slug === 'amigurumi' ? { href: '/guides/amigurumi-for-beginners', label: 'Amigurumi techniques for beginners' }
     : null
+  const readingGuide = params.slug === 'knitting-patterns'
+    ? { href: '/guides/knitting-patterns-for-beginners', label: 'Learn how to read knitting patterns' }
+    : { href: '/guides/crochet-patterns-for-beginners', label: 'Learn how to read crochet patterns' }
   const list=(await getPublishedProductCards()).filter(p=>c.match(p))
   const isPaginated=params.slug==='crochet-patterns'
   const page=isPaginated?requestedPage(searchParams?.page):1
@@ -239,7 +260,10 @@ export default async function Collection({params,searchParams}:{params:{slug:str
           <h1 className="mt-4 max-w-xl font-serif text-[clamp(3.2rem,6vw,5.7rem)] leading-[1.07] tracking-[-.055em] text-[#1A1715]">{c.label}{page > 1 ? ' – Page ' + page : ''}<span className="text-[#866534]">.</span></h1>
           <p className="mt-6 font-serif text-[26px] italic font-normal opacity-80">{c.tagline}</p>
           <p className="mt-5 max-w-xl text-[15px] leading-8 text-[#4A5F70]">{c.intro}</p>
-          <Link href="/#collections" className="mt-8 inline-flex items-center gap-2 text-sm font-semibold underline underline-offset-8"><ArrowLeft size={16}/> All collections</Link>
+          <div className="mt-8 flex flex-wrap gap-5">
+            <Link href="/#collections" className="inline-flex items-center gap-2 text-sm font-semibold underline underline-offset-8"><ArrowLeft size={16}/> All collections</Link>
+            <Link href="/patterns" className="inline-flex items-center gap-2 text-sm font-semibold underline underline-offset-8">Browse the complete PDF pattern catalog <ArrowUpRight size={16}/></Link>
+          </div>
         </div>
         {heroProduct ? <div className="relative hidden aspect-[5/4] overflow-hidden border border-white/80 bg-white shadow-sm md:block">
           <Image src={heroProduct.image_url} alt={productCoverAlt(heroProduct)} fill sizes="(min-width:1024px) 36vw, 50vw" className="object-cover" priority/>
@@ -254,6 +278,7 @@ export default async function Collection({params,searchParams}:{params:{slug:str
     {comparisons.length > 1 ? <section aria-label="Pattern comparison" className="mx-auto max-w-7xl px-5 pt-12 sm:px-8">
       <div className="rounded-lg border border-[#E2DCD2] bg-[#F9F6F1] p-6 sm:p-8">
         <h2 className="font-serif text-2xl text-[#1A1715]">Which PDF pattern fits your project?</h2>
+        <p className="mt-2 text-sm leading-6 text-[#4A5F70]">These are design descriptions and listing specifications, not claims of physically verified finished samples.</p>
         <dl className="mt-5 grid gap-5 md:grid-cols-2">
           {comparisons.map(item => <div key={item.slug}>
             <dt><Link href={'/product/' + encodeURIComponent(item.slug)} className="font-semibold text-[#755626] underline underline-offset-4">{item.label}</Link></dt>
@@ -301,7 +326,7 @@ export default async function Collection({params,searchParams}:{params:{slug:str
         </div> : null}
         <div className="mt-6 flex flex-wrap gap-4">
           {relatedGuide ? <Link href={relatedGuide.href} className="inline-flex items-center gap-2 text-sm font-semibold text-[#866534] underline underline-offset-4">{relatedGuide.label} <ArrowUpRight size={16}/></Link> : null}
-          <Link href="/guides/crochet-patterns-for-beginners" className="inline-flex items-center gap-2 text-sm font-semibold text-[#866534] underline underline-offset-4">Learn how to read crochet patterns <ArrowUpRight size={16}/></Link>
+          <Link href={readingGuide.href} className="inline-flex items-center gap-2 text-sm font-semibold text-[#866534] underline underline-offset-4">{readingGuide.label} <ArrowUpRight size={16}/></Link>
         </div>
       </div>
     </section> : null}
@@ -310,9 +335,10 @@ export default async function Collection({params,searchParams}:{params:{slug:str
         <h2 className="font-serif text-3xl tracking-[-.04em]">Plan your next project</h2>
         <p className="mt-4 max-w-3xl text-[15px] leading-8 text-[#667279]">Every listing is for downloadable instructions, not a finished handmade item. Before selecting a pattern, review its materials, project size, techniques and delivery details. Unreviewed drafts are not offered for sale.</p>
         <div className="mt-7 flex flex-wrap gap-3">
-          <Link href="/guides" className="rounded-full border border-[#D4C8BA] bg-white px-5 py-3 text-sm font-bold text-[#354857] hover:bg-[#E8E1D8]">Explore crochet project guides</Link>
+          <Link href="/guides" className="rounded-full border border-[#D4C8BA] bg-white px-5 py-3 text-sm font-bold text-[#354857] hover:bg-[#E8E1D8]">Explore project guides</Link>
           <Link href="/guides/crochet-patterns-for-beginners" className="rounded-full border border-[#D4C8BA] bg-white px-5 py-3 text-sm font-bold text-[#354857] hover:bg-[#E8E1D8]">Crochet pattern reading guide</Link>
           <Link href="/guides/knitting-patterns-for-beginners" className="rounded-full border border-[#D4C8BA] bg-white px-5 py-3 text-sm font-bold text-[#354857] hover:bg-[#E8E1D8]">Knitting pattern reading guide</Link>
+          {relatedGuide ? <Link href={relatedGuide.href} className="rounded-full border border-[#D4C8BA] bg-white px-5 py-3 text-sm font-bold text-[#354857] hover:bg-[#E8E1D8]">{relatedGuide.label}</Link> : null}
           <Link href="/faq" className="rounded-full border border-[#D4C8BA] bg-white px-5 py-3 text-sm font-bold text-[#354857] hover:bg-[#E8E1D8]">PDF download FAQ</Link>
         </div>
       </div>

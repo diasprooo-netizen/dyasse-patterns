@@ -17,6 +17,21 @@ const order: CollectionSlug[] = [
   'crochet-accessories', 'knitting-patterns', 'beaded-bags', 'crochet-patterns',
 ]
 
+const choicePatterns = [
+  {
+    slug: 'mini-crochet-heart-ring-keychain-pdf-pattern-tiny-bag-charm',
+    note: 'For a small padded heart and split-ring charm; the listing gives an approximate finished height of 6 cm including the split ring.',
+  },
+  {
+    slug: 'bumblebee-keychain-crochet-pattern-pdf',
+    note: 'For a striped, softly shaped character with wings and antennae; the listing specifies fine or sport cotton and a 2.5 mm hook.',
+  },
+  {
+    slug: 'mustard-mesh-crochet-tote-bag-pattern-pdf-macrame-cord-market-bag-beach-shoulder-purse-tutorial',
+    note: 'For an openwork shoulder tote crocheted with cord; the listing specifies 3–4 mm cord, a 5 mm hook and an intermediate skill level.',
+  },
+]
+
 export default async function AllPatterns() {
   // Server-rendered HTML links, refreshed automatically as catalog items
   // are published or unpublished. No draft/QA-held patterns appear here.
@@ -27,6 +42,12 @@ export default async function AllPatterns() {
     items: products.filter(p => primaryCollection(p) === slug)
       .sort((a,b) => a.title.localeCompare(b.title, 'en')),
   })).filter(group => group.items.length > 0)
+
+  const choices = choicePatterns.flatMap(({ slug, note }) => {
+    const product = products.find(p => p.slug === slug)
+    return product ? [{ product, note }] : []
+  })
+  const hasChristmasPatterns = products.some(p => /christmas tree keychain|santa baby booties/i.test(p.title))
 
   const listingSchema = {
     '@context': 'https://schema.org',
@@ -51,7 +72,7 @@ export default async function AllPatterns() {
           Browse all crochet &amp; knitting PDF patterns
         </h1>
         <p className="mt-5 max-w-3xl text-[15px] leading-8 text-[#405D70]">
-          Explore {products.length} published digital patterns by project type. Choose a design to see its photos,
+          Explore {products.length} published digital patterns by project type. Choose a design to see its design previews,
           available materials information and secure download options. These listings are instructions, not finished handmade items.
         </p>
         <div className="mt-6 flex flex-wrap gap-3 text-xs font-semibold text-[#395469]">
@@ -66,7 +87,22 @@ export default async function AllPatterns() {
           className="rounded-full border border-[#D6E5EE] bg-[#F6FAFD] px-4 py-2 text-xs font-semibold text-[#344C60] hover:border-[#781D35]">
           {group.label} ({group.items.length})
         </a>)}
+        {hasChristmasPatterns ? <Link href="/collections/christmas-crochet"
+          className="rounded-full border border-[#D6E5EE] bg-[#F6FAFD] px-4 py-2 text-xs font-semibold text-[#344C60] hover:border-[#781D35]">
+          Christmas crochet patterns
+        </Link> : null}
       </nav>
+
+      {choices.length > 0 ? <section aria-labelledby="choose-a-project" className="mt-8 rounded-lg border border-[#DCE9F1] bg-[#F6FAFD] p-6 sm:p-8">
+        <h2 id="choose-a-project" className="font-serif text-[26px] tracking-[-.04em]">Choose a project that suits you</h2>
+        <p className="mt-3 max-w-3xl text-sm leading-7 text-[#405D70]">Compare the size, materials and techniques described on each listing before choosing a digital pattern. Design previews illustrate the intended result; they do not establish that every pattern has been physically tested.</p>
+        <dl className="mt-5 grid gap-5 md:grid-cols-3">
+          {choices.map(({ product, note }) => <div key={product.id}>
+            <dt><Link prefetch={false} href={'/product/' + encodeURIComponent(product.slug)} className="text-sm font-semibold text-[#781D35] underline underline-offset-4">{productDisplayTitle(product)}</Link></dt>
+            <dd className="mt-2 text-sm leading-6 text-[#405D70]">{note}</dd>
+          </div>)}
+        </dl>
+      </section> : null}
 
       {groups.map(group => <section id={group.slug} key={group.slug} aria-labelledby={group.slug+'-title'} className="scroll-mt-28 border-b border-[#E0EBF2] py-10">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
