@@ -1,5 +1,5 @@
 import type { Product } from '@/types/product'
-import { productDisplayTitle } from '@/lib/seo'
+import { CHRISTMAS_ORNAMENT_BUNDLE_SLUG, productDisplayTitle } from '@/lib/seo'
 
 // Cover descriptions are grounded in the published catalog's actual product designs.
 // Other gallery slides intentionally avoid claiming a camera angle or feature that
@@ -117,6 +117,21 @@ const coverAltBySlug: Record<string, string> = {
     'Blue amigurumi whale crochet keychain with a contrasting white belly'
 }
 
+const ornamentAltByFilename: Record<string, string> = {
+  'crochet-christmas-star-gingerbread-ornament-patterns.webp': 'Design preview of an ivory crocheted star with red embroidery beside a brown gingerbread ornament with a red bow',
+  'crochet-snowman-christmas-stocking-ornament-patterns.webp': 'Design preview of an ivory crochet snowman with sage scarf beside a burgundy stocking with cream cuff',
+  'crochet-christmas-tree-mitten-ornament-patterns.webp': 'Design preview of a flat triangular sage crochet tree and burgundy mitten with embroidered crosses',
+  'crochet-christmas-bow-golden-bell-ornament-patterns.webp': 'Design preview of a burgundy crocheted bow and golden bell with ivory clapper',
+  'crochet-christmas-wreath-snowflake-bauble-patterns.webp': 'Design preview of a sage crochet wreath with burgundy bow beside a red bauble with ivory snowflake',
+  'crochet-gift-box-holly-berries-ornament-patterns.webp': 'Design preview of a sage gift ornament with red ribbon beside holly leaves and red berries',
+  'crochet-santa-reindeer-christmas-ornament-patterns.webp': 'Design preview of flat crochet Santa with scalloped beard beside a red-nose reindeer',
+  'crochet-red-ivory-candy-cane-ornament-pattern.webp': 'Design preview of a curved red and ivory crocheted candy cane with cream ends',
+}
+function ornamentAlt(url: string | undefined): string {
+  const filename = url?.split('?')[0].split('/').pop() ?? ''
+  return ornamentAltByFilename[filename.replace(/\.(?:png|jpe?g|webp)$/i, '.webp')] ?? 'Christmas crochet ornament pattern bundle design preview'
+}
+
 function cleanFallbackAlt(title: string): string {
   return title
     // Remove format-only parentheticals in full before stripping format words.
@@ -132,10 +147,12 @@ function cleanFallbackAlt(title: string): string {
 }
 
 export function productCoverAlt(product: Product): string {
+  if (product.slug === CHRISTMAS_ORNAMENT_BUNDLE_SLUG) return ornamentAlt(product.image_url)
   return coverAltBySlug[product.slug] ?? cleanFallbackAlt(productDisplayTitle(product))
 }
 
 export function productGalleryAlt(product: Product, galleryIndex: number): string {
+  if (product.slug === CHRISTMAS_ORNAMENT_BUNDLE_SLUG) return ornamentAlt(product.gallery_images[galleryIndex - 1])
   const subject = productCoverAlt(product)
   // Describe only the item pictured; alternate gallery views may be lifestyle,
   // detail or assembly photos, so do not invent specific angles or attributes.

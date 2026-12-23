@@ -2,7 +2,7 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 import { ArrowRight, BookOpen, FileText } from 'lucide-react'
 import { getPublishedProducts } from '@/lib/products'
-import { collectionSeo, primaryCollection, productDisplayTitle, safeJsonLd, SITE_URL, type CollectionSlug } from '@/lib/seo'
+import { collectionSeo, isChristmasCollectionProduct, primaryCollection, productDisplayTitle, safeJsonLd, SITE_URL, type CollectionSlug } from '@/lib/seo'
 
 export const revalidate = 3600
 
@@ -47,7 +47,7 @@ export default async function AllPatterns() {
     const product = products.find(p => p.slug === slug)
     return product ? [{ product, note }] : []
   })
-  const hasChristmasPatterns = products.some(p => /christmas tree keychain|santa baby booties/i.test(p.title))
+  const hasChristmasPatterns = products.some(isChristmasCollectionProduct)
 
   const listingSchema = {
     '@context': 'https://schema.org',

@@ -6,7 +6,7 @@ import { ArrowLeft, ArrowUpRight, BookOpen, Footprints, Gift, Layers3, Scissors 
 import { getPublishedProductCards } from '@/lib/products'
 import { ProductCard } from '@/components/product-card'
 import { productCoverAlt } from '@/lib/image-seo'
-import { collectionSeo, primaryCollection, productDisplayTitle, safeJsonLd, SITE_URL } from '@/lib/seo'
+import { CHRISTMAS_ORNAMENT_BUNDLE_SLUG, collectionSeo, isChristmasCollectionProduct, primaryCollection, productDisplayTitle, safeJsonLd, SITE_URL } from '@/lib/seo'
 import type { Product } from '@/types/product'
 
 type Collection = { label: string; tagline: string; intro: string; match: (product: Product) => boolean; theme: string; icon: typeof Scissors; eyebrow: string }
@@ -20,7 +20,7 @@ const collections: Record<string, Collection> = {
   'christmas-crochet': {
     label: 'Christmas crochet patterns', tagline: 'Small handmade ideas for the holidays.',
     intro: 'Shop Christmas crochet pattern PDFs for a miniature layered tree keychain ornament and Santa-inspired baby booties. Compare design previews, materials and digital instructions before choosing a holiday make.',
-    match: p => /christmas tree keychain|santa baby booties/i.test(p.title),
+    match: isChristmasCollectionProduct,
     theme: 'bg-[#F1EDE6] text-[#1A1715]', icon: Gift, eyebrow: 'HOLIDAY CROCHET PATTERNS',
   },
   'knitting-patterns': {
@@ -198,7 +198,10 @@ export async function generateMetadata({params,searchParams}:{params:{slug:strin
   if (isPaginated && page>pageCount) return {title:'Collection page not found',robots:{index:false,follow:true}}
   const path='/collections/'+params.slug+(isPaginated&&page>1?'?page='+page:'')
   const title=isPaginated&&page>1?'Crochet PDF Patterns – Page '+page:seo.title
-  const description=isPaginated&&page>1
+  const seasonalBundle=params.slug==='christmas-crochet' && products.some(p=>p.slug===CHRISTMAS_ORNAMENT_BUNDLE_SLUG)
+  const description=seasonalBundle
+    ? 'Shop downloadable Christmas crochet patterns, including a 15-design ornament bundle, mini tree keychain and Santa-inspired baby booties.'
+    : isPaginated&&page>1
     ?'Browse page '+page+' of '+pageCount+' of our crochet PDF patterns, including baby booties, handbags, keychains and handmade accessories. Every item is a digital download.'
     :seo.description
   const cover=products[(page-1)*CROCHET_PAGE_SIZE]??products[0]
@@ -225,6 +228,11 @@ export default async function Collection({params,searchParams}:{params:{slug:str
     ? { href: '/guides/knitting-patterns-for-beginners', label: 'Learn how to read knitting patterns' }
     : { href: '/guides/crochet-patterns-for-beginners', label: 'Learn how to read crochet patterns' }
   const list=(await getPublishedProductCards()).filter(p=>c.match(p))
+  const seasonalBundle=params.slug==='christmas-crochet' ? list.find(p=>p.slug===CHRISTMAS_ORNAMENT_BUNDLE_SLUG) : undefined
+  if (seasonalBundle) list.sort((a,b)=> Number(b.slug===CHRISTMAS_ORNAMENT_BUNDLE_SLUG)-Number(a.slug===CHRISTMAS_ORNAMENT_BUNDLE_SLUG))
+  const intro=seasonalBundle
+    ? 'Explore downloadable Christmas crochet patterns for your tree, holiday gifts and seasonal projects. Choose the 15-design ornament PDF bundle, a layered Christmas tree keychain or Santa-inspired baby booties.'
+    : c.intro
   const isPaginated=params.slug==='crochet-patterns'
   const page=isPaginated?requestedPage(searchParams?.page):1
   const pageCount=isPaginated?Math.max(1,Math.ceil(list.length/CROCHET_PAGE_SIZE)):1
@@ -239,7 +247,7 @@ export default async function Collection({params,searchParams}:{params:{slug:str
   const graph={
     '@context':'https://schema.org',
     '@graph':[
-      {'@type':'CollectionPage','@id':canonical+'#page',name:collectionSeo[params.slug as keyof typeof collectionSeo].title,description:c.intro,url:canonical},
+      {'@type':'CollectionPage','@id':canonical+'#page',name:collectionSeo[params.slug as keyof typeof collectionSeo].title,description:intro,url:canonical},
       {'@type':'BreadcrumbList',itemListElement:[
         {'@type':'ListItem',position:1,name:'Home',item:SITE_URL+'/'},
         {'@type':'ListItem',position:2,name:c.label,item:canonical},
@@ -259,11 +267,12 @@ export default async function Collection({params,searchParams}:{params:{slug:str
           <p className="mt-12 text-[10px] font-bold uppercase tracking-[.22em]">{c.eyebrow}</p>
           <h1 className="mt-4 max-w-xl font-serif text-[clamp(3.2rem,6vw,5.7rem)] leading-[1.07] tracking-[-.055em] text-[#1A1715]">{c.label}{page > 1 ? ' – Page ' + page : ''}<span className="text-[#866534]">.</span></h1>
           <p className="mt-6 font-serif text-[26px] italic font-normal opacity-80">{c.tagline}</p>
-          <p className="mt-5 max-w-xl text-[15px] leading-8 text-[#4A5F70]">{c.intro}</p>
+          <p className="mt-5 max-w-xl text-[15px] leading-8 text-[#4A5F70]">{intro}</p>
           <div className="mt-8 flex flex-wrap gap-5">
             <Link href="/#collections" className="inline-flex items-center gap-2 text-sm font-semibold underline underline-offset-8"><ArrowLeft size={16}/> All collections</Link>
             <Link href="/patterns" className="inline-flex items-center gap-2 text-sm font-semibold underline underline-offset-8">Browse the complete PDF pattern catalog <ArrowUpRight size={16}/></Link>
           </div>
+          {seasonalBundle ? <Link href={'/product/'+encodeURIComponent(seasonalBundle.slug)} className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#781D35] underline underline-offset-4">Explore the 15-design ornament PDF bundle <ArrowUpRight size={16}/></Link> : null}
         </div>
         {heroProduct ? <div className="relative hidden aspect-[5/4] overflow-hidden border border-white/80 bg-white shadow-sm md:block">
           <Image src={heroProduct.image_url} alt={productCoverAlt(heroProduct)} fill sizes="(min-width:1024px) 36vw, 50vw" className="object-cover" priority/>

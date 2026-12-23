@@ -9,7 +9,7 @@ import { PatternTransparency } from '@/components/pattern-transparency'
 import { ProductDescription } from '@/components/product-description'
 import { SaleBadge } from '@/components/sale-badge'
 import { PatternActions } from '@/components/pattern-actions'
-import { collectionSeo, primaryCollection, productDisplayTitle, productSeoDescription, SITE_URL } from '@/lib/seo'
+import { CHRISTMAS_ORNAMENT_BUNDLE_SLUG, collectionSeo, productBreadcrumbCollection, productDisplayTitle, productSeoDescription, SITE_URL } from '@/lib/seo'
 import { productStudioNote } from '@/lib/product-studio-notes'
 import type { Product } from '@/types/product'
 
@@ -34,12 +34,16 @@ export function ProductFunnel({product,upsells,crossSells}:{product:Product;upse
     media: product.image_url,
     description: displayTitle+' — digital PDF pattern by Dyasse Shop',
   }).toString()
-  const collection=primaryCollection(product)
+  const collection=productBreadcrumbCollection(product)
+  const isOrnamentBundle=product.slug===CHRISTMAS_ORNAMENT_BUNDLE_SLUG
   const relatedGuide = collection === 'keychains' ? { href:'/guides/crochet-keychain-patterns', label:'Crochet keychain ideas and materials' }
     : collection === 'crochet-bags' ? { href:'/guides/choosing-yarn-for-crochet-bags', label:'Choosing yarn for crochet bags' }
     : collection === 'baby-shoes' ? { href:'/guides/crochet-baby-shoes-sizing', label:'Baby shoe sizing and gauge guide' }
     : null
-  const related=[...upsells,...crossSells].filter((p,i,a)=>p.id!==product.id&&a.findIndex(q=>q.id===p.id)===i).slice(0,4)
+  const seasonalBundle=product.slug==='christmas-tree-keychain-crochet-pattern-pdf-mini-holiday-tree-ornament-festive-crochet-pattern'
+    ? [...upsells,...crossSells].find(p=>p.slug===CHRISTMAS_ORNAMENT_BUNDLE_SLUG)
+    : undefined
+  const related=[...upsells,...crossSells].filter((p,i,a)=>p.id!==product.id&&p.id!==seasonalBundle?.id&&a.findIndex(q=>q.id===p.id)===i).slice(0,4)
 
   const details=[
     {icon:FileText,title:'Digital pattern',subtitle:'PDF instructions — not a finished handmade item'},
@@ -57,13 +61,14 @@ export function ProductFunnel({product,upsells,crossSells}:{product:Product;upse
       </nav>
       <div className="mt-10 grid gap-10 lg:grid-cols-[1.04fr_.96fr] lg:items-start lg:gap-16">
         <div className="min-w-0">
-          <div className="relative aspect-[4/4.5] overflow-hidden border border-[#E2DCD2] bg-[#EDF6FB] sm:aspect-[5/4.5]">
-            <Image src={product.image_url} alt={productCoverAlt(product)} fill priority sizes="(min-width:1024px) 50vw,100vw" className="object-cover"/>
+          <div className={'relative overflow-hidden border border-[#E2DCD2] bg-[#EDF6FB] '+(isOrnamentBundle?'aspect-[4/3]':'aspect-[4/4.5] sm:aspect-[5/4.5]')}>
+            <Image src={product.image_url} alt={productCoverAlt(product)} fill priority sizes="(min-width:1024px) 50vw,100vw" className={isOrnamentBundle?'object-contain':'object-cover'}/>
             <span className="absolute left-5 top-5 inline-flex items-center gap-2 border border-[#E2DCD2] bg-[#FFFEFA]/95 px-4 py-2 text-[11px] font-bold uppercase tracking-[.11em] text-[#4E5E60]"><FileText size={15}/> PDF · Design preview</span>
           </div>
-          {gallery.length>1?<div className="mt-3 grid grid-cols-4 gap-3">
-            {gallery.slice(1,5).map((image,i)=><div className="relative aspect-square overflow-hidden border border-[#E2DCD2] bg-[#F1EDE6]" key={image}>
-              <Image src={image} alt={productGalleryAlt(product, i + 1)} fill sizes="120px" className="object-cover"/>
+          {isOrnamentBundle ? <p className="mt-3 text-sm font-semibold text-[#405969]">One digital PDF · 15 ornament designs. The cover shows selected motifs; all designs are included in the instructions.</p> : null}
+          {gallery.length>1?<div className={'mt-3 grid gap-3 '+(isOrnamentBundle?'grid-cols-2':'grid-cols-4')}>
+            {gallery.slice(1,isOrnamentBundle?undefined:5).map((image,i)=><div className={'relative overflow-hidden border border-[#E2DCD2] bg-[#F1EDE6] '+(isOrnamentBundle?'aspect-[4/3]':'aspect-square')} key={image}>
+              <Image src={image} alt={productGalleryAlt(product, i + 1)} fill sizes={isOrnamentBundle?'(min-width:1024px) 25vw,50vw':'120px'} className={isOrnamentBundle?'object-contain':'object-cover'}/>
             </div>)}
           </div>:null}
           <div className="mt-5 flex items-start gap-3 border-l-2 border-[#BC9B8A] bg-[#EBF6FC] p-5 text-[13px] leading-6 text-[#66716F]">
@@ -150,6 +155,8 @@ export function ProductFunnel({product,upsells,crossSells}:{product:Product;upse
         <nav aria-label="Related pattern resources" className="mt-7 flex flex-wrap gap-3">
           {relatedGuide ? <Link href={relatedGuide.href} className="border-b border-[#AE726B] pb-2 text-sm font-semibold text-[#5C6E6A]">{relatedGuide.label} <ArrowUpRight size={14} className="inline"/></Link> : null}
           <Link href={'/collections/'+collection} className="border-b border-[#AE726B] pb-2 text-sm font-semibold text-[#5C6E6A]">More {collectionSeo[collection].label.toLowerCase()} <ArrowUpRight size={14} className="inline"/></Link>
+          {seasonalBundle ? <Link href={'/product/'+encodeURIComponent(seasonalBundle.slug)} className="border-b border-[#AE726B] pb-2 text-sm font-semibold text-[#5C6E6A]">Explore the 15-design Christmas crochet ornament PDF bundle <ArrowUpRight size={14} className="inline"/></Link> : null}
+          {isOrnamentBundle ? <Link href="/collections/crochet-patterns" className="border-b border-[#AE726B] pb-2 text-sm font-semibold text-[#5C6E6A]">Explore all crochet patterns <ArrowUpRight size={14} className="inline"/></Link> : null}
           <Link href="/patterns" className="border-b border-[#AE726B] pb-2 text-sm font-semibold text-[#5C6E6A]">Browse all released patterns <ArrowUpRight size={14} className="inline"/></Link>
           <Link href={collection==='knitting-patterns'?'/guides/knitting-patterns-for-beginners':'/guides/crochet-patterns-for-beginners'} className="border-b border-[#AE726B] pb-2 text-sm font-semibold text-[#5C6E6A]">How to read a pattern <ArrowUpRight size={14} className="inline"/></Link>
         </nav>
