@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { GumroadCheckoutLink } from '@/components/gumroad-checkout-link'
 import { ExternalLink } from 'lucide-react'
 import { LemonCheckoutLink } from '@/components/lemon-checkout-link'
 import { CheckoutAccountChoice } from '@/components/checkout-account-choice'
@@ -35,10 +35,10 @@ export function BuyButtons({ slug, gumroadLink, gumroadCheckoutVerified, gumroad
     />
   }
 
-  if (gumroadReady) return <Link href={'/go/' + encodeURIComponent(slug)} rel="nofollow sponsored"
+  if (gumroadReady) return <GumroadCheckoutLink slug={slug}
     className="inline-flex min-h-14 w-full items-center justify-center gap-3 rounded-full bg-[#781D35] px-8 py-4 text-center font-bold text-white hover:bg-[#5C1428]">
     Buy & download PDF on Gumroad <ExternalLink size={18} />
-  </Link>
+  </GumroadCheckoutLink>
 
   if (validLemonCheckoutUrl(lemonCheckoutUrl)) return <LemonCheckoutLink checkoutUrl={lemonCheckoutUrl!}/>
 
