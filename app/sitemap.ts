@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next'
 import { getPublishedProducts } from '@/lib/products'
-import { collectionSeo, isChristmasCollectionProduct, IS_OFFICIAL_DOMAIN, primaryCollection, SITE_URL } from '@/lib/seo'
+import { CHRISTMAS_ORNAMENT_BUNDLE_SLUG, collectionSeo, isChristmasCollectionProduct, IS_OFFICIAL_DOMAIN, primaryCollection, SITE_URL } from '@/lib/seo'
 import { PUBLIC_LESSONS } from '@/lib/academy-public-lessons'
 import { lessonHref } from '@/lib/academy-course'
 import { extraGuideSlugs } from '@/lib/pro-craft-guides'
@@ -54,12 +54,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // invented time. A genuinely newer catalog/member timestamp still wins.
   const sourceOrMemberModified = (edited: string, newestMemberDate: number): string | Date =>
     Date.parse(edited) >= newestMemberDate ? edited : new Date(newestMemberDate)
+  const ornamentBundle = products.find(p => p.slug === CHRISTMAS_ORNAMENT_BUNDLE_SLUG)
   const staticPages: MetadataRoute.Sitemap = Object.entries(sourceModified)
     .map(([path, edited]) => ({
       url: SITE_URL + path,
       lastModified: path === '/patterns'
         ? sourceOrMemberModified(edited, newestCatalogDate)
-        : new Date(path === '/' ? Math.max(Date.parse(edited), newestCatalogDate) : Date.parse(edited)),
+        : path === '/guides/crochet-patterns-for-beginners' && ornamentBundle
+          ? sourceOrMemberModified(edited, productModified(ornamentBundle))
+          : new Date(path === '/' ? Math.max(Date.parse(edited), newestCatalogDate) : Date.parse(edited)),
       changeFrequency: 'monthly' as const,
       priority: path === '/' ? 1 : path.startsWith('/guides') ? 0.7 : 0.5,
     }))
