@@ -38,7 +38,7 @@ const faq = [
 ]
 
 export async function generateMetadata(): Promise<Metadata> {
-  const product = await getProductBySlug(SLUG)
+  const product = await getProductBySlug(SLUG, true)
   const title = '15 Christmas Crochet Ornament Patterns | Digital PDF Bundle'
   const description = 'Make a coordinated Christmas tree with 15 crochet ornament designs in one 17-page English PDF. See all designs and buy the digital download.'
   return {
@@ -52,7 +52,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function ChristmasOrnamentsLanding({ searchParams }: { searchParams?: Record<string, string | string[] | undefined> }) {
-  const product = await getProductBySlug(SLUG)
+  const product = await getProductBySlug(SLUG, true)
   const tags = new URLSearchParams()
   for (const key of ['utm_source', 'utm_medium', 'utm_campaign']) {
     const val = searchParams?.[key]
