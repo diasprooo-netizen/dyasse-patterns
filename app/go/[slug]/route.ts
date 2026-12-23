@@ -20,6 +20,6 @@ export async function GET(request:NextRequest,{params}:{params:{slug:string}}) {
   const attribution = checkoutRequestAttribution(new URL(request.url), request.headers.get('referer') || '', params.slug)
   applyGumroadAttribution(target, attribution)
   // Gumroad can report paid orders by UTM campaign. A redirect is not a sale.
-  try {const admin=createServiceClient();await admin.from('checkout_clicks').insert({product_id:data.id,source:attribution.source})} catch {}
+  try {const admin=createServiceClient();await admin.from('checkout_clicks').insert({product_id:data.id,source:attribution.source === 'x' ? 'other' : attribution.source})} catch {}
   return NextResponse.redirect(target,302)
 }

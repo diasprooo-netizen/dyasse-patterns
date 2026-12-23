@@ -1,6 +1,6 @@
 // Only public campaign labels cross the checkout boundary. Keep this module
 // usable by both the client (public ISR page) and the server's /go route.
-export const CHECKOUT_SOURCES = ['facebook', 'instagram', 'tiktok', 'pinterest', 'youtube', 'reddit', 'google', 'bing'] as const
+export const CHECKOUT_SOURCES = ['facebook', 'x', 'instagram', 'tiktok', 'pinterest', 'youtube', 'reddit', 'google', 'bing'] as const
 type KnownSource = typeof CHECKOUT_SOURCES[number]
 type Source = KnownSource | 'direct' | 'other'
 const knownSources = new Set<string>(CHECKOUT_SOURCES)
@@ -18,6 +18,7 @@ function fromReferrer(referrer: string): KnownSource | undefined {
   if (is('google.com') || /^(?:[a-z0-9-]+\.)?google\.(?:[a-z]{2}|co\.[a-z]{2}|com\.[a-z]{2})$/.test(host)) return 'google'
   if (is('bing.com')) return 'bing'
   if (is('facebook.com') || is('fb.com')) return 'facebook'
+  if (is('x.com') || is('twitter.com') || is('t.co')) return 'x'
   if (is('instagram.com')) return 'instagram'
   if (is('tiktok.com')) return 'tiktok'
   if (is('pinterest.com') || is('pin.it') || /^(?:[a-z0-9-]+\.)?pinterest\.(?:[a-z]{2}|co\.[a-z]{2})$/.test(host)) return 'pinterest'
@@ -67,7 +68,7 @@ export function checkoutRequestAttribution(requestUrl: URL, referrer: string, sl
   try {
     const from = new URL(referrer)
     if (from.origin === requestUrl.origin &&
-        from.pathname === '/product/' + encodeURIComponent(slug)) {
+        (from.pathname === '/product/' + encodeURIComponent(slug) || (slug === 'christmas-crochet-ornament-patterns-pdf-bundle' && from.pathname === '/christmas-ornaments'))) {
       return checkoutAttribution(from.searchParams)
     }
   } catch {}
