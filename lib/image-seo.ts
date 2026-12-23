@@ -129,7 +129,7 @@ const ornamentAltByFilename: Record<string, string> = {
 }
 function ornamentAlt(url: string | undefined): string {
   const filename = url?.split('?')[0].split('/').pop() ?? ''
-  return ornamentAltByFilename[filename] ?? 'Christmas crochet ornament pattern bundle design preview'
+  return ornamentAltByFilename[filename.replace(/\.(?:png|jpe?g|webp)$/i, '.webp')] ?? 'Christmas crochet ornament pattern bundle design preview'
 }
 
 function cleanFallbackAlt(title: string): string {
