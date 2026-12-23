@@ -141,10 +141,10 @@ export const getPublishedProductCards = cache(async (): Promise<Product[]> => {
 })
 
 /** A real no-match is 404; database errors are not product deletions. */
-export const getProductBySlug = cache(async (slug: string): Promise<Product> => {
+export const getProductBySlug = cache(async (slug: string, fresh = false): Promise<Product> => {
   if (!hasSupabaseConfig()) throw new Error('Catalog is not configured')
 
-  const supabase = createCatalogClient()
+  const supabase = createCatalogClient(fresh)
   const { data, error } = await withCatalogRetry('product-by-slug', () =>
     supabase.from('products').select(productSelect)
       .eq('slug', slug).eq('is_published', true).eq('qa_verified', true)
