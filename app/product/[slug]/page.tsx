@@ -13,6 +13,11 @@ export function generateStaticParams() { return [] }
 
 type PageProps = { params: { slug: string } }
 
+// This corrected edition has just replaced the buyer file. Read this exact
+// product from Supabase on request so stale pre-correction data cannot be
+// presented to purchasers or crawlers. All other product reads retain ISR.
+const LIVE_EDITION_SLUG = 'crochet-baby-booties-pattern-pdf-mary-jane-t-bar-shoe-tutorial-digital-download'
+
 type OfferProduct = Awaited<ReturnType<typeof getProductBySlug>>
 function verifiedOffer(product: OfferProduct): { price: number } | null {
   const paypalReady = product.paypal_checkout_enabled &&
@@ -32,7 +37,7 @@ function verifiedOffer(product: OfferProduct): { price: number } | null {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   // Only QA-approved, published catalog items are accessible; a draft returns 404.
-  const product = await getProductBySlug(params.slug)
+  const product = await getProductBySlug(params.slug, params.slug === LIVE_EDITION_SLUG)
   const title = productSeoTitle(product)
   const description = productSeoDescription(product)
   const url = `/product/${encodeURIComponent(product.slug)}`
@@ -69,7 +74,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 }
 
 export default async function ProductPage({ params }: PageProps) {
-  const product = await getProductBySlug(params.slug)
+  const product = await getProductBySlug(params.slug, params.slug === LIVE_EDITION_SLUG)
   const related = await getRelatedProducts(product)
   const col = productBreadcrumbCollection(product)
   const craft = col === 'beaded-bags' ? 'beading' : col === 'knitting-patterns' ? 'knitting' : 'crochet'
