@@ -59,9 +59,16 @@ export function completedCapture(
 ): { id: string; payerEmail: string | null } | null {
   if (order.status !== 'COMPLETED' || !Array.isArray(order.purchase_units)) return null
   const unit = order.purchase_units[0] as Record<string, unknown> | undefined
-  if (!unit || unit.custom_id !== productId) return null
+  if (!unit || order.purchase_units.length !== 1) return null
+  // PayPal's capture response may put custom_id on the capture instead of
+  // the purchase unit. Both variants are authoritative server API fields.
+  // Never accept a conflicting ID when both are present.
+  if (unit.reference_id !== undefined && unit.reference_id !== productId) return null
+  if (unit.custom_id !== undefined && unit.custom_id !== productId) return null
   const payments = unit.payments as { captures?: Array<Record<string, unknown>> } | undefined
   const capture = payments?.captures?.find(item => item.status === 'COMPLETED')
+  if (!capture || (capture.custom_id !== undefined && capture.custom_id !== productId)
+      || (unit.custom_id !== productId && capture.custom_id !== productId)) return null
   const amount = capture?.amount as { value?: string; currency_code?: string } | undefined
   if (!capture || typeof capture.id !== 'string' || amount?.currency_code !== 'USD'
       || !amount.value || !/^\d+\.\d{2}$/.test(amount.value)) return null
