@@ -145,11 +145,17 @@ export const getProductBySlug = cache(async (slug: string, fresh = false): Promi
   if (!hasSupabaseConfig()) throw new Error('Catalog is not configured')
 
   const supabase = createCatalogClient(fresh)
-  const { data, error } = await withCatalogRetry('product-by-slug', () =>
-    supabase.from('products').select(productSelect)
+  const { data, error } = await withCatalogRetry('product-by-slug', () => {
+    const query = supabase.from('products').select(productSelect)
       .eq('slug', slug).eq('is_published', true).eq('qa_verified', true)
-      .abortSignal(AbortSignal.timeout(8000)).maybeSingle(),
-  )
+    // The corrected Mary Jane edition must not use the old response cached
+    // before the buyer PDF was replaced. A deterministic sort for this single
+    // unique-slug query gives it a separate cache key while retaining ISR.
+    if (slug === 'crochet-baby-booties-pattern-pdf-mary-jane-t-bar-shoe-tutorial-digital-download') {
+      query.order('updated_at', { ascending: false })
+    }
+    return query.abortSignal(AbortSignal.timeout(8000)).maybeSingle()
+  })
   if (error) throw new Error('Catalog temporarily unavailable')
   if (!data) notFound()
   return normalizeProduct(data as Record<string, unknown>)
