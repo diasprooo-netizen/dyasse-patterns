@@ -137,16 +137,16 @@ const notes: Record<string, StudioNote> = {
     ],
   },
   'crochet-baby-booties-pattern-pdf-mary-jane-t-bar-shoe-tutorial-digital-download': {
-    introduction: 'The Ruby Mary Jane edition contains seven pages of written instructions and five pages of diagram notes. Both versions use the same oval double sole, closed-toe shaping and instep strap. The two finishes are a red ribbon bow and a contrasting yellow strap with a character appliqué; the PDF does not include a separate T-bar construction.',
+    introduction: 'The Ruby Mary Jane download gives two finishes for one structured bootie construction: a ruby-red strap with a bow detail, or a contrasting yellow strap with embroidered decoration. Each shoe uses two matching oval soles, a back-loop wall turn, four rounds of integrated toe shaping, a raised heel cup and a sewn instep strap. The seven-page English pattern contains row-by-row and round-by-round instructions plus stitch-count tables for three sizes.',
     checkBeforeBuying: [
-      'The PDF labels three age ranges: 0–3, 3–6 and 6–9 months. It recommends Sport or DK mercerized cotton and a 2.5 or 3.0 mm hook, but gives no measured sole lengths or numerical gauge. Fit cannot be guaranteed.',
-      'The current edition needs clarification on joining the toe panel to the shoe sides. Contact support before purchasing if you need complete assembly instructions or a verified physical sample.',
-      'For infant use, avoid detachable beads, buttons, snaps and other small embellishments that can present a choking hazard. These decorative designs are not protective walking shoes.',
+      'The size guide labels 0–3, 3–6 and 6–9 months. Approximate outer sole targets are 9.0–9.8 cm, 9.9–10.6 cm and 10.7–11.5 cm respectively; choose by measured foot length, not age alone.',
+      'The pattern recommends Sport or DK smooth cotton, a 2.5 or 3.0 mm hook and a planning gauge of 23 single crochet stitches by 26 rows per 10 cm. Make a swatch and measure one sole; dimensions depend on yarn and tension.',
+      'For infant use avoid detachable beads, buttons, snaps and other small embellishments that may pose a choking hazard. The pearl and button reference finishes are display-only. These are not protective walking shoes.',
     ],
     questions: [
-      { question: 'What are the two variations?', answer: 'Both use the same instep-strap construction, with a classic ribbon finish or a contrasting strap and appliqué finish. There is no separate T-bar pattern.' },
-      { question: 'Does the PDF specify a numerical gauge or foot length?', answer: 'No. The PDF provides three age labels and separate stitch sequences, but no numerical gauge or measured sole lengths. A fitted, physically tested sample is not documented.' },
-      { question: 'What does the digital download contain?', answer: 'One 12-page PDF with written instructions and four schematic topics. No finished shoes, yarn, tools or embellishments are supplied. The toe-panel assembly needs clarification.' },
+      { question: 'What are the two variations?', answer: 'Both finishes share the same instep-strap construction. Use ruby red for the bow finish or a contrast yellow strap and flat yarn embroidery. A separate T-bar or character appliqué pattern is not included.' },
+      { question: 'How do I choose the correct size?', answer: 'Use the three size tables as a starting point, measure the foot and check your gauge. Crochet and measure the first sole before making the rest. The listed dimensions are approximate targets, not independently measured finished samples.' },
+      { question: 'What does the digital download contain?', answer: 'A single seven-page English PDF in US crochet terms with rounds, rows, stitch counts, joining and finishing instructions, and a fit checklist. No finished shoes or supplies are included.' },
     ],
   },
   'striped-crochet-hobo-bag-pattern-pdf-origami-fold-geometric-tote': {
