@@ -35,10 +35,13 @@ export function BuyButtons({ slug, gumroadLink, gumroadCheckoutVerified, gumroad
     />
   }
 
-  if (gumroadReady) return <GumroadCheckoutLink slug={slug}
-    className="inline-flex min-h-14 w-full items-center justify-center gap-3 rounded-full bg-[#781D35] px-8 py-4 text-center font-bold text-white hover:bg-[#5C1428]">
-    Buy & download PDF on Gumroad <ExternalLink size={18} />
-  </GumroadCheckoutLink>
+  if (gumroadReady) return <div className="space-y-2">
+    <GumroadCheckoutLink slug={slug}
+      className="inline-flex min-h-14 w-full items-center justify-center gap-3 rounded-full bg-[#781D35] px-8 py-4 text-center font-bold text-white hover:bg-[#5C1428]">
+      Buy PDF as a guest on Gumroad <ExternalLink size={18} />
+    </GumroadCheckoutLink>
+    <p className="text-xs leading-5 text-[#536879]">No Dyasse account required. Gumroad sends the download after payment.</p>
+  </div>
 
   if (validLemonCheckoutUrl(lemonCheckoutUrl)) return <LemonCheckoutLink checkoutUrl={lemonCheckoutUrl!}/>
 
