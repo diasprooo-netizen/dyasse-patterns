@@ -86,12 +86,12 @@ export function ProductFunnel({product,upsells,crossSells}:{product:Product;upse
             <span className="text-right text-xs leading-6 text-[#8A8F8B]">Digital instructions<br/>No physical delivery</span>
           </div>
           <PatternTransparency slug={product.slug}/>
-          <div className="mt-7"><PatternActions id={product.id} title={displayTitle} image={product.image_url} priceCents={product.paypal_price_usd_cents} paypalEnabled={product.paypal_checkout_enabled} variant="detail"/></div>
+          <div className="mt-7"><BuyButtons slug={product.slug} gumroadLink={product.gumroad_link} gumroadCheckoutVerified={product.gumroad_checkout_verified} gumroadIsPublished={product.gumroad_is_published} lemonCheckoutUrl={product.lemon_checkout_url} paypalCheckoutEnabled={product.paypal_checkout_enabled} paypalPriceUsdCents={product.paypal_price_usd_cents} digitalFilePath={product.digital_file_path}/></div>
+          <div className="mt-4"><PatternActions id={product.id} title={displayTitle} image={product.image_url} priceCents={product.paypal_price_usd_cents} paypalEnabled={product.paypal_checkout_enabled} variant="detail"/></div>
           <a href={pinterestShareUrl} target="_blank" rel="noopener noreferrer nofollow" aria-label={'Save '+displayTitle+' on Pinterest'}
             className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-full border border-[#D6E4ED] bg-white px-4 py-3 text-xs font-bold text-[#5A2733] transition-colors hover:border-[#866534] hover:bg-[#FFF5F7]">
             <Share2 size={16} aria-hidden="true" /> Save this pattern idea on Pinterest <ArrowUpRight size={14} aria-hidden="true" />
           </a>
-          <div className="mt-5"><BuyButtons slug={product.slug} gumroadLink={product.gumroad_link} gumroadCheckoutVerified={product.gumroad_checkout_verified} gumroadIsPublished={product.gumroad_is_published} lemonCheckoutUrl={product.lemon_checkout_url} paypalCheckoutEnabled={product.paypal_checkout_enabled} paypalPriceUsdCents={product.paypal_price_usd_cents} digitalFilePath={product.digital_file_path}/></div>
           <div className="mt-7 divide-y divide-[#E8E1D9] border-y border-[#E2DCD2]">
             {details.map(({icon:Icon,title,subtitle})=><div key={title} className="flex items-center gap-4 py-4">
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#ECF6FC] text-[#9A7466]"><Icon size={19} strokeWidth={1.4}/></span>

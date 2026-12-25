@@ -46,8 +46,9 @@ export function CheckoutAccountChoice({ slug, clientId, priceCents, hasGumroad }
     return <div className="space-y-3">
       <GumroadCheckoutLink slug={slug}
         className="inline-flex min-h-14 w-full items-center justify-center gap-3 rounded-full bg-[#781D35] px-8 py-4 text-center font-bold text-white">
-        Buy & download PDF on Gumroad <ExternalLink size={18}/>
+        Buy PDF as a guest on Gumroad <ExternalLink size={18}/>
       </GumroadCheckoutLink>
+      <p className="text-xs leading-5 text-[#536879]">No Dyasse account required. Gumroad sends the download after payment.</p>
       <p className="text-xs text-[#536879]">
         {status === 'loading' ? 'Checking account options for PayPal…' : 'PayPal account options are temporarily unavailable.'}
       </p>

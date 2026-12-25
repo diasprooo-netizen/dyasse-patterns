@@ -119,6 +119,6 @@ export default async function ProductPage({ params }: PageProps) {
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(graph) }} />
     <ProductFunnel product={product} upsells={related.upsells} crossSells={related.crossSells} />
-    <ProductReviews productId={product.id} />
+    <ProductReviews productId={product.id} hasGumroad={!!(product.gumroad_link&&product.gumroad_is_published&&product.gumroad_checkout_verified)} />
   </>
 }
