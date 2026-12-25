@@ -50,6 +50,18 @@ const sections: GuideSection[] = [
     ]
   }
   ,{
+    "title": "Wooden ring handles and firm cord: the Mocha tote example",
+    "paragraphs": [
+      "A bag with a wooden ring handle needs a fabric that holds its shape while still allowing room for the fingers. The current Mocha Chevron Tote PDF specifies firm 3 mm braided polyester cord, with stiff 4 mm macramé cotton as a swatch-dependent alternative; its stated single-crochet gauge is 15 stitches by 15 rows per 10 cm. The two rings have a specified outer diameter of about 15 cm.",
+      "The construction uses separate panels, gussets and base, plus surface-slip ridges and bobble mesh; the rings are partially wrapped and sewn in place. Compare both panel heights before seaming, test the ring in the opening before permanent attachment, and do not assume a fixed load rating. The current edition's ridge map is upward-pointing, unlike the downward chevron in the design preview. See the product's edition and fit note before buying."
+    ],
+    "bullets": [
+      "Measure a firm single-crochet swatch and compare both stitch and row gauge.",
+      "Check ring outer diameter, stock thickness, finger clearance and seam alignment before sewing.",
+      "Allow cord and finished-fabric variation; neither a preview nor a checked stitch count proves carrying strength."
+    ]
+  },
+  {
     "title": "Check a carrying swatch after it has had time to relax",
     "paragraphs": [
       "Make a swatch large enough to show several repeats of the bag body's stitch pattern. Record its width and height while relaxed, then photograph the stitch definition and gaps against a plain background. If the finished design includes lining, test the swatch without assuming lining will compensate for an open or weak crochet structure.",
@@ -58,6 +70,16 @@ const sections: GuideSection[] = [
   }
 ]
 const related: GuideLink[] = [
+  {
+    "href": "/product/structured-crochet-tote-bag-pattern-pdf-chevron-bobble-bag-with-wooden-ring-handles",
+    "label": "Mocha Chevron Tote — structured cord and wooden rings",
+    "context": "Current PDF measurements, gauge, materials, handle-fit guidance and edition note."
+  },
+  {
+    "href": "/guides/how-to-gauge-swatch-crochet-knitting",
+    "label": "Crochet and knitting gauge swatch guide",
+    "context": "Measure fabric before committing to the final cord and hardware."
+  },
   {
     "href": "/product/crochet-bow-bag-pattern-pdf-chunky-yarn-shoulder-purse-coquette-ribbon-bag-diy",
     "label": "Chunky crochet bow bag PDF",
@@ -71,7 +93,7 @@ const related: GuideLink[] = [
   {
     "href": "/collections/crochet-bags",
     "label": "Crochet bag PDF patterns",
-    "context": "See the four released handbag, backpack and pouch designs."
+    "context": "Compare released handbag, backpack and pouch PDF designs."
   },
   {
     "href": "/product/cocoa-bobble-handbag-crochet-pattern-pdf-chunky-tube-yarn-purse-with-d-shaped-handles",
