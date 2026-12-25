@@ -38,15 +38,15 @@ export function PaymentMethodChoice({ slug, clientId, priceCents, signInUrl, pro
   )
   return (
     <section aria-label="Choose a payment method" className="space-y-4">
-      <p className="text-sm font-bold text-[#28394B]">Choose how you want to pay</p>
+      <p className="text-sm font-bold text-[#28394B]">Buy your digital PDF</p>
       <div role="radiogroup" aria-label="Payment method" className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        {button('gumroad', 'Gumroad', 'Guest checkout · Secure PDF delivery')}
-        {button('paypal', 'PayPal', 'Pay with PayPal · Save downloads to your Dyasse account')}
+        {button('gumroad', 'Gumroad', 'Guest checkout · No Dyasse account required')}
+        {button('paypal', 'PayPal', 'Dyasse account required · Save PDF downloads in your account')}
       </div>
       {method === 'gumroad' ? (
         <GumroadCheckoutLink slug={slug}
           className="inline-flex min-h-14 w-full items-center justify-center gap-3 rounded-full bg-[#781D35] px-8 py-4 text-center font-bold text-white hover:bg-[#5C1428]">
-          Continue to Gumroad checkout <ExternalLink size={18} />
+          Buy PDF as a guest on Gumroad <ExternalLink size={18} />
         </GumroadCheckoutLink>
       ) : signInUrl ? (
         <div className="rounded-xl border border-[#C8DDE9] bg-[#F0F8FD] p-5">
