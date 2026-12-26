@@ -7,7 +7,9 @@ import { isCraft } from '@/lib/academy-course'
 export const dynamic='force-dynamic'
 export const metadata={robots:{index:false,follow:false},title:'Academy card verification | Dyasse Shop'}
 
-export default async function AcademyComplete({searchParams}:{searchParams?:{session_id?:string}}){
+export default async function AcademyComplete({ searchParams: queryParams }:{searchParams?:Promise<{session_id?:string}>}){
+  const searchParams = await queryParams
+
  const me=await customerIdentity()
  if(!me)redirect('/account/login?next=/academy')
  const id=searchParams?.session_id||''

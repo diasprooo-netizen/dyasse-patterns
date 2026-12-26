@@ -3,7 +3,9 @@ import { customerIdentity } from '@/lib/customer'
 import { createServiceClient } from '@/lib/supabase/service'
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
-export async function GET(_req:NextRequest,{params}:{params:{orderId:string;productId:string}}){
+export async function GET(_req:NextRequest,{ params: routeParams }:{params:Promise<{orderId:string;productId:string}>}){
+  const params = await routeParams
+
  if (!/^[0-9a-f-]{36}$/i.test(params.orderId)||!/^[0-9a-f-]{36}$/i.test(params.productId)) return new NextResponse('Not found',{status:404})
  const me = await customerIdentity()
  if (!me) return new NextResponse('Sign in to access your paid PDF',{status:401})

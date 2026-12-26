@@ -5,7 +5,9 @@ import { createServiceClient } from '@/lib/supabase/service'
 export const dynamic = 'force-dynamic'
 export const runtime = 'nodejs'
 
-export async function GET(request: NextRequest, { params }: { params: { token: string } }) {
+export async function GET(request: NextRequest, { params: routeParams }: { params: Promise<{ token: string }> }) {
+  const params = await routeParams
+
   const token = params.token
   if (!/^[a-f0-9]{64}$/.test(token)) return new NextResponse('Invalid download link', { status: 404 })
   try {

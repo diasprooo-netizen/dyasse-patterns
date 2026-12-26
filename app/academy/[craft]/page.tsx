@@ -7,9 +7,11 @@ import { isPublicAcademyLesson } from '@/lib/academy-public-lessons'
 import { academyIdentity,academyProgress } from '@/lib/academy-access'
 import { AcademyDiagram } from '@/components/academy-diagram'
 export const dynamic='force-dynamic'
-type Props={params:{craft:string}}
+type Props={params:Promise<{craft:string}>}
 export function generateStaticParams(){return [{craft:'crochet'},{craft:'knitting'}]}
-export async function generateMetadata({params}:Props):Promise<Metadata>{
+export async function generateMetadata({ params: routeParams }:Props):Promise<Metadata>{
+  const params = await routeParams
+
  if(!isCraft(params.craft))return {}
  const c=academy[params.craft]
  const title=c.label+' — Free Guided Lessons | Dyasse Shop'
@@ -26,7 +28,9 @@ export async function generateMetadata({params}:Props):Promise<Metadata>{
   twitter:{card:'summary_large_image',title,description,images:[image]},
  }
 }
-export default async function AcademyTrackPage({params}:Props){
+export default async function AcademyTrackPage({ params: routeParams }:Props){
+  const params = await routeParams
+
  if(!isCraft(params.craft))notFound()
  const craft=params.craft,c=academy[craft]
  const access=await academyIdentity(craft)

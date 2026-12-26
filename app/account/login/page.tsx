@@ -1,11 +1,13 @@
 import Link from 'next/link'
 import { ArrowLeft, ArrowRight, LockKeyhole, UserRound } from 'lucide-react'
 export const metadata={title:'Sign in to Dyasse',robots:{index:false,follow:false}}
-type Props={searchParams?:{next?:string;error?:string}}
+type Props={searchParams?:Promise<{next?:string;error?:string}>}
 function safeNext(value?:string){
  return value?.startsWith('/')&&!value.startsWith('//')&&!value.includes('\\')?value:'/account/orders'
 }
-export default function LoginPage({searchParams}:Props){
+export default async function LoginPage({ searchParams: queryParams }:Props){
+  const searchParams = await queryParams
+
  const next=safeNext(searchParams?.next)
  const error=searchParams?.error ?? ''
  return <div className="bg-[#fcfaf7] px-5 py-16 text-[#352c25] sm:px-8 lg:py-24">

@@ -3,7 +3,9 @@ import { customerIdentity } from '@/lib/customer'
 import { createServiceClient } from '@/lib/supabase/service'
 export const runtime='nodejs'
 export const dynamic='force-dynamic'
-export async function GET(_request:NextRequest,{params}:{params:{id:string}}){
+export async function GET(_request:NextRequest,{ params: routeParams }:{params:Promise<{id:string}>}){
+  const params = await routeParams
+
  const me=await customerIdentity()
  if(!me)return new NextResponse('Sign in to access your purchased pattern',{status:401})
  if(!/^[a-f0-9-]{36}$/.test(params.id))return new NextResponse('Not found',{status:404})

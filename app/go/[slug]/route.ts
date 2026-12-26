@@ -3,7 +3,9 @@ import { createClient, hasSupabaseConfig } from '@/lib/supabase/server'
 import { createServiceClient } from '@/lib/supabase/service'
 import { checkoutRequestAttribution, applyGumroadAttribution } from '@/lib/checkout-attribution'
 export const dynamic='force-dynamic'
-export async function GET(request:NextRequest,{params}:{params:{slug:string}}) {
+export async function GET(request:NextRequest,{ params: routeParams }:{params:Promise<{slug:string}>}) {
+  const params = await routeParams
+
   if (!hasSupabaseConfig()) return NextResponse.redirect(new URL('/collections/crochet-patterns',request.url))
   const supabase=await createClient()
   const {data}=await supabase.from('products').select('id,gumroad_link,gumroad_checkout_verified,gumroad_is_published').eq('slug',params.slug).eq('is_published',true).eq('qa_verified',true).maybeSingle()

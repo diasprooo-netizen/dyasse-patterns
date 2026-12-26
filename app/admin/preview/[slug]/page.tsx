@@ -7,7 +7,9 @@ import { createClient } from '@/lib/supabase/server'
 export const dynamic = 'force-dynamic'
 export const metadata = { title: 'Private pattern preview | Dyasse Admin', robots: { index: false, follow: false } }
 
-export default async function DraftPreview({ params }: { params: { slug: string } }) {
+export default async function DraftPreview({ params: routeParams }: { params: Promise<{ slug: string }> }) {
+  const params = await routeParams
+
   const state = await requireAdmin()
   if (!state.isAdmin) notFound()
   const db = await createClient()

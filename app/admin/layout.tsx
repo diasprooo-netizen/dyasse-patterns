@@ -1,4 +1,5 @@
 import { redirect } from 'next/navigation'
+import Link from 'next/link'
 import { getCurrentAdminState } from '@/lib/admin-products'
 import { AdminShell } from '@/components/admin/admin-shell'
 
@@ -12,7 +13,7 @@ export default async function AdminLayout({children}:{children:React.ReactNode})
     <p className="text-xs font-bold uppercase tracking-[.18em] text-[#D34F5A]">Restricted workspace</p>
     <h1 className="mt-4 text-3xl font-extrabold">Administrator access required</h1>
     <p className="mt-4 text-sm leading-7 text-[#6B7B94]">Your account is signed in, but it is not approved as a Dyasse manager. Contact the store owner for access.</p>
-    <a href="/" className="mt-7 inline-flex rounded-xl bg-[#4257E8] px-5 py-3 text-sm font-bold text-white">Return to store</a>
+    <Link href="/" className="mt-7 inline-flex rounded-xl bg-[#4257E8] px-5 py-3 text-sm font-bold text-white">Return to store</Link>
    </div>
   </div>
  }

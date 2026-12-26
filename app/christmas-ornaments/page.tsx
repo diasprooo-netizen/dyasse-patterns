@@ -51,14 +51,16 @@ export async function generateMetadata(): Promise<Metadata> {
   }
 }
 
-export default async function ChristmasOrnamentsLanding({ searchParams }: { searchParams?: Record<string, string | string[] | undefined> }) {
+export default async function ChristmasOrnamentsLanding({ searchParams: queryParams }: { searchParams?: Promise<Record<string, string | string[] | undefined>> }) {
+  const searchParams = await queryParams
+
   const product = await getProductBySlug(SLUG, true)
   const tags = new URLSearchParams()
   for (const key of ['utm_source', 'utm_medium', 'utm_campaign']) {
     const val = searchParams?.[key]
     if (typeof val === 'string') tags.set(key, val)
   }
-  const attribution = checkoutAttribution(tags, headers().get('referer') || '')
+  const attribution = checkoutAttribution(tags, (await headers()).get('referer') || '')
   const checkoutUrl = gumroadHandoffPath(SLUG, attribution)
   const handoffQuery = checkoutUrl.split('?')[1]
   const productUrl = PRODUCT_URL + (handoffQuery ? '?' + handoffQuery : '')

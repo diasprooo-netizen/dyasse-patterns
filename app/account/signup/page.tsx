@@ -1,7 +1,9 @@
 import Link from 'next/link'
 import { ArrowLeft, ArrowRight, ShieldCheck, UserRound } from 'lucide-react'
 export const metadata={title:'Create a Dyasse account',robots:{index:false,follow:false}}
-export default function SignupPage({searchParams}:{searchParams?:{error?:string;message?:string;next?:string}}){
+export default async function SignupPage({ searchParams: queryParams }:{searchParams?:Promise<{error?:string;message?:string;next?:string}>}){
+  const searchParams = await queryParams
+
  const next=searchParams?.next?.startsWith('/')&&!searchParams.next.startsWith('//')&&!searchParams.next.includes('\\')?searchParams.next:'/account/orders'
  const msg=searchParams?.message
  const error=searchParams?.error

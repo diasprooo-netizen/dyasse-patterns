@@ -33,9 +33,14 @@ jobs:
       - name: Install verified lockfile dependencies
         run: pnpm install --frozen-lockfile
       - name: TypeScript strict verification
-        run: pnpm exec tsc --noEmit
+        run: pnpm run typecheck
       - name: ESLint check
         run: pnpm run lint
+      - name: Isolated checkout and attribution regressions
+        run: |
+          node scripts/test-paypal-capture.cjs
+          node scripts/test-paypal-sandbox-regression.cjs
+          node --experimental-strip-types scripts/test-checkout-attribution.mjs
       - name: Production Next.js build
         run: pnpm build
         env:

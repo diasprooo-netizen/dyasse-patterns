@@ -7,7 +7,9 @@ import { ProductCard } from '@/components/product-card'
 export const dynamic='force-dynamic'
 export const metadata:Metadata={title:'Search Crochet & Knitting Patterns',description:'Search released Dyasse crochet and knitting PDF patterns.',robots:{index:false,follow:true}}
 
-export default async function SearchPage({searchParams}:{searchParams:{q?:string}}){
+export default async function SearchPage({ searchParams: queryParams }:{searchParams:Promise<{q?:string}>}){
+  const searchParams = await queryParams
+
  const q=(typeof searchParams.q==='string'?searchParams.q:'').trim().slice(0,120)
  const key=q.toLocaleLowerCase()
  const products=q?(await getPublishedProducts()).filter(p=>[p.title,p.description,p.category||'',...p.tags].some(text=>text.toLocaleLowerCase().includes(key))):[]
