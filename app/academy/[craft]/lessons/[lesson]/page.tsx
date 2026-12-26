@@ -10,9 +10,11 @@ import { AdSenseReadyPlacement } from '@/components/adsense-ready-placement'
 import { safeJsonLd,SITE_URL } from '@/lib/seo'
 
 export const dynamic='force-dynamic'
-type Props={params:{craft:string;lesson:string}}
+type Props={params:Promise<{craft:string;lesson:string}>}
 export function generateStaticParams(){return (['crochet','knitting'] as const).flatMap(craft=>PUBLIC_LESSONS[craft].map(lesson=>({craft,lesson})))}
-export async function generateMetadata({params}:Props):Promise<Metadata>{
+export async function generateMetadata({ params: routeParams }:Props):Promise<Metadata>{
+  const params = await routeParams
+
  if(!isCraft(params.craft))return {robots:{index:false,follow:false}}
  const lesson=findLesson(params.craft,params.lesson)
  if(!lesson)return {robots:{index:false,follow:false}}
@@ -33,7 +35,9 @@ export async function generateMetadata({params}:Props):Promise<Metadata>{
    alternates:{canonical:lessonHref(params.craft,lesson.slug)},robots:{index:true,follow:true},
    openGraph:{type:'article',title,description:description.slice(0,153),url:lessonHref(params.craft,lesson.slug)}}
 }
-export default async function AcademyLessonPage({params}:Props){
+export default async function AcademyLessonPage({ params: routeParams }:Props){
+  const params = await routeParams
+
  if(!isCraft(params.craft))notFound()
  const craft=params.craft,l=findLesson(craft,params.lesson)
  if(!l)notFound()

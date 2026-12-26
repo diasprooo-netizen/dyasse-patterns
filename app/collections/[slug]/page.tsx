@@ -187,7 +187,10 @@ function requestedPage(value: unknown): number {
   return Number.isSafeInteger(parsed) ? parsed : 1
 }
 export function generateStaticParams() { return Object.keys(collections).map(slug=>({slug})) }
-export async function generateMetadata({params,searchParams}:{params:{slug:string},searchParams?:{page?:string}}):Promise<Metadata>{
+export async function generateMetadata({ params: routeParams, searchParams: queryParams }:{params:Promise<{slug:string}>,searchParams?:Promise<{page?:string}>}):Promise<Metadata>{
+  const params = await routeParams
+  const searchParams = await queryParams
+
   const c=collections[params.slug]
   if(!c)return {title:'Collection not found',robots:{index:false}}
   const products=(await getPublishedProductCards()).filter(p=>c.match(p))
@@ -215,7 +218,10 @@ export async function generateMetadata({params,searchParams}:{params:{slug:strin
   }
 }
 export const revalidate = 3600
-export default async function Collection({params,searchParams}:{params:{slug:string},searchParams?:{page?:string}}) {
+export default async function Collection({ params: routeParams, searchParams: queryParams }:{params:Promise<{slug:string}>,searchParams?:Promise<{page?:string}>}) {
+  const params = await routeParams
+  const searchParams = await queryParams
+
   const c=collections[params.slug]
   if (!c) notFound()
   const Icon=c.icon

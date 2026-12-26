@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from 'next/server'
 
 // Only the primary custom domain may be indexed. Vercel's generated deployment
 // and staging URLs remain available for QA but must not compete with dyasse.com.
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const host = (request.headers.get('host') || '').toLowerCase().split(':')[0]
   const officialHost = host === 'dyasse.com' || host === 'www.dyasse.com'
 

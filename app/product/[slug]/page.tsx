@@ -11,7 +11,7 @@ export const revalidate = 3600
 // Generate product ISR pages on first request, then revalidate hourly.
 export function generateStaticParams() { return [] }
 
-type PageProps = { params: { slug: string } }
+type PageProps = { params: Promise<{ slug: string }> }
 
 type OfferProduct = Awaited<ReturnType<typeof getProductBySlug>>
 function verifiedOffer(product: OfferProduct): { price: number } | null {
@@ -30,7 +30,9 @@ function verifiedOffer(product: OfferProduct): { price: number } | null {
   return Number.isFinite(price) && price > 0 ? {price:Number(price.toFixed(2))} : null
 }
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+export async function generateMetadata({ params: routeParams }: PageProps): Promise<Metadata> {
+  const params = await routeParams
+
   // Only QA-approved, published catalog items are accessible; a draft returns 404.
   const product = await getProductBySlug(params.slug)
   const title = productSeoTitle(product)
@@ -68,7 +70,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 }
 
-export default async function ProductPage({ params }: PageProps) {
+export default async function ProductPage({ params: routeParams }: PageProps) {
+  const params = await routeParams
+
   const product = await getProductBySlug(params.slug)
   const related = await getRelatedProducts(product)
   const col = productBreadcrumbCollection(product)

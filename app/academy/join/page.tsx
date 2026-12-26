@@ -5,8 +5,10 @@ import { academy,isCraft } from '@/lib/academy-course'
 import { customerIdentity } from '@/lib/customer'
 export const dynamic='force-dynamic'
 export const metadata={title:'Join Dyasse Academy for Free',robots:{index:false,follow:false}}
-type Props={searchParams?:{track?:string;status?:string}}
-export default async function AcademyJoin({searchParams}:Props){
+type Props={searchParams?:Promise<{track?:string;status?:string}>}
+export default async function AcademyJoin({ searchParams: queryParams }:Props){
+  const searchParams = await queryParams
+
  const requestedTrack=searchParams?.track||''
  const track=isCraft(requestedTrack)?requestedTrack:'crochet'
  const me=await customerIdentity()

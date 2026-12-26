@@ -4,7 +4,9 @@ import { customerIdentity, allowedNext } from '@/lib/customer'
 import { OfferPreferences } from '@/components/offer-preferences'
 export const dynamic='force-dynamic'
 export const metadata={title:'Your Dyasse profile',robots:{index:false,follow:false}}
-export default async function ProfilePage({searchParams}:{searchParams?:{next?:string;error?:string}}){
+export default async function ProfilePage({ searchParams: queryParams }:{searchParams?:Promise<{next?:string;error?:string}>}){
+  const searchParams = await queryParams
+
  const next=allowedNext(searchParams?.next,'/account/orders')
  const me=await customerIdentity()
  if(!me)redirect('/account/login?next='+encodeURIComponent('/account/profile?next='+next))

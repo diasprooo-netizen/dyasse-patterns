@@ -3,7 +3,9 @@ import { requireAdmin } from '@/lib/admin-products'
 import { createServiceClient } from '@/lib/supabase/service'
 export const dynamic='force-dynamic'
 
-export default async function AdminCustomers({searchParams}:{searchParams?:{page?:string}}) {
+export default async function AdminCustomers({ searchParams: queryParams }:{searchParams?:Promise<{page?:string}>}) {
+  const searchParams = await queryParams
+
  const admin=await requireAdmin()
  if(!admin.isAdmin)return <p>Administrator access required.</p>
  const db=createServiceClient()

@@ -6,7 +6,9 @@ import { academyIdentity } from '@/lib/academy-access'
 
 export const dynamic='force-dynamic'
 export const metadata={title:'Activate Your Free Academy Membership',robots:{index:false,follow:false}}
-export default async function AcademyRegister({searchParams}:{searchParams?:{track?:string;error?:string}}){
+export default async function AcademyRegister({ searchParams: queryParams }:{searchParams?:Promise<{track?:string;error?:string}>}){
+  const searchParams = await queryParams
+
  const track=searchParams?.track||'crochet'
  if(!isCraft(track))redirect('/academy')
  const access=await academyIdentity(track)

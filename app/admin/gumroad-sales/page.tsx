@@ -9,9 +9,11 @@ const money = (cents:number, currency:string) => currency==='UNK'
   ? (cents/100).toFixed(2)+' (currency unverified)'
   : new Intl.NumberFormat('en-US',{style:'currency',currency}).format(cents/100)
 
-export default async function GumroadSalesPage({ searchParams }: {
- searchParams?: {sync?:string;count?:string;more?:string}
+export default async function GumroadSalesPage({ searchParams: queryParams }: {
+ searchParams?: Promise<{sync?:string;count?:string;more?:string}>
 }) {
+  const searchParams = await queryParams
+
   const admin=await requireAdmin()
   if(!admin.isAdmin)return <p>Administrator access required.</p>
   const connected=gumroadConfigured()

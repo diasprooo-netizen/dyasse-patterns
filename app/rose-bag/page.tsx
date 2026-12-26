@@ -17,7 +17,9 @@ export const metadata: Metadata = {
   robots: { index: false, follow: true },
 }
 
-export default async function RoseBagOffer({ searchParams }: { searchParams?: { utm_source?: string } }) {
+export default async function RoseBagOffer({ searchParams: queryParams }: { searchParams?: Promise<{ utm_source?: string }> }) {
+  const searchParams = await queryParams
+
   const product = await getProductBySlug(SLUG)
   const source = typeof searchParams?.utm_source === 'string' && SOURCES.has(searchParams.utm_source.toLowerCase())
     ? searchParams.utm_source.toLowerCase() : 'direct'

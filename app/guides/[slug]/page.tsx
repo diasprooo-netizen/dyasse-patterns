@@ -20,16 +20,20 @@ const guideMetaTitles:Record<string,string>={
  'crochet-care-washing-blocking-guide':'Crochet Care: Washing & Blocking | Dyasse',
 }
 export const revalidate=3600
-type Props={params:{slug:string}}
+type Props={params:Promise<{slug:string}>}
 export function generateStaticParams(){return extraGuideSlugs.map(slug=>({slug}))}
-export function generateMetadata({params}:Props):Metadata{
+export async function generateMetadata({ params: routeParams }:Props):Promise<Metadata>{
+  const params = await routeParams
+
  const g=extraGuides[params.slug]
  if(!g)return {robots:{index:false,follow:false}}
  return {title:{absolute:guideMetaTitles[g.slug] || g.title},description:g.description,alternates:{canonical:'/guides/'+g.slug},
   openGraph:{type:'article',title:g.title,description:g.description,url:'/guides/'+g.slug},
   robots:{index:true,follow:true}}
 }
-export default async function ProCraftGuide({params}:Props){
+export default async function ProCraftGuide({ params: routeParams }:Props){
+  const params = await routeParams
+
  const g=extraGuides[params.slug]
  if(!g)notFound()
  const cards=await getPublishedProductCards()

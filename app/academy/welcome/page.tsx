@@ -5,7 +5,9 @@ import { academy,isCraft,lessonHref } from '@/lib/academy-course'
 import { academyIdentity } from '@/lib/academy-access'
 export const dynamic='force-dynamic'
 export const metadata={title:'Welcome to the Dyasse Academy',robots:{index:false,follow:false}}
-export default async function Welcome({searchParams}:{searchParams?:{track?:string}}){
+export default async function Welcome({ searchParams: queryParams }:{searchParams?:Promise<{track?:string}>}){
+  const searchParams = await queryParams
+
  const requestedTrack=searchParams?.track||''
  if(!isCraft(requestedTrack))redirect('/academy')
  const track=requestedTrack
