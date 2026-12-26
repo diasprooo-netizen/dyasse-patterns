@@ -62,6 +62,18 @@ const sections: GuideSection[] = [
     ]
   },
   {
+    "title": "Fitting a zipper to a small crochet pencil case",
+    "paragraphs": [
+      "A zippered pouch needs a measured opening: unlike a drawstring, the zipper has a fixed usable length. The current Pastel Cherry Pencil Case PDF specifies a 20 cm nylon coil zipper, DK or light worsted cotton or cotton blend, a 2.5 mm hook for the pouch and a blocked single crochet gauge of 22 stitches by 22 rows per 10 cm. Its target finished measurements are 20 by 8.5 by 4 cm.",
+      "Measure the two panel top edges before sewing in the zipper. They should match each other and the specified zipper length. If the swatch is too wide or narrow, adjust hook size and repeat the swatch rather than changing the fixed panel and gusset counts independently. Pin the zipper before sewing, then check that the slider moves freely without catching the yarn. These checks help with fit, but only a made-up sample can confirm the actual opening and finished shape."
+    ],
+    "bullets": [
+      "Check relaxed stitch and row gauge before crocheting the full panels.",
+      "Match both panel edges to the 20 cm zipper and keep the gusset joining points consistent.",
+      "Check the slider clearance and stitch tension before permanently attaching the zipper."
+    ]
+  },
+  {
     "title": "Check a carrying swatch after it has had time to relax",
     "paragraphs": [
       "Make a swatch large enough to show several repeats of the bag body's stitch pattern. Record its width and height while relaxed, then photograph the stitch definition and gaps against a plain background. If the finished design includes lining, test the swatch without assuming lining will compensate for an open or weak crochet structure.",
@@ -113,7 +125,7 @@ const related: GuideLink[] = [
   {
     "href": "/product/crochet-pencil-case-pattern-pdf-pastel-cherry-zipper-pouch-tutorial-beginner-friendly",
     "label": "Cherry zipper pencil case",
-    "context": "Crochet pouch with zipper closure and cherry detailing."
+    "context": "11-page English PDF with measured panels, cotton yarn, 20 cm nylon coil zipper and flat cherry detailing."
   }
 ]
 
