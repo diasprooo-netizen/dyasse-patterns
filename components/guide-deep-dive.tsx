@@ -101,7 +101,7 @@ export const guideEvidence: Record<string, GuideEvidence> = {
   },
   "knitting-patterns-for-beginners": {
     "published": "2026-10-24",
-    "modified": "2026-12-25",
+    "modified": "2026-12-26",
     "images": [
       {
         "src": "https://ouvdzdhpinteofjyccfe.supabase.co/storage/v1/object/public/dyasse-product-images/product-catalog/advanced-cable-knit-hat-pattern-lace-charts-folded-brim-beanie-pdf-download/423f35a3cd6e196cd1abe428.jpg",
@@ -266,7 +266,7 @@ export const guideEvidence: Record<string, GuideEvidence> = {
   },
   "choosing-yarn-for-crochet-bags": {
     "published": "2026-10-28",
-    "modified": "2026-12-25",
+    "modified": "2026-12-26",
     "images": [
       {
         "src": "/images/catalog/Avocado_Crossbody_Bag__01.webp",
