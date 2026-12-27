@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { AcademyPatternLinks } from '@/components/academy-pattern-links'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { ArrowLeft, ArrowRight, CheckCircle2, LockKeyhole, BookOpen } from 'lucide-react'
@@ -68,5 +69,6 @@ export default async function AcademyTrackPage({ params: routeParams }:Props){
     </section>)}
    </div>
   </section>
+  <AcademyPatternLinks craft={craft}/>
  </main>
 }

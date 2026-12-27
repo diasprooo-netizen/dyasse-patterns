@@ -180,7 +180,8 @@ const collectionGuides: Record<string, { heading: string; paragraphs: string[] }
 }
 // Avoid rendering the entire crochet catalog into a single >1 MB HTML document.
 // Each numbered page is an independently crawlable URL with a self-canonical.
-const CROCHET_PAGE_SIZE = 36
+const COLLECTION_PAGE_SIZE = 36
+const PAGINATED_COLLECTIONS = new Set(['crochet-patterns', 'baby-shoes'])
 function requestedPage(value: unknown): number {
   if (typeof value !== 'string' || !/^[1-9]\d{0,2}$/.test(value)) return 1
   const parsed = Number(value)
@@ -195,19 +196,19 @@ export async function generateMetadata({ params: routeParams, searchParams: quer
   if(!c)return {title:'Collection not found',robots:{index:false}}
   const products=(await getPublishedProductCards()).filter(p=>c.match(p))
   const seo=collectionSeo[params.slug as keyof typeof collectionSeo]
-  const isPaginated=params.slug==='crochet-patterns'
+  const isPaginated=PAGINATED_COLLECTIONS.has(params.slug)
   const page=isPaginated?requestedPage(searchParams?.page):1
-  const pageCount=Math.max(1,Math.ceil(products.length/CROCHET_PAGE_SIZE))
+  const pageCount=Math.max(1,Math.ceil(products.length/COLLECTION_PAGE_SIZE))
   if (isPaginated && page>pageCount) return {title:'Collection page not found',robots:{index:false,follow:true}}
   const path='/collections/'+params.slug+(isPaginated&&page>1?'?page='+page:'')
-  const title=isPaginated&&page>1?'Crochet PDF Patterns – Page '+page:seo.title
+  const title=isPaginated&&page>1?(params.slug==='baby-shoes'?'Crochet Baby Shoe Patterns':'Crochet PDF Patterns')+' – Page '+page:seo.title
   const seasonalBundle=params.slug==='christmas-crochet' && products.some(p=>p.slug===CHRISTMAS_ORNAMENT_BUNDLE_SLUG)
   const description=seasonalBundle
     ? 'Shop downloadable Christmas crochet patterns, including a 15-design ornament bundle, mini tree keychain and Santa-inspired baby booties.'
     : isPaginated&&page>1
-    ?'Browse page '+page+' of '+pageCount+' of our crochet PDF patterns, including baby booties, handbags, keychains and handmade accessories. Every item is a digital download.'
+    ?'Browse page '+page+' of '+pageCount+' of '+(params.slug==='baby-shoes'?'our crochet baby shoe PDF patterns. Compare prewalker booties, sandals and sizing details.':'our crochet PDF patterns, including baby booties, handbags, keychains and handmade accessories.')+' Every item is a digital download.'
     :seo.description
-  const cover=products[(page-1)*CROCHET_PAGE_SIZE]??products[0]
+  const cover=products[(page-1)*COLLECTION_PAGE_SIZE]??products[0]
   return {
     title,
     description,
@@ -229,6 +230,7 @@ export default async function Collection({ params: routeParams, searchParams: qu
     : params.slug === 'crochet-bags' ? { href: '/guides/choosing-yarn-for-crochet-bags', label: 'How to choose yarn for crochet bags' }
     : params.slug === 'baby-shoes' ? { href: '/guides/crochet-baby-shoes-sizing', label: 'Crochet baby shoe sizing and gauge' }
     : params.slug === 'amigurumi' ? { href: '/guides/amigurumi-for-beginners', label: 'Amigurumi techniques for beginners' }
+    : params.slug === 'beaded-bags' ? { href: '/guides/beaded-crochet-bag-basics', label: 'Crochet with beads and right-angle weave' }
     : null
   const readingGuide = params.slug === 'knitting-patterns'
     ? { href: '/guides/knitting-patterns-for-beginners', label: 'Learn how to read knitting patterns' }
@@ -239,16 +241,16 @@ export default async function Collection({ params: routeParams, searchParams: qu
   const intro=seasonalBundle
     ? 'Explore downloadable Christmas crochet patterns for your tree, holiday gifts and seasonal projects. Choose the 15-design ornament PDF bundle, a layered Christmas tree keychain or Santa-inspired baby booties.'
     : c.intro
-  const isPaginated=params.slug==='crochet-patterns'
+  const isPaginated=PAGINATED_COLLECTIONS.has(params.slug)
   const page=isPaginated?requestedPage(searchParams?.page):1
-  const pageCount=isPaginated?Math.max(1,Math.ceil(list.length/CROCHET_PAGE_SIZE)):1
+  const pageCount=isPaginated?Math.max(1,Math.ceil(list.length/COLLECTION_PAGE_SIZE)):1
   if (isPaginated && page>pageCount) notFound()
   const visibleProducts=isPaginated
-    ?list.slice((page-1)*CROCHET_PAGE_SIZE,page*CROCHET_PAGE_SIZE)
+    ?list.slice((page-1)*COLLECTION_PAGE_SIZE,page*COLLECTION_PAGE_SIZE)
     :list
   const comparisons = (patternComparisons[params.slug] ?? [])
     .filter(item => list.some(product => product.slug === item.slug))
-  const heroProduct = list.find(p => Boolean(p.image_url))
+  const heroProduct = visibleProducts.find(p => Boolean(p.image_url))
   const canonical=SITE_URL+'/collections/'+params.slug+(isPaginated&&page>1?'?page='+page:'')
   const graph={
     '@context':'https://schema.org',
@@ -258,7 +260,7 @@ export default async function Collection({ params: routeParams, searchParams: qu
         {'@type':'ListItem',position:1,name:'Home',item:SITE_URL+'/'},
         {'@type':'ListItem',position:2,name:c.label,item:canonical},
       ]},
-      ...(visibleProducts.length>0?[{'@type':'ItemList',itemListElement:visibleProducts.map((p,i)=>({'@type':'ListItem',position:isPaginated?(page-1)*CROCHET_PAGE_SIZE+i+1:i+1,name:productDisplayTitle(p),url:SITE_URL+'/product/'+encodeURIComponent(p.slug)}))}]:[])
+      ...(visibleProducts.length>0?[{'@type':'ItemList',itemListElement:visibleProducts.map((p,i)=>({'@type':'ListItem',position:isPaginated?(page-1)*COLLECTION_PAGE_SIZE+i+1:i+1,name:productDisplayTitle(p),url:SITE_URL+'/product/'+encodeURIComponent(p.slug)}))}]:[])
     ]
   }
   return <div className="bg-white text-[#1A1715]">
@@ -318,15 +320,15 @@ export default async function Collection({ params: routeParams, searchParams: qu
           </div>
           <div aria-hidden="true" className="flex h-36 w-36 items-center justify-center rounded-[35px] bg-[#E5EAE3] text-[#68806D]"><BookOpen size={62} strokeWidth={.95}/></div>
         </div>}
-      {isPaginated && pageCount>1 ? <nav aria-label="Crochet pattern catalog pages" className="mt-10 flex flex-wrap items-center justify-center gap-2">
-        {page>1 ? <Link href={'/collections/crochet-patterns'+(page-1===1?'':'?page='+(page-1))} className="rounded-full border border-[#CFDFE9] bg-white px-4 py-2 text-sm font-semibold text-[#314A5E]">Previous</Link> : null}
+      {isPaginated && pageCount>1 ? <nav aria-label={c.label + " catalog pages"} className="mt-10 flex flex-wrap items-center justify-center gap-2">
+        {page>1 ? <Link href={'/collections/'+params.slug+(page-1===1?'':'?page='+(page-1))} className="rounded-full border border-[#CFDFE9] bg-white px-4 py-2 text-sm font-semibold text-[#314A5E]">Previous</Link> : null}
         {Array.from({length:pageCount},(_,i)=>{
           const number=i+1
-          return <Link key={number} href={'/collections/crochet-patterns'+(number===1?'':'?page='+number)}
+          return <Link key={number} href={'/collections/'+params.slug+(number===1?'':'?page='+number)}
             aria-current={number===page?'page':undefined}
             className={'rounded-full border px-4 py-2 text-sm font-bold '+(number===page?'border-[#866534] bg-[#866534] text-white':'border-[#CFDFE9] bg-white text-[#314A5E] hover:border-[#866534]')}>{number}</Link>
         })}
-        {page<pageCount ? <Link href={'/collections/crochet-patterns?page='+(page+1)} className="rounded-full border border-[#CFDFE9] bg-white px-4 py-2 text-sm font-semibold text-[#314A5E]">Next</Link> : null}
+        {page<pageCount ? <Link href={'/collections/'+params.slug+'?page='+(page+1)} className="rounded-full border border-[#CFDFE9] bg-white px-4 py-2 text-sm font-semibold text-[#314A5E]">Next</Link> : null}
       </nav> : null}
     </section>
     {list.length>0 && collectionGuides[params.slug] ? <section className="border-t border-[#E0ECF3] bg-white">

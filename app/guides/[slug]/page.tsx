@@ -41,7 +41,7 @@ export default async function ProCraftGuide({ params: routeParams }:Props){
  const url=SITE_URL+'/guides/'+g.slug
  const graph={'@context':'https://schema.org','@graph':[
   {'@type':'Article','@id':url+'#article',headline:g.title,description:g.description,url,inLanguage:'en',mainEntityOfPage:url,
-   datePublished:'2026-12-05',dateModified:'2026-12-05',
+   datePublished:'2026-12-05',dateModified:'2026-12-27',
    image:related.map(p=>p.image_url).filter(Boolean),
    author:{'@type':'Organization','@id':SITE_URL+'/#organization',name:'Dyasse Shop'},
    publisher:{'@id':SITE_URL+'/#organization'}},
@@ -58,7 +58,7 @@ export default async function ProCraftGuide({ params: routeParams }:Props){
    <p className="mt-9 text-xs font-bold uppercase tracking-[.2em] text-[#825367]">{g.eyebrow} · MAKER FIELD GUIDE</p>
    <h1 className="mt-5 font-serif text-[clamp(2.7rem,5.4vw,5.4rem)] leading-[1.08] tracking-[-.05em]">{g.title}</h1>
    <p className="mt-6 max-w-3xl text-[16px] leading-9 text-[#645F57]">{g.lead}</p>
-   <p className="mt-5 text-xs text-[#8A7B71]">Published: 5 December 2026 · Revised: 5 December 2026 · Editorial: Dyasse Shop</p>
+   <p className="mt-5 text-xs text-[#8A7B71]">Published: 5 December 2026 · Revised: 27 December 2026 · Editorial: Dyasse Shop</p>
   </div></header>
   <div className="mx-auto grid max-w-7xl gap-12 px-5 py-14 sm:px-8 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-16">
    <div className="min-w-0">
@@ -81,15 +81,15 @@ export default async function ProCraftGuide({ params: routeParams }:Props){
    </div>
    <aside className="self-start lg:sticky lg:top-28"><div className="rounded-[24px] border border-[#E1D7CC] bg-white p-6">
     <p className="text-xs font-bold uppercase tracking-[.16em] text-[#8C5F71]">FROM THE DYASSE CATALOG</p>
-    <h2 className="mt-3 font-serif text-2xl">See real finished designs</h2>
-    <p className="mt-3 text-xs leading-7 text-[#766D66]">These are selected examples from published digital pattern listings. Always review individual supplies and instructions before buying.</p>
+    <h2 className="mt-3 font-serif text-2xl">Browse related design previews</h2>
+    <p className="mt-3 text-xs leading-7 text-[#766D66]">These are design previews from our own published digital pattern listings, not photographs documenting a physical test. Always review the individual supplies and instructions before buying.</p>
     <div className="mt-5 grid gap-6">
      {related.map(p=><Link href={'/product/'+p.slug} key={p.id} className="group block overflow-hidden rounded-xl border border-[#E7DED2]">
        {p.image_url?<div className="relative aspect-[4/3] overflow-hidden bg-[#E7E0D6]"><Image src={p.image_url} width={520} height={390} alt={productCoverAlt(p)} loading="lazy" decoding="async" className="h-full w-full object-cover transition group-hover:scale-105"/></div>:null}
        <span className="flex items-center justify-between gap-2 px-4 py-4 text-xs font-semibold leading-6 text-[#725265]">{p.title}<ArrowRight size={16} className="shrink-0"/></span>
       </Link>)}
     </div>
-    <Link href="/collections/crochet-patterns" className="mt-6 flex items-center gap-2 text-sm font-semibold text-[#82596A]"><Scissors size={17}/> Browse all crochet patterns</Link>
+    <Link href={g.slug==='beaded-crochet-bag-basics'?'/collections/beaded-bags':g.slug==='amigurumi-for-beginners'?'/collections/amigurumi':g.slug==='how-to-gauge-swatch-crochet-knitting'||g.slug==='yarn-weight-and-yardage-guide'?'/patterns':'/collections/crochet-patterns'} className="mt-6 flex items-center gap-2 text-sm font-semibold text-[#82596A]"><Scissors size={17}/> {g.slug==='beaded-crochet-bag-basics'?'Browse beaded bag patterns':g.slug==='amigurumi-for-beginners'?'Browse amigurumi patterns':g.slug==='how-to-gauge-swatch-crochet-knitting'||g.slug==='yarn-weight-and-yardage-guide'?'Browse all PDF patterns':'Browse crochet patterns'}</Link>
    </div></aside>
   </div>
  </article>

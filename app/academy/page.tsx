@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { AcademyPatternLinks } from '@/components/academy-pattern-links'
 import type { Metadata } from 'next'
 import { ArrowRight, BookOpen, CheckCircle2, Mail, LockKeyhole, Scissors, Sparkles } from 'lucide-react'
 import { academy } from '@/lib/academy-course'
@@ -45,6 +46,7 @@ export default function AcademyHome(){
     </article>})}
    </div>
   </section>
+  <AcademyPatternLinks/>
   <section className="bg-white px-5 py-16 sm:px-8 lg:py-20"><div className="mx-auto max-w-7xl">
    <div className="grid gap-10 lg:grid-cols-[.8fr_1.2fr] lg:gap-20"><div><p className="text-xs font-bold tracking-[.2em] text-[#946D65]">HOW YOUR LEARNING WORKS</p><h2 className="mt-5 font-serif text-4xl leading-[1.13]">A small lesson.<br/>A real new skill.</h2><p className="mt-5 text-sm leading-8 text-[#776E64]">Designed for steady practice rather than rushed promises. Your final skills depend on practice and the projects you make.</p></div><div className="grid gap-5 sm:grid-cols-3">
      {[{n:'01',title:'Learn',text:'Follow detailed written movements and original schematic diagrams.'},{n:'02',title:'Practise',text:'Make a small swatch and check your stitch count or finished result.'},{n:'03',title:'Improve',text:'Use the troubleshooting notes and mark lessons you have completed.'}].map(x=><article key={x.n} className="border-t-2 border-[#D3A696] pt-5"><p className="font-serif text-4xl text-[#C19D8B]">{x.n}</p><h3 className="mt-4 font-serif text-2xl">{x.title}</h3><p className="mt-3 text-sm leading-7 text-[#756A61]">{x.text}</p></article>)}

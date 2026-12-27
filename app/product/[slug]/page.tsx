@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import { catalogPrice } from '@/lib/catalog-pricing'
 import { ProductFunnel } from '@/components/product-funnel'
 import { productCoverAlt } from '@/lib/image-seo'
+import { productImages } from '@/lib/product-images'
 import { ProductReviews } from '@/components/product-reviews'
 import { getProductBySlug, getRelatedProducts } from '@/lib/products'
 import { collectionSeo, productBreadcrumbCollection, productDisplayTitle, productSeoDescription, productSeoTitle, safeJsonLd, SITE_NAME, SITE_URL } from '@/lib/seo'
@@ -91,7 +92,7 @@ export default async function ProductPage({ params: routeParams }: PageProps) {
         url,
         name: productDisplayTitle(product),
         description: productSeoDescription(product),
-        image: [product.image_url, ...product.gallery_images].filter(Boolean),
+        image: productImages(product),
         sku: product.id,
         brand: { '@type': 'Brand', name: SITE_NAME },
         ...(hasVerifiedOffer ? { offers: {
