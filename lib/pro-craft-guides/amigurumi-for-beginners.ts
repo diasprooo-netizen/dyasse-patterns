@@ -38,7 +38,7 @@ export const amigurumiGuide:ProGuide={
  table:{title:'Amigurumi shaping example: count your finished stitches',intro:'Use US single crochet terminology for this illustrative practice. These numbers demonstrate the arithmetic; your purchased pattern may use a different sequence.',
  columns:['Round action','Starting stitches consumed','Finished stitch count'],
  rows:[['Make six sc into adjustable ring','New start','6'],['Increase in each of six stitches','6','12'],['Repeat (sc, inc) six times','12','18'],['Work one sc in every stitch','18','18'],['Repeat (sc, dec) six times','18','12'],['Repeat six decreases','12','6']]},
- productSlugs:['crochet-cat-keychain-pattern-pdf-chubby-amigurumi-bag-charm-kawaii-plush-tutorial','crochet-lion-keychain-pattern-pdf-8-petal-flower-amigurumi-bag-charm','crochet-rose-bag-pattern-3d-floral-clutch-with-gold-o-ring-handles-pdf'],
+ productSlugs:['crochet-cat-keychain-pattern-pdf-chubby-amigurumi-bag-charm-kawaii-plush-tutorial','crochet-lion-keychain-pattern-pdf-8-petal-flower-amigurumi-bag-charm','crochet-owl-pattern-pdf-chubby-woodland-amigurumi-with-tapestry-crochet-belly'],
  sources:[{label:'Craft Yarn Council — crochet abbreviations reference',href:'https://www.craftyarncouncil.com/standards/crochet-abbreviations'}],
  nextSteps:['Practise a six-stitch magic ring and verify the first two increase rounds.','Add a marker at the start of every spiral round and move it consistently.','Make a simple rounded sample and test a standard and invisible decrease.','Practise sewing a decorative component and inspect all joins and tails.']
 }

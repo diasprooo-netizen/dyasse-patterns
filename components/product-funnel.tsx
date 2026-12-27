@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowUpRight, BookOpen, Check, Download, FileText, Headphone
 import { BuyButtons } from '@/components/buy-buttons'
 import { PriceDisplay } from '@/components/price-display'
 import { productCoverAlt, productGalleryAlt } from '@/lib/image-seo'
+import { productImages } from '@/lib/product-images'
 import { ProductCard } from '@/components/product-card'
 import { PatternTransparency } from '@/components/pattern-transparency'
 import { ProductDescription } from '@/components/product-description'
@@ -24,7 +25,7 @@ function DetailList({ title, items }: {title:string;items:string[]}) {
 }
 
 export function ProductFunnel({product,upsells,crossSells}:{product:Product;upsells:Product[];crossSells:Product[]}) {
-  const gallery=[product.image_url,...product.gallery_images].filter(Boolean)
+  const gallery=productImages(product)
   const displayTitle = productDisplayTitle(product)
   const studioNote = productStudioNote(product.slug)
   // One-click organic Pinterest sharing: always send traffic to the canonical
@@ -61,15 +62,18 @@ export function ProductFunnel({product,upsells,crossSells}:{product:Product;upse
       </nav>
       <div className="mt-10 grid gap-10 lg:grid-cols-[1.04fr_.96fr] lg:items-start lg:gap-16">
         <div className="min-w-0">
-          <div className={'relative overflow-hidden border border-[#E2DCD2] bg-[#EDF6FB] '+(isOrnamentBundle?'aspect-[4/3]':'aspect-[4/4.5] sm:aspect-[5/4.5]')}>
-            <Image src={product.image_url} alt={productCoverAlt(product)} fill priority sizes="(min-width:1024px) 50vw,100vw" className={isOrnamentBundle?'object-contain':'object-cover'}/>
+          <a href={product.image_url} target="_blank" rel="noopener noreferrer" className={'relative block overflow-hidden border border-[#E2DCD2] bg-[#EDF6FB] focus-visible:outline-2 focus-visible:outline-offset-2 '+(isOrnamentBundle?'aspect-[4/3]':'aspect-[4/4.5] sm:aspect-[5/4.5]')}>
+            <Image src={product.image_url} alt={productCoverAlt(product)} fill priority sizes="(min-width:1024px) 50vw,100vw" className="object-contain"/>
             <span className="absolute left-5 top-5 inline-flex items-center gap-2 border border-[#E2DCD2] bg-[#FFFEFA]/95 px-4 py-2 text-[11px] font-bold uppercase tracking-[.11em] text-[#4E5E60]"><FileText size={15}/> PDF · Design preview</span>
-          </div>
+          </a>
           {isOrnamentBundle ? <p className="mt-3 text-sm font-semibold text-[#405969]">One digital PDF · 15 ornament designs. The cover shows selected motifs; all designs are included in the instructions.</p> : null}
-          {gallery.length>1?<div className={'mt-3 grid gap-3 '+(isOrnamentBundle?'grid-cols-2':'grid-cols-4')}>
-            {gallery.slice(1,isOrnamentBundle?undefined:5).map((image,i)=><div className={'relative overflow-hidden border border-[#E2DCD2] bg-[#F1EDE6] '+(isOrnamentBundle?'aspect-[4/3]':'aspect-square')} key={image}>
-              <Image src={image} alt={productGalleryAlt(product, i + 1)} fill sizes={isOrnamentBundle?'(min-width:1024px) 25vw,50vw':'120px'} className={isOrnamentBundle?'object-contain':'object-cover'}/>
-            </div>)}
+          {gallery.length>1?<div className="mt-3">
+            <p className="mb-2 text-xs leading-6 text-[#66716F]">Select a preview to inspect the full image in a new tab.</p>
+            <div className={'grid gap-3 '+(isOrnamentBundle?'grid-cols-2':'grid-cols-2 sm:grid-cols-4')}>
+              {gallery.slice(1).map((image,i)=><a href={image} target="_blank" rel="noopener noreferrer" className={'relative block overflow-hidden border border-[#E2DCD2] bg-[#F1EDE6] focus-visible:outline-2 focus-visible:outline-offset-2 '+(isOrnamentBundle?'aspect-[4/3]':'aspect-square')} key={image}>
+                <Image src={image} alt={productGalleryAlt(product, i + 1, image)} fill loading="lazy" decoding="async" sizes={isOrnamentBundle?'(min-width:1024px) 25vw,50vw':'(min-width:640px) 120px,50vw'} className="object-contain"/>
+              </a>)}
+            </div>
           </div>:null}
           <div className="mt-5 flex items-start gap-3 border-l-2 border-[#BC9B8A] bg-[#EBF6FC] p-5 text-[13px] leading-6 text-[#66716F]">
             <ShieldCheck size={20} className="mt-0.5 shrink-0 text-[#8A8373]" strokeWidth={1.4}/>

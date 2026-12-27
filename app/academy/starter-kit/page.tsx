@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { AcademyPatternLinks } from '@/components/academy-pattern-links'
 import type { Metadata } from 'next'
 import { ArrowRight, BookOpen, Mail, Printer } from 'lucide-react'
 import { SITE_URL } from '@/lib/seo'
@@ -42,5 +43,5 @@ export default function StarterKit(){
  {[{Icon:BookOpen,title:'Try the lessons',text:'The first three lessons in each course are open without an account.'},{Icon:Mail,title:'Confirm your email',text:'Open the secure sign-in link and activate your free course. You can leave marketing unchecked.'},{Icon:Printer,title:'Print your patterns',text:'Your welcome page opens both written patterns and charts. Use Print to save a PDF at home.'}].map(({Icon,title,text})=><div key={title}><Icon className="text-[#23413c]" size={22}/><h3 className="mt-3 font-serif text-2xl">{title}</h3><p className="mt-2 text-sm leading-7 text-[#53483d]">{text}</p></div>)}
  </div>
  <div className="mt-8 text-sm leading-7 text-[#53483d]"><Link href="/academy/starter-kit/patterns" className="font-semibold text-[#23413c] underline underline-offset-4">Already enrolled? Open the pattern pack</Link><span className="mx-3" aria-hidden="true">·</span><Link href="/privacy" className="underline underline-offset-4">Privacy</Link></div>
- </section></main>
+ </section><AcademyPatternLinks/></main>
 }

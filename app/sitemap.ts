@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next'
 import { getPublishedProducts } from '@/lib/products'
+import { productImages } from '@/lib/product-images'
 import { CHRISTMAS_ORNAMENT_BUNDLE_SLUG, collectionSeo, isChristmasCollectionProduct, IS_OFFICIAL_DOMAIN, primaryCollection, SITE_URL } from '@/lib/seo'
 import { PUBLIC_LESSONS } from '@/lib/academy-public-lessons'
 import { lessonHref } from '@/lib/academy-course'
@@ -30,14 +31,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/about': '2026-12-05',
     '/contact': '2026-12-05',
     '/faq': '2026-12-05',
-    '/privacy': '2026-12-05',
+    '/privacy': '2026-12-18',
     '/terms': '2026-12-05',
-    '/refund-policy': '2026-12-05',
+    '/refund-policy': '2026-12-20',
     '/guides': '2026-12-05',
-    '/academy': '2026-12-18',
-    '/academy/starter-kit': '2026-12-18',
-    '/academy/crochet': '2026-12-05',
-    '/academy/knitting': '2026-12-05',
+    '/academy': '2026-12-27',
+    '/academy/starter-kit': '2026-12-27',
+    '/academy/crochet': '2026-12-27',
+    '/academy/knitting': '2026-12-27',
     '/patterns': '2026-12-23',
     '/guides/crochet-patterns-for-beginners': '2026-12-05',
     '/guides/knitting-patterns-for-beginners': '2026-12-26',
@@ -74,12 +75,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     'crochet-patterns': '2026-12-23',
     'christmas-crochet': '2026-12-23',
     'knitting-patterns': '2026-12-23',
-    'baby-shoes': '2026-12-23',
+    'baby-shoes': '2026-12-27',
     'keychains': '2026-12-23',
     'crochet-bags': '2026-12-23',
     'amigurumi': '2026-12-23',
     'crochet-accessories': '2026-12-23',
-    'beaded-bags': '2026-12-23',
+    'beaded-bags': '2026-12-27',
   }
   const collections: MetadataRoute.Sitemap = Object.keys(collectionSeo)
     .filter(slug => activeCollections.has(slug as keyof typeof collectionSeo))
@@ -99,18 +100,40 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       }
     })
 
-  const additionalGuides: MetadataRoute.Sitemap=extraGuideSlugs.map(slug=>({url:SITE_URL+'/guides/'+slug,lastModified:new Date('2026-12-05'),changeFrequency:'monthly' as const,priority:0.7}))
+  const additionalGuides: MetadataRoute.Sitemap=extraGuideSlugs.map(slug=>({url:SITE_URL+'/guides/'+slug,lastModified:'2026-12-27',changeFrequency:'monthly' as const,priority:0.7}))
 
   const publicAcademyPages: MetadataRoute.Sitemap=(['crochet','knitting'] as const).flatMap(c=>PUBLIC_LESSONS[c].map(slug=>({
-    url:SITE_URL+lessonHref(c,slug),lastModified:new Date('2026-12-05'),changeFrequency:'monthly' as const,priority:0.65
+    url:SITE_URL+lessonHref(c,slug),lastModified:'2026-12-27',changeFrequency:'monthly' as const,priority:0.65
   })))
 
+  const previewDisclosureUpdated = new Set([
+    "crochet-clutch-bag-pattern-pdf-metallic-purple-flex-frame-purse-braided-strap-handbag-tutorial",
+    "cable-knit-scarf-pattern-pdf-easy-textured-winter-scarf",
+    "crochet-baby-booties-pattern-pdf-mary-jane-t-bar-shoe-tutorial-digital-download",
+
+    "beaded-flap-bag-pattern-pdf-structured-black-purse-tutorial",
+    "crochet-baby-sandals-pattern-pdf-teddy-bear-double-sole-tutorial",
+    "easy-cowl-knitting-pattern-pdf-beginner-one-stitch-repeat-neck-warmer-quick-gift-project",
+    "crochet-bucket-bag-pattern-pearl-strap-drawstring-purse-pdf-download",
+    "cable-knit-headband-pattern-pdf-advanced-saxon-braid-ear-warmer",
+    "twist-headband-knitting-pattern-pdf-ribbed-ear-warmer-for-beginners",
+    "crochet-baby-sandals-pattern-red-beige-braided-toe-shoes-pdf-download",
+    "crochet-baby-booties-pattern-pdf-rainbow-toe-prewalker-shoes-lace-tie-newborn-tutorial",
+    "baby-mary-jane-espadrille-booties-crochet-pattern-pdf-summer-baby-shoes-heart-charm-0-6m",
+    "crochet-soccer-ball-keychain-pattern-football-charm-pdf",
+    "cable-knit-hat-pattern-pdf-textured-beanie-with-ribbed-brim",
+
+    'watermelon-baby-mary-jane-crochet-pattern-03-month-prewalker-shoes-pdf',
+    'crochet-baby-mary-jane-shoes-pattern-pdf-flower-baby-booties-tutorial',
+  ])
   const productPages = products.map(p => ({
     url: SITE_URL + '/product/' + encodeURIComponent(p.slug),
-    lastModified: new Date(p.updated_at ?? p.created_at),
+    lastModified: (p.slug !== CHRISTMAS_ORNAMENT_BUNDLE_SLUG && productImages(p).length > 5) || previewDisclosureUpdated.has(p.slug)
+      ? sourceOrMemberModified('2026-12-27', productModified(p))
+      : new Date(p.updated_at ?? p.created_at),
     changeFrequency: 'weekly' as const,
     priority: 0.7,
-    images: [...new Set([p.image_url, ...p.gallery_images].filter((url): url is string => Boolean(url)))],
+    images: productImages(p),
   }))
 
   return [...staticPages, ...collections, ...additionalGuides, ...publicAcademyPages, ...productPages]
