@@ -1,3 +1,5 @@
+import { dyasseSecurityHeaders } from './lib/security-headers.mjs'
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
@@ -14,6 +16,9 @@ const nextConfig = {
       { protocol: 'https', hostname: 'dyasse.com', pathname: '/images/catalog/**' },
       { protocol: 'https', hostname: 'ouvdzdhpinteofjyccfe.supabase.co', pathname: '/storage/v1/object/public/dyasse-product-images/**' },
     ],
+  },
+  async headers() {
+    return dyasseSecurityHeaders()
   },
   async redirects() {
     return [

@@ -1,34 +1,54 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createServiceClient } from '@/lib/supabase/service'
-import { callPayPal, hasPayPalCredentials } from '@/lib/paypal-server'
+import { callPayPal, hasPayPalMerchantConfiguration, isPayPalId, object } from '@/lib/paypal-server'
+import { findLocalOrder, recoverOrder, revokeCapture } from '@/lib/paypal-delivery'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
-// PayPal webhook signatures are verified with PayPal's own verification endpoint.
-// Never rely on an unverified event to issue or revoke access.
+function linkedCaptureId(links: unknown): string | null {
+  if (!Array.isArray(links)) return null
+  // Some refund notifications use an "up" link to the captured payment.
+  // Extract only a validated ID; never fetch a URL provided by a webhook.
+  for (const value of links) {
+    const link = object(value)
+    if (link?.rel !== 'up' || typeof link.href !== 'string') continue
+    try {
+      const url = new URL(link.href)
+      const match = /^\/v2\/payments\/captures\/([A-Z0-9-]{8,40})$/.exec(url.pathname)
+      if (url.protocol === 'https:'
+          && ['api.paypal.com', 'api-m.paypal.com', 'api.sandbox.paypal.com', 'api-m.sandbox.paypal.com'].includes(url.hostname)
+          && !url.port && !url.username && !url.password && !url.search && !url.hash && match) return match[1]
+    } catch { /* invalid link */ }
+  }
+  return null
+}
+
+// A verified PayPal callback is the recovery mechanism when a captured payment
+// reached the provider but the browser disconnected or the DB write failed.
 export async function POST(request: NextRequest) {
   const webhookId = process.env.PAYPAL_WEBHOOK_ID
-  if (!webhookId || !hasPayPalCredentials())
+  if (!webhookId || !hasPayPalMerchantConfiguration())
     return NextResponse.json({ error: 'Webhook not configured' }, { status: 503 })
   if (Number(request.headers.get('content-length') || 0) > 65536)
     return NextResponse.json({ error: 'Payload too large' }, { status: 413 })
+  const required = [
+    'paypal-transmission-id', 'paypal-transmission-time',
+    'paypal-cert-url', 'paypal-auth-algo', 'paypal-transmission-sig',
+  ] as const
+  if (required.some(name => !request.headers.get(name)))
+    return NextResponse.json({ error: 'Missing signature headers' }, { status: 400 })
+
+  let event
+  try {
+    const raw = await request.text()
+    if (Buffer.byteLength(raw) > 65536) return NextResponse.json({ error: 'Payload too large' }, { status: 413 })
+    event = object(JSON.parse(raw))
+    if (!event || typeof event.event_type !== 'string')
+      return NextResponse.json({ error: 'Malformed event' }, { status: 400 })
+  } catch { return NextResponse.json({ error: 'Malformed event' }, { status: 400 }) }
 
   try {
-    const event = await request.json() as {
-      event_type?: string
-      resource?: {
-        id?: string
-        supplementary_data?: { related_ids?: { capture_id?: string } }
-      }
-    }
-    const required = [
-      'paypal-transmission-id', 'paypal-transmission-time',
-      'paypal-cert-url', 'paypal-auth-algo', 'paypal-transmission-sig',
-    ] as const
-    if (required.some(name => !request.headers.get(name)))
-      return NextResponse.json({ error: 'Missing signature headers' }, { status: 400 })
-
     const verification = await callPayPal('/v1/notifications/verify-webhook-signature', 'POST', {
       auth_algo: request.headers.get('paypal-auth-algo'),
       cert_url: request.headers.get('paypal-cert-url'),
@@ -41,29 +61,44 @@ export async function POST(request: NextRequest) {
     if (verification.verification_status !== 'SUCCESS')
       return NextResponse.json({ error: 'Invalid signature' }, { status: 403 })
 
-    if (event.event_type === 'PAYMENT.CAPTURE.REFUNDED'
-        || event.event_type === 'PAYMENT.CAPTURE.REVERSED') {
-      const captureId = event.resource?.supplementary_data?.related_ids?.capture_id
-        || (event.event_type === 'PAYMENT.CAPTURE.REVERSED' ? event.resource?.id : null)
-      if (captureId) {
-        const db = createServiceClient()
-        const { error } = await db.from('paypal_orders')
-          .update({ status: 'refunded', download_token_hash: null, download_token_expires_at: null })
-          .eq('paypal_capture_id', captureId)
-          .eq('status', 'completed')
-        if (error) throw new Error('Could not revoke refunded order')
-        const { error: cartError } = await db.from('paypal_cart_orders')
-          .update({ status: 'refunded' })
-          .eq('paypal_capture_id', captureId)
-          .eq('status','completed')
-        if (cartError) throw new Error('Could not revoke refunded cart')
-      } else {
-        console.error('Refund/reversal webhook missing capture ID; manual review required')
-      }
+    const completed = event.event_type === 'PAYMENT.CAPTURE.COMPLETED'
+    const refunded = event.event_type === 'PAYMENT.CAPTURE.REFUNDED'
+    const reversed = event.event_type === 'PAYMENT.CAPTURE.REVERSED'
+    if (!(completed || refunded || reversed)) return NextResponse.json({ received: true })
+
+    const resource = object(event.resource)
+    const related = object(object(resource?.supplementary_data)?.related_ids)
+    const captureId = refunded
+      ? related?.capture_id || linkedCaptureId(resource?.links)
+      : resource?.id
+    if (!isPayPalId(captureId)) throw new Error('Payment webhook missing capture identifier')
+    if (related?.order_id !== undefined && !isPayPalId(related.order_id))
+      throw new Error('Invalid webhook order identifier')
+
+    const db = createServiceClient()
+    // Signed unrelated merchant events should not touch our DB.
+    const declaredOrderId = related?.order_id
+    let local = isPayPalId(declaredOrderId) ? await findLocalOrder(db, declaredOrderId) : null
+    if (declaredOrderId && !local) return NextResponse.json({ received: true })
+    const details = await callPayPal('/v2/payments/captures/' + captureId, 'GET')
+    const providerOrderId = object(object(details.supplementary_data)?.related_ids)?.order_id
+    if (details.id !== captureId || !isPayPalId(providerOrderId)
+        || (declaredOrderId && providerOrderId !== declaredOrderId))
+      throw new Error('Payment webhook identity mismatch')
+    local = local || await findLocalOrder(db, providerOrderId)
+    if (!local) return NextResponse.json({ received: true })
+
+    if (completed) {
+      // Duplicate events after a refund may never grant access again.
+      const result = await recoverOrder(db, local, { eventCaptureId: captureId })
+      if (result.status === 'pending') throw new Error('Completed payment could not be reconciled')
+    } else {
+      await revokeCapture(db, local, details, captureId)
     }
     return NextResponse.json({ received: true })
-  } catch (error) {
-    console.error('PayPal webhook error:', error)
+  } catch {
+    // Non-2xx asks PayPal to retry. Do not acknowledge an unpersisted result.
+    console.error('PayPal webhook recovery needs review')
     return NextResponse.json({ error: 'Webhook handling failed' }, { status: 503 })
   }
 }

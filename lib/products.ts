@@ -5,8 +5,10 @@ import { cache } from 'react'
 import { hasSupabaseConfig } from '@/lib/supabase/server'
 import { createCatalogClient } from '@/lib/supabase/catalog'
 import type { Product } from '@/types/product'
+import { hasPayPalMerchantConfiguration } from '@/lib/paypal-server'
 
-const productSelect = '*'
+// Explicit public projection: never fetch private delivery paths or QA evidence.
+export const publicProductSelect = 'id,created_at,updated_at,title,slug,description,price,sale_price,currency,image_url,gallery_images,gumroad_link,paypal_link,features,materials,what_you_will_learn,tags,category,is_published,is_featured,is_on_sale,sale_badge,upsell_product_ids,cross_sell_product_ids,seo_title,seo_description,qa_verified,lemon_checkout_url,paypal_price_usd_cents,paypal_checkout_enabled,gumroad_is_published,gumroad_checkout_verified'
 // Collection grids need only card fields. Avoid transferring every full PDF listing
 // description, gallery and checkout record for all 172 products on each request.
 const productCardSelect = 'id,created_at,updated_at,title,slug,category,price,sale_price,currency,image_url,seo_title,seo_description,paypal_checkout_enabled,paypal_price_usd_cents,is_published,qa_verified,is_featured,is_on_sale,sale_badge'
@@ -35,7 +37,7 @@ function normalizeProduct(row: Record<string, unknown>): Product {
     paypal_link: row.paypal_link ? String(row.paypal_link) : null,
     paypal_price_usd_cents: row.paypal_price_usd_cents == null ? null : Number(row.paypal_price_usd_cents),
     paypal_checkout_enabled: Boolean(row.paypal_checkout_enabled),
-    digital_file_path: row.digital_file_path ? String(row.digital_file_path) : null,
+    digital_file_path: null,
     features: normalizeArray(row.features),
     materials: normalizeArray(row.materials),
     what_you_will_learn: normalizeArray(row.what_you_will_learn),
@@ -50,12 +52,19 @@ function normalizeProduct(row: Record<string, unknown>): Product {
     seo_title: row.seo_title ? String(row.seo_title) : null,
     seo_description: row.seo_description ? String(row.seo_description) : null,
     qa_verified: Boolean(row.qa_verified),
-    test_evidence_url: row.test_evidence_url ? String(row.test_evidence_url) : null,
+    test_evidence_url: null,
   }
 }
 
 export function normalizeProducts(rows: Record<string, unknown>[] | null | undefined): Product[] {
   return (rows ?? []).map(normalizeProduct)
+}
+
+// Keep actual database flags in authenticated admin forms. The public
+// catalog must not advertise a PayPal action if the server configuration
+// cannot safely validate the seller; Gumroad remains independently available.
+function publicReadyProduct(product: Product): Product {
+  return hasPayPalMerchantConfiguration() ? product : { ...product, paypal_checkout_enabled: false }
 }
 
 /**
@@ -113,13 +122,13 @@ export const getPublishedProducts = cache(async (): Promise<Product[]> => {
 
   const supabase = createCatalogClient()
   const { data, error } = await withCatalogRetry('published-products', () =>
-    supabase.from('products').select(productSelect)
+    supabase.from('products').select(publicProductSelect)
       .eq('is_published', true).eq('qa_verified', true)
       .order('created_at', { ascending: false })
       .abortSignal(AbortSignal.timeout(8000)),
   )
   if (error || !data) throw new Error('Catalog temporarily unavailable')
-  return normalizeProducts(data as Record<string, unknown>[])
+  return normalizeProducts(data as Record<string, unknown>[]).map(publicReadyProduct)
 })
 
 /** Lightweight, request-cached catalog for cards, collection links and collection metadata. */
@@ -137,7 +146,7 @@ export const getPublishedProductCards = cache(async (): Promise<Product[]> => {
   )
   if (error || !data) throw new Error('Catalog temporarily unavailable')
   // Card components never render full product descriptions or PDF detail fields.
-  return normalizeProducts((data as Record<string, unknown>[]).map(row => ({ ...row, description: '' })))
+  return normalizeProducts((data as Record<string, unknown>[]).map(row => ({ ...row, description: '' }))).map(publicReadyProduct)
 })
 
 /** A real no-match is 404; database errors are not product deletions. */
@@ -146,7 +155,7 @@ export const getProductBySlug = cache(async (slug: string, fresh = false): Promi
 
   const supabase = createCatalogClient(fresh)
   const { data, error } = await withCatalogRetry('product-by-slug', () => {
-    const query = supabase.from('products').select(productSelect)
+    const query = supabase.from('products').select(publicProductSelect)
       .eq('slug', slug).eq('is_published', true).eq('qa_verified', true)
     // The corrected Mary Jane edition must not use the old response cached
     // before the buyer PDF was replaced. A deterministic sort for this single
@@ -158,7 +167,7 @@ export const getProductBySlug = cache(async (slug: string, fresh = false): Promi
   })
   if (error) throw new Error('Catalog temporarily unavailable')
   if (!data) notFound()
-  return normalizeProduct(data as Record<string, unknown>)
+  return publicReadyProduct(normalizeProduct(data as Record<string, unknown>))
 })
 
 export async function getRelatedProducts(product: Product): Promise<{ upsells: Product[]; crossSells: Product[] }> {

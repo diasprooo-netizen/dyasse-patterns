@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 
 import { catalogPrice } from '@/lib/catalog-pricing'
+import { hasPayPalMerchantConfiguration } from '@/lib/paypal-server'
 import { ProductFunnel } from '@/components/product-funnel'
 import { productCoverAlt } from '@/lib/image-seo'
 import { productImages } from '@/lib/product-images'
@@ -17,11 +18,9 @@ type PageProps = { params: Promise<{ slug: string }> }
 type OfferProduct = Awaited<ReturnType<typeof getProductBySlug>>
 function verifiedOffer(product: OfferProduct): { price: number } | null {
   const paypalReady = product.paypal_checkout_enabled &&
-    !!process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID && !!process.env.PAYPAL_CLIENT_SECRET &&
+    hasPayPalMerchantConfiguration() &&
     Number.isSafeInteger(product.paypal_price_usd_cents) &&
-    Number(product.paypal_price_usd_cents) > 0 &&
-    typeof product.digital_file_path === 'string' &&
-    /^DYS-\d{4}\/Pattern\.pdf$/.test(product.digital_file_path)
+    Number(product.paypal_price_usd_cents) > 0
   const gumroadReady = !!product.gumroad_link &&
     product.gumroad_is_published && product.gumroad_checkout_verified
   if (!product.is_published || !product.qa_verified || product.currency !== 'USD' ||

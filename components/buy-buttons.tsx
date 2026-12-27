@@ -3,6 +3,7 @@ import { ExternalLink } from 'lucide-react'
 import { LemonCheckoutLink } from '@/components/lemon-checkout-link'
 import { CheckoutAccountChoice } from '@/components/checkout-account-choice'
 import { validLemonCheckoutUrl } from '@/lib/checkout'
+import { hasPayPalMerchantConfiguration } from '@/lib/paypal-server'
 
 interface BuyButtonsProps {
   slug: string
@@ -12,19 +13,18 @@ interface BuyButtonsProps {
   lemonCheckoutUrl?: string | null
   paypalCheckoutEnabled?: boolean
   paypalPriceUsdCents?: number | null
-  digitalFilePath?: string | null
 }
 
 // This component must remain cookie-free and safe to render in a public
 // ISR product page. Only the client-side checkout gate reads account state.
-export function BuyButtons({ slug, gumroadLink, gumroadCheckoutVerified, gumroadIsPublished, lemonCheckoutUrl, paypalCheckoutEnabled, paypalPriceUsdCents, digitalFilePath }: BuyButtonsProps) {
+export function BuyButtons({ slug, gumroadLink, gumroadCheckoutVerified, gumroadIsPublished, lemonCheckoutUrl, paypalCheckoutEnabled, paypalPriceUsdCents }: BuyButtonsProps) {
   const gumroadReady = !!(gumroadLink && gumroadIsPublished && gumroadCheckoutVerified)
   const clientId = process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID
-  // Server-side capability check; payment APIs still validate the product,
+  // Published PayPal readiness is constrained by the database; no private path
+  // is passed to public components. Payment APIs still validate the product,
   // actual amount, private PDF path, customer identity, and provider response.
-  const paypalReady = !!(paypalCheckoutEnabled && clientId && process.env.PAYPAL_CLIENT_SECRET
-    && Number.isSafeInteger(paypalPriceUsdCents) && Number(paypalPriceUsdCents) > 0
-    && typeof digitalFilePath === 'string' && /^DYS-\d{4}\/Pattern\.pdf$/.test(digitalFilePath))
+  const paypalReady = !!(paypalCheckoutEnabled && clientId && hasPayPalMerchantConfiguration()
+    && Number.isSafeInteger(paypalPriceUsdCents) && Number(paypalPriceUsdCents) > 0)
 
   if (paypalReady) {
     return <CheckoutAccountChoice
