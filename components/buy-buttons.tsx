@@ -3,9 +3,11 @@ import { ExternalLink } from 'lucide-react'
 import { LemonCheckoutLink } from '@/components/lemon-checkout-link'
 import { CheckoutAccountChoice } from '@/components/checkout-account-choice'
 import { validLemonCheckoutUrl } from '@/lib/checkout'
+import { purchasePause, PURCHASE_PAUSED_MESSAGE } from '@/lib/purchase-pause'
 
 interface BuyButtonsProps {
   slug: string
+  id?: string
   gumroadLink?: string | null
   gumroadCheckoutVerified?: boolean
   gumroadIsPublished?: boolean
@@ -17,7 +19,13 @@ interface BuyButtonsProps {
 
 // This component must remain cookie-free and safe to render in a public
 // ISR product page. Only the client-side checkout gate reads account state.
-export function BuyButtons({ slug, gumroadLink, gumroadCheckoutVerified, gumroadIsPublished, lemonCheckoutUrl, paypalCheckoutEnabled, paypalPriceUsdCents, digitalFilePath }: BuyButtonsProps) {
+export function BuyButtons({ id, slug, gumroadLink, gumroadCheckoutVerified, gumroadIsPublished, lemonCheckoutUrl, paypalCheckoutEnabled, paypalPriceUsdCents, digitalFilePath }: BuyButtonsProps) {
+  const hold = purchasePause({ id, slug, digital_file_path: digitalFilePath })
+  if (hold) return <section role="status" className="rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm leading-6 text-[#795F3D]">
+    <p className="font-bold">{PURCHASE_PAUSED_MESSAGE}</p>
+    <p className="mt-2">{hold.reason} Previous purchases remain accessible through your original provider or your Dyasse account.</p>
+  </section>
+
   const gumroadReady = !!(gumroadLink && gumroadIsPublished && gumroadCheckoutVerified)
   const clientId = process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID
   // Server-side capability check; payment APIs still validate the product,

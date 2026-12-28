@@ -1,6 +1,7 @@
 import { createHash, randomBytes } from 'node:crypto'
 import { NextRequest, NextResponse } from 'next/server'
 import { createServiceClient } from '@/lib/supabase/service'
+import { purchasePause, PURCHASE_PAUSED_CAPTURE_MESSAGE } from '@/lib/purchase-pause'
 import { callPayPal, completedCapture, hasPayPalCredentials, paypalErrorResponse } from '@/lib/paypal-server'
 import { customerIdentity } from '@/lib/customer'
 
@@ -39,15 +40,22 @@ export async function POST(request: NextRequest) {
 
     // The only authority to confirm a paid order is the PayPal server API,
     // not the browser's onApprove event.
+    const paused = !!purchasePause({ id: row.product_id })
     let paid
-    try {
-      paid = await callPayPal('/v2/checkout/orders/' + orderId + '/capture', 'POST', {}, orderId.slice(0, 36))
-    } catch {
-      // Safe recovery when PayPal completed the capture but the network reply was lost.
+    if (paused) {
+      // A pre-existing order may already have been captured externally or
+      // before the pause. Read and verify it, but never initiate capture.
       paid = await callPayPal('/v2/checkout/orders/' + orderId, 'GET')
+    } else {
+      try {
+        paid = await callPayPal('/v2/checkout/orders/' + orderId + '/capture', 'POST', {}, orderId.slice(0, 36))
+      } catch {
+        // Safe recovery when PayPal completed the capture but the network reply was lost.
+        paid = await callPayPal('/v2/checkout/orders/' + orderId, 'GET')
+      }
     }
     const verified = completedCapture(paid, row.product_id, Number(row.amount_cents))
-    if (!verified) return NextResponse.json({ error: 'Payment not completed. No download was issued.' }, { status: 409 })
+    if (!verified) return NextResponse.json({ error: paused ? PURCHASE_PAUSED_CAPTURE_MESSAGE : 'Payment not completed. No download was issued.' }, { status: 409, headers: { 'Cache-Control': 'no-store' } })
 
     const token = randomBytes(32).toString('hex')
     const tokenHash = createHash('sha256').update(token).digest('hex')

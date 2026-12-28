@@ -7,8 +7,10 @@ import { SaleBadge } from '@/components/sale-badge'
 import type { Product } from '@/types/product'
 import { primaryCollection, productDisplayTitle, productSeoDescription } from '@/lib/seo'
 import { PatternActions } from '@/components/pattern-actions'
+import { purchasePause } from '@/lib/purchase-pause'
 
 export function ProductCard({ product, imageFit = 'cover' }: { product: Product; imageFit?: 'cover' | 'contain' }) {
+  const paused = !!purchasePause(product)
   const type = primaryCollection(product) === 'knitting-patterns' ? 'Knitting' : primaryCollection(product) === 'beaded-bags' ? 'Beading' : 'Crochet'
   const href = '/product/' + encodeURIComponent(product.slug)
   const displayTitle = productDisplayTitle(product)
@@ -20,7 +22,7 @@ export function ProductCard({ product, imageFit = 'cover' }: { product: Product;
       </div>
       <div className="absolute left-4 top-4 flex flex-wrap gap-2">
         <span className="inline-flex items-center gap-1.5 border border-[#E2DCD2] bg-[#FAF8F5]/95 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[.12em] text-[#4A4540] shadow-sm"><FileText size={12}/> PDF · Design preview</span>
-        {product.is_featured ? <SaleBadge isFeatured={product.is_featured}/> : null}
+        {product.is_featured&&!paused ? <SaleBadge isFeatured={product.is_featured}/> : null}
       </div>
       <span aria-hidden="true" className="absolute bottom-4 right-4 flex h-11 w-11 items-center justify-center rounded-none bg-[#FAF8F5] text-[#1A1715] shadow-sm transition-transform group-hover:-translate-y-0.5"><ArrowUpRight size={19}/></span>
     </Link>
@@ -29,11 +31,11 @@ export function ProductCard({ product, imageFit = 'cover' }: { product: Product;
       <h3 className="mt-3 line-clamp-2 min-h-[3.3rem] font-serif text-[24px] leading-[1.22] tracking-[-.035em] text-[#1A1715]">
         <Link href={href} className="transition hover:text-[#866534]">{displayTitle}</Link>
       </h3>
-      <p className="mt-3 line-clamp-2 text-[13px] leading-6 text-[#61594F]">{productSeoDescription(product)}</p>
-      <p className="mt-3 text-xs leading-5 text-[#61594F]">Design preview; see pattern details before buying.</p>
-      <div className="mt-5"><PatternActions id={product.id} title={displayTitle} image={product.image_url} priceCents={product.paypal_price_usd_cents} paypalEnabled={product.paypal_checkout_enabled}/></div>
+      <p className="mt-3 line-clamp-2 text-[13px] leading-6 text-[#61594F]">{paused?'Design preview only; the current PDF is under review.':productSeoDescription(product)}</p>
+      <p className="mt-3 text-xs leading-5 text-[#61594F]">{paused?'New purchases through Dyasse Shop paused. Pattern under review.':'Design preview; see pattern details before buying.'}</p>
+      <div className="mt-5"><PatternActions id={product.id} title={displayTitle} image={product.image_url} priceCents={product.paypal_price_usd_cents} paypalEnabled={product.paypal_checkout_enabled} paused={paused}/></div>
       <div className="mt-auto flex items-center justify-between gap-3 border-t border-[#E2DCD2] pt-5">
-        <PriceDisplay price={product.price} salePrice={product.sale_price} isOnSale={product.is_on_sale} currency={product.currency} size="sm"/>
+        <div>{paused?<span className="text-xs text-[#61594F]">Last listed price</span>:null}<PriceDisplay price={product.price} salePrice={product.sale_price} isOnSale={product.is_on_sale} currency={product.currency} size="sm"/></div>
         <Link href={href} className="inline-flex min-h-10 items-center gap-1.5 text-xs font-bold text-[#866534] hover:text-[#5F172A]">View pattern <ArrowUpRight size={15}/></Link>
       </div>
     </div>

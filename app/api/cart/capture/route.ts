@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto'
 import { NextRequest, NextResponse } from 'next/server'
 import { createServiceClient } from '@/lib/supabase/service'
+import { purchasePause, PURCHASE_PAUSED_CAPTURE_MESSAGE } from '@/lib/purchase-pause'
 import { customerIdentity, originMatches } from '@/lib/customer'
 import { callPayPal, completedCapture, hasPayPalCredentials } from '@/lib/paypal-server'
 export const dynamic = 'force-dynamic'
@@ -24,11 +25,18 @@ export async function POST(req: NextRequest) {
   if (row.status !== 'created') return NextResponse.json({ error: 'This payment needs support review' }, { status: 409 })
   const { data: items, error: itemsError } = await db.from('paypal_cart_order_items').select('product_id,price_cents,digital_file_path').eq('cart_order_id',row.id)
   if (itemsError || !items?.length || items.length > 8 || items.reduce((s, x) => s + Number(x.price_cents),0) !== Number(row.amount_cents)) return NextResponse.json({ error: 'Order items cannot be verified' }, { status: 503 })
+  const paused = items.some(item => purchasePause({ id: item.product_id, digital_file_path: item.digital_file_path }))
   let paid
-  try { paid = await callPayPal('/v2/checkout/orders/' + orderId + '/capture','POST',{},orderId.slice(0,36)) }
-  catch { paid = await callPayPal('/v2/checkout/orders/' + orderId, 'GET') }
+  if (paused) {
+    // Never capture a previously created mixed cart containing a paused
+    // pattern. Recover an already completed payment for the entire cart.
+    paid = await callPayPal('/v2/checkout/orders/' + orderId, 'GET')
+  } else {
+    try { paid = await callPayPal('/v2/checkout/orders/' + orderId + '/capture','POST',{},orderId.slice(0,36)) }
+    catch { paid = await callPayPal('/v2/checkout/orders/' + orderId, 'GET') }
+  }
   const verified = completedCapture(paid,row.id,Number(row.amount_cents))
-  if (!verified) return NextResponse.json({ error: 'Payment not confirmed. No downloads issued.' }, { status: 409 })
+  if (!verified) return NextResponse.json({ error: paused ? PURCHASE_PAUSED_CAPTURE_MESSAGE : 'Payment not confirmed. No downloads issued.' }, { status: 409, headers: { 'Cache-Control': 'no-store' } })
   const { data: updated, error: writeError } = await db.from('paypal_cart_orders').update({
     status: 'completed', paypal_capture_id: verified.id, payer_email: verified.payerEmail, completed_at: new Date().toISOString()
   }).eq('id',row.id).eq('status','created').select('id').maybeSingle()

@@ -1,6 +1,7 @@
 import { createHash, randomBytes, randomUUID } from 'node:crypto'
 import { NextRequest, NextResponse } from 'next/server'
 import { createServiceClient } from '@/lib/supabase/service'
+import { purchasePause, PURCHASE_PAUSED_MESSAGE } from '@/lib/purchase-pause'
 import { callPayPal, hasPayPalCredentials, paypalErrorResponse } from '@/lib/paypal-server'
 import { customerIdentity, originMatches } from '@/lib/customer'
 export const dynamic = 'force-dynamic'
@@ -14,15 +15,17 @@ export async function POST(req: NextRequest) {
  const ids = input?.productIds
  if (!Array.isArray(ids) || ids.length < 1 || ids.length > 8 || ids.some((x: unknown) => typeof x !== 'string' || !/^[0-9a-f]{8}-[0-9a-f-]{27,}$/i.test(x)) || new Set(ids).size !== ids.length)
    return NextResponse.json({ error: 'Choose between 1 and 8 different PDF patterns' }, { status: 400 })
+ if (ids.some((id: string) => purchasePause({ id }))) return NextResponse.json({ error: PURCHASE_PAUSED_MESSAGE + ' Remove it from your cart before paying.' }, { status: 409, headers: { 'Cache-Control': 'no-store' } })
  try {
   const me = await customerIdentity()
   if (!me) return NextResponse.json({ error: 'Sign in before checkout', signInUrl: '/account/login?next=/cart' }, { status: 401 })
   if (!me.name) return NextResponse.json({ error: 'Complete your name first', profileUrl: '/account/profile?next=/cart' }, { status: 403 })
   const db = createServiceClient()
   const { data: products, error: readError } = await db.from('products')
-    .select('id,title,paypal_price_usd_cents,digital_file_path')
+    .select('id,title,slug,paypal_price_usd_cents,digital_file_path')
     .in('id', ids).eq('is_published',true).eq('qa_verified',true).eq('paypal_checkout_enabled',true)
   if (readError || !products || products.length !== ids.length) return NextResponse.json({ error: 'Some patterns are not available for combined checkout' }, { status: 409 })
+  if (products.some(p => purchasePause(p))) return NextResponse.json({ error: PURCHASE_PAUSED_MESSAGE + ' Remove it from your cart before paying.' }, { status: 409, headers: { 'Cache-Control': 'no-store' } })
   const byId = new Map(products.map(p => [p.id, p]))
   let total = 0
   const items: { product_id: string; price_cents: number; digital_file_path: string }[] = []

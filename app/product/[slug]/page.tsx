@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 
 import { catalogPrice } from '@/lib/catalog-pricing'
+import { purchasePause, PURCHASE_PAUSED_MESSAGE } from '@/lib/purchase-pause'
 import { ProductFunnel } from '@/components/product-funnel'
 import { productCoverAlt } from '@/lib/image-seo'
 import { productImages } from '@/lib/product-images'
@@ -37,7 +38,7 @@ export async function generateMetadata({ params: routeParams }: PageProps): Prom
   // Only QA-approved, published catalog items are accessible; a draft returns 404.
   const product = await getProductBySlug(params.slug)
   const title = productSeoTitle(product)
-  const description = productSeoDescription(product)
+  const description = purchasePause(product) ? PURCHASE_PAUSED_MESSAGE + ' Design preview only.' : productSeoDescription(product)
   const url = `/product/${encodeURIComponent(product.slug)}`
   const offer = verifiedOffer(product)
   return {
@@ -66,7 +67,7 @@ export async function generateMetadata({ params: routeParams }: PageProps): Prom
     ...(offer ? {other:{
       'product:price:amount': offer.price.toFixed(2),
       'product:price:currency': 'USD',
-      'product:availability': 'instock',
+      'product:availability': purchasePause(product) ? 'outofstock' : 'instock',
     }} : {}),
   }
 }
@@ -91,7 +92,7 @@ export default async function ProductPage({ params: routeParams }: PageProps) {
         '@id': url + '#product',
         url,
         name: productDisplayTitle(product),
-        description: productSeoDescription(product),
+        description: purchasePause(product) ? PURCHASE_PAUSED_MESSAGE + ' Design preview only.' : productSeoDescription(product),
         image: productImages(product),
         sku: product.id,
         brand: { '@type': 'Brand', name: SITE_NAME },
@@ -100,7 +101,7 @@ export default async function ProductPage({ params: routeParams }: PageProps) {
           url,
           price: Number(currentPrice.toFixed(2)),
           priceCurrency: 'USD',
-          availability: 'https://schema.org/InStock',
+          availability: purchasePause(product) ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock',
           seller: { '@type': 'Organization', '@id': SITE_URL + '/#organization', name: SITE_NAME, logo: SITE_URL + '/icon.svg' },
         } } : {}),
         category: collectionSeo[col].label,

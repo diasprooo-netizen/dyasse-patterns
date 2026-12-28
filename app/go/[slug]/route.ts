@@ -2,13 +2,16 @@ import { NextRequest, NextResponse } from 'next/server'
 import { createClient, hasSupabaseConfig } from '@/lib/supabase/server'
 import { createServiceClient } from '@/lib/supabase/service'
 import { checkoutRequestAttribution, applyGumroadAttribution } from '@/lib/checkout-attribution'
+import { purchasePause, PURCHASE_PAUSED_MESSAGE } from '@/lib/purchase-pause'
 export const dynamic='force-dynamic'
 export async function GET(request:NextRequest,{ params: routeParams }:{params:Promise<{slug:string}>}) {
   const params = await routeParams
+  if (purchasePause({ slug: params.slug })) return new NextResponse(PURCHASE_PAUSED_MESSAGE, {status:409,headers:{'Cache-Control':'no-store'}})
 
   if (!hasSupabaseConfig()) return NextResponse.redirect(new URL('/collections/crochet-patterns',request.url))
   const supabase=await createClient()
-  const {data}=await supabase.from('products').select('id,gumroad_link,gumroad_checkout_verified,gumroad_is_published').eq('slug',params.slug).eq('is_published',true).eq('qa_verified',true).maybeSingle()
+  const {data}=await supabase.from('products').select('id,slug,digital_file_path,gumroad_link,gumroad_checkout_verified,gumroad_is_published').eq('slug',params.slug).eq('is_published',true).eq('qa_verified',true).maybeSingle()
+  if (data && purchasePause(data)) return new NextResponse(PURCHASE_PAUSED_MESSAGE, {status:409,headers:{'Cache-Control':'no-store'}})
   if (!data?.gumroad_link || !data.gumroad_checkout_verified || !data.gumroad_is_published) return new NextResponse('Product unavailable', {status:404})
   let target: URL
   try {target=new URL(data.gumroad_link)} catch {return new NextResponse('Invalid checkout link',{status:503})}

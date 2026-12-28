@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { ArrowRight, BookOpen, CheckCircle2, Scissors } from 'lucide-react'
 import { getPublishedProductCards } from '@/lib/products'
+import { purchasePause } from '@/lib/purchase-pause'
 import { AdSenseReadyPlacement } from '@/components/adsense-ready-placement'
 import { extraGuides,extraGuideSlugs,proGuideModifiedDate } from '@/lib/pro-craft-guides'
 import { productCoverAlt } from '@/lib/image-seo'
@@ -46,7 +47,7 @@ export default async function ProCraftGuide({ params: routeParams }:Props){
  const g=extraGuides[params.slug]
  if(!g)notFound()
  const cards=await getPublishedProductCards()
- const related=g.productSlugs.filter(slug=>!heldGuidePreviews[g.slug]?.has(slug)).flatMap(slug=>{const p=cards.find(p=>p.slug===slug);return p?[p]:[]})
+ const related=g.productSlugs.filter(slug=>!heldGuidePreviews[g.slug]?.has(slug)).flatMap(slug=>{const p=cards.find(p=>p.slug===slug);return p&&!purchasePause(p)?[p]:[]})
  const url=SITE_URL+'/guides/'+g.slug
  const modifiedDate=proGuideModifiedDate(g.slug)
  const graph={'@context':'https://schema.org','@graph':[
