@@ -114,8 +114,8 @@ const collectionGuides: Record<string, { heading: string; paragraphs: string[] }
   'christmas-crochet': {
     heading: 'Pick the right Christmas crochet PDF pattern',
     paragraphs: [
-      'For a small ornament or bag charm, the Christmas tree keychain pattern builds a miniature layered tree with a star, trunk and optional beads. Review the materials and attachment instructions on its product page: yarn, stuffing and keyring parts are not supplied with the PDF.',
-      'For a baby-themed holiday project, the Santa baby booties use a different shoe construction. Compare the size and finishing details before beginning, and keep small decorations and loose hardware away from babies. Both listings are digital instructions, not finished goods.'
+      'For a decorative ornament or bag charm, the Christmas tree keychain design has a layered tree, star, trunk and optional beads in the listing. Check the exact PDF before purchasing supplies. Keyrings and bead decorations are not suitable for infant play; keep these small ornaments out of babies’ reach. Yarn, stuffing and keyring parts are not supplied.',
+      'For the Santa baby booties, compare the size and finishing details before starting. For infant wear, use securely sewn textile construction and embroidered yarn details; omit detachable buttons, beads, hard buckles, metal hardware and loose ties. The pictured yellow buckle motif is decorative, not evidence that a hard buckle belongs in the finished bootie. All listings are digital instructions, not finished goods.'
     ]
   },
   'crochet-patterns': {
@@ -311,7 +311,7 @@ export default async function Collection({ params: routeParams, searchParams: qu
         <span className="rounded-full border border-[#E2DCD2] px-4 py-2 text-xs font-semibold text-[#7C786D]">{list.length} available</span>
       </div>
       {list.length ?
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{visibleProducts.map(p=><ProductCard key={p.id} product={p}/>)}</div>
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{visibleProducts.map(p=><ProductCard key={p.id} product={p} imageFit={params.slug==='christmas-crochet'&&p.slug==='christmas-tree-keychain-crochet-pattern-pdf-mini-holiday-tree-ornament-festive-crochet-pattern'?'contain':'cover'}/>)}</div>
       : <div className="grid gap-8 overflow-hidden rounded-[6px] border border-[#DAEAF2] bg-white p-8 sm:p-12 md:grid-cols-[1fr_auto] md:items-center">
           <div><p className="dyasse-eyebrow">A NOTE FROM THE STUDIO</p>
             <h3 className="mt-4 max-w-lg font-serif text-[clamp(2rem,4vw,3rem)] leading-[1.12] tracking-[-.04em]">We&apos;re putting the finishing touches on this collection.</h3>
