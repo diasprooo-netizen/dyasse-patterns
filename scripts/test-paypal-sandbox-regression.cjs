@@ -4,9 +4,9 @@ const root=process.cwd(), base='http://localhost:3000', ids=['e42f00a6-12fe-4e3c
 const slugs=['baby-mary-jane-espadrille-booties-crochet-pattern-pdf-summer-baby-shoes-heart-charm-0-6m','crochet-baby-mary-jane-shoes-pattern-pdf-flower-baby-booties-tutorial','watermelon-baby-mary-jane-crochet-pattern-03-month-prewalker-shoes-pdf'];
 const paths=['DYS-0177/Pattern.pdf','DYS-0072/Pattern.pdf','DYS-0115/Pattern.pdf'];
 const buyer={id:'buyer-1',email:'buyer@example.invalid',name:'Test Buyer'}, stranger={id:'buyer-2',email:'stranger@example.invalid',name:'Other'};
-const heldIds=['471b42c2-df2b-4a5e-8b73-8b27f4613191','39542692-9631-478b-9129-d5aceb975ee4'];
-const heldSlugs=['crochet-baby-beanie-pattern-pdf-pink-ribbed-pom-baby-hat-newborn-winter-cap-tutorial','pearl-beaded-clutch-pattern-pdf-bridal-wedding-purse-kiss-lock-evening-bag-tutorial'];
-const heldPaths=['DYS-0050/Pattern.pdf','DYS-0076/Pattern.pdf'];
+const heldIds=['471b42c2-df2b-4a5e-8b73-8b27f4613191','39542692-9631-478b-9129-d5aceb975ee4', 'c6686789-8d07-4da1-b820-26e1cf670fe4', '2b8e8884-3383-484f-81c2-93c8fc59b97b'];
+const heldSlugs=['crochet-baby-beanie-pattern-pdf-pink-ribbed-pom-baby-hat-newborn-winter-cap-tutorial','pearl-beaded-clutch-pattern-pdf-bridal-wedding-purse-kiss-lock-evening-bag-tutorial', 'crochet-baby-sandals-pattern-pdf-criss-cross-double-sole-tutorial', 'pearl-beaded-clutch-pattern-pdf-bridal-wedding-purse-right-angle-weave-evening-bag-tutorial'];
+const heldPaths=['DYS-0050/Pattern.pdf','DYS-0076/Pattern.pdf', 'DYS-0004/Pattern.pdf', 'DYS-0142/Pattern.pdf'];
 let me=buyer, mode='success', unavailable=false, remote=new Map(), remoteCalls=[], signed=[], seq=0;
 let data={products:ids.map((id,i)=>({id,slug:slugs[i],title:'Test product '+i,paypal_price_usd_cents:489,digital_file_path:paths[i],is_published:true,qa_verified:true,paypal_checkout_enabled:true})),paypal_orders:[],paypal_cart_orders:[],paypal_cart_order_items:[],checkout_clicks:[]};
 data.products.push(...heldIds.map((id,i)=>({id,slug:heldSlugs[i],title:'Held pattern '+i,paypal_price_usd_cents:489,digital_file_path:heldPaths[i],is_published:true,qa_verified:true,paypal_checkout_enabled:true,gumroad_link:'https://dyasseshop.gumroad.com/l/mock-'+i,gumroad_is_published:true,gumroad_checkout_verified:true})));
@@ -52,8 +52,8 @@ async function cap(s){return call(singleCapture,'/api/paypal/capture',{orderId:s
  for(let i=1;i<3;i++){x=await cartDownload(req('/api/cart/download'),{params:Promise.resolve({orderId:cart.row.id,productId:ids[i]})});check('cart purchased PDF '+i,x.status,302);check('cart path '+i,signed.at(-1).p,paths[i])}
  me=stranger;check('cart other buyer forbidden',(await cartDownload(req('/api/cart/download'),{params:Promise.resolve({orderId:cart.row.id,productId:ids[1]})})).status,404);me=buyer;
  check('cart repeat capture idempotent',(await call(cartCapture,'/api/cart/capture',{orderId:cart.id},cart.cookie)).status,200);check('no real network requests',remoteCalls.every(r=>r.path.startsWith('/v1/oauth2/')||r.path.startsWith('/v2/checkout/')),true);
- // Two exact purchase holds; fixture has no payment network.
- for(let i=0;i<2;i++){
+ // Four exact purchase holds; fixture has no payment network.
+ for(let i=0;i<heldIds.length;i++){
    check('hold by canonical slug '+i,!!purchasePause({slug:heldSlugs[i]}),true);
    check('hold by row ID '+i,!!purchasePause({id:heldIds[i]}),true);
    check('hold by file path '+i,!!purchasePause({digital_file_path:heldPaths[i]}),true);
@@ -69,7 +69,7 @@ async function cap(s){return call(singleCapture,'/api/paypal/capture',{orderId:s
    check('no cart order writes '+i,data.paypal_cart_orders.length,cartRows);
  }
  check('normal product handoff still redirects',(await go(req('/go/'+slugs[0]),{params:Promise.resolve({slug:slugs[0]})})).status,302);
- for (let i=0;i<171;i++) check('unrelated synthetic SKU not held '+i,!!purchasePause({id:'unrelated-'+i,slug:'unrelated-pattern-'+i,digital_file_path:'DYS-'+String(i+100).padStart(4,'0')+'/Pattern.pdf'}),false);
+ for (let i=0;i<171;i++) check('unrelated synthetic SKU not held '+i,!!purchasePause({id:'unrelated-'+i,slug:'unrelated-pattern-'+i,digital_file_path:'DYS-'+String(i+300).padStart(4,'0')+'/Pattern.pdf'}),false);
  // A changed slug/path cannot bypass the held immutable ID, and an
  // unexpected row using a held PDF or slug is blocked before provider calls.
  const alias='held-alias-for-test';
@@ -81,7 +81,7 @@ async function cap(s){return call(singleCapture,'/api/paypal/capture',{orderId:s
  check('alias no payment calls',remoteCalls.length,calls);
  // Seed an order recorded before the pause, without calling create.
  const oldClaim='a'.repeat(64),oldHash=crypto.createHash('sha256').update(oldClaim).digest('hex');
- for(let i=0;i<2;i++){
+ for(let i=0;i<heldIds.length;i++){
    const id='OLDHELDORDER'+i+'0000', row={id:crypto.randomUUID(),product_id:heldIds[i],customer_user_id:buyer.id,checkout_claim_hash:oldHash,paypal_order_id:id,amount_cents:489,status:'created'};
    data.paypal_orders.push(row);
    remote.set(id,{purchase_units:[{reference_id:heldIds[i],custom_id:heldIds[i],amount:{currency_code:'USD',value:'4.89'}}]});
@@ -95,16 +95,18 @@ async function cap(s){return call(singleCapture,'/api/paypal/capture',{orderId:s
    const dl=(await recovered.json()).downloadUrl.split('/').at(-1);check('held existing download entitlement '+i,(await singleDownload(req('/api/download/'+dl),{params:Promise.resolve({token:dl})})).status,302);check('held correct old PDF '+i,signed.at(-1).p,heldPaths[i]);
    check('held owner account re-download '+i,(await accountDownload(req('/account/orders'),{params:Promise.resolve({id:row.id})})).status,302);
  }
- const oldCartId='OLDHELDCART0001', oldCart={id:crypto.randomUUID(),customer_user_id:buyer.id,checkout_claim_hash:oldHash,paypal_order_id:oldCartId,amount_cents:978,status:'created'};
+ for(let h=0;h<heldIds.length;h++){
+ const oldCartId='OLDHELDCART'+String(h).padStart(4,'0'), oldCart={id:crypto.randomUUID(),customer_user_id:buyer.id,checkout_claim_hash:oldHash,paypal_order_id:oldCartId,amount_cents:978,status:'created'};
  data.paypal_cart_orders.push(oldCart);
- data.paypal_cart_order_items.push({cart_order_id:oldCart.id,product_id:heldIds[0],price_cents:489,digital_file_path:heldPaths[0]},{cart_order_id:oldCart.id,product_id:ids[0],price_cents:489,digital_file_path:paths[0]});
+ data.paypal_cart_order_items.push({cart_order_id:oldCart.id,product_id:heldIds[h],price_cents:489,digital_file_path:heldPaths[h]},{cart_order_id:oldCart.id,product_id:ids[0],price_cents:489,digital_file_path:paths[0]});
  remote.set(oldCartId,{purchase_units:[{reference_id:oldCart.id,custom_id:oldCart.id,amount:{currency_code:'USD',value:'9.78'}}]});
  const cartCap=()=>call(cartCapture,'/api/cart/capture',{orderId:oldCartId},'dyasse_cart_claim='+oldClaim);
  mode='pending';calls=remoteCalls.length;check('old held mixed cart not captured',(await cartCap()).status,409);check('old mixed cart remains unfulfilled',oldCart.status,'created');check('old mixed cart no capture POST',remoteCalls.slice(calls).filter(r=>/\/capture$/.test(r.path)).length,0);
  mode='success';calls=remoteCalls.length;check('already paid old mixed cart recovered',(await cartCap()).status,200);check('old mixed recovered status',oldCart.status,'completed');check('old mixed recovery GET only',remoteCalls.slice(calls).filter(r=>r.path.startsWith('/v2/checkout/orders')).map(r=>r.method),['GET']);
  calls=remoteCalls.length;check('completed held cart retry idempotent',(await cartCap()).status,200);check('completed held cart retry no remote call',remoteCalls.length,calls);
- for (const [id,path] of [[heldIds[0],heldPaths[0]],[ids[0],paths[0]]]){
+ for (const [id,path] of [[heldIds[h],heldPaths[h]],[ids[0],paths[0]]]){
   check('old paid mixed cart entitlement '+id,(await cartDownload(req('/api/cart/download'),{params:Promise.resolve({orderId:oldCart.id,productId:id})})).status,302);check('old paid mixed cart PDF path '+id,signed.at(-1).p,path);
+ }
  }
  console.log('TOTAL',n,'PASS; all PayPal responses, Supabase rows and signed download links simulated; no real charge or production writes.');
 })().catch(e=>{console.error(e);process.exitCode=1});
