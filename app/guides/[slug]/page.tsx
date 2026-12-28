@@ -6,7 +6,7 @@ import type { Metadata } from 'next'
 import { ArrowRight, BookOpen, CheckCircle2, Scissors } from 'lucide-react'
 import { getPublishedProductCards } from '@/lib/products'
 import { AdSenseReadyPlacement } from '@/components/adsense-ready-placement'
-import { extraGuides,extraGuideSlugs } from '@/lib/pro-craft-guides'
+import { extraGuides,extraGuideSlugs,proGuideModifiedDate } from '@/lib/pro-craft-guides'
 import { productCoverAlt } from '@/lib/image-seo'
 import { safeJsonLd,SITE_URL } from '@/lib/seo'
 
@@ -48,9 +48,10 @@ export default async function ProCraftGuide({ params: routeParams }:Props){
  const cards=await getPublishedProductCards()
  const related=g.productSlugs.filter(slug=>!heldGuidePreviews[g.slug]?.has(slug)).flatMap(slug=>{const p=cards.find(p=>p.slug===slug);return p?[p]:[]})
  const url=SITE_URL+'/guides/'+g.slug
+ const modifiedDate=proGuideModifiedDate(g.slug)
  const graph={'@context':'https://schema.org','@graph':[
   {'@type':'Article','@id':url+'#article',headline:g.title,description:g.description,url,inLanguage:'en',mainEntityOfPage:url,
-   datePublished:'2026-12-05',dateModified:'2026-12-27',
+   datePublished:'2026-12-05',dateModified:modifiedDate,
    image:related.map(p=>p.image_url).filter(Boolean),
    author:{'@type':'Organization','@id':SITE_URL+'/#organization',name:'Dyasse Shop'},
    publisher:{'@id':SITE_URL+'/#organization'}},
@@ -67,7 +68,7 @@ export default async function ProCraftGuide({ params: routeParams }:Props){
    <p className="mt-5 text-xs font-bold uppercase tracking-[.2em] text-[#825367]">{g.eyebrow} · MAKER FIELD GUIDE</p>
    <h1 className="mt-3 font-serif text-[clamp(2.1rem,4.2vw,3.8rem)] leading-[1.12] tracking-[-.05em]">{g.title}</h1>
    <p className="mt-4 max-w-3xl text-[16px] leading-7 text-[#645F57]">{g.lead}</p>
-   <p className="mt-5 text-xs text-[#8A7B71]">Published: 5 December 2026 · Revised: 27 December 2026 · Editorial: <Link href="/about" className="underline underline-offset-2">Dyasse Shop</Link></p>
+   <p className="mt-5 text-xs text-[#8A7B71]">Published: 5 December 2026 · Revised: <time dateTime={modifiedDate}>{new Intl.DateTimeFormat('en-GB',{dateStyle:'long',timeZone:'UTC'}).format(new Date(modifiedDate))}</time> · Editorial: <Link href="/about" className="underline underline-offset-2">Dyasse Shop</Link></p>
    <nav aria-label="Guide quick links" className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-[#725265]"><a href="#guide-section-1" className="underline underline-offset-4">Start reading</a><a href="#guide-reference-table" className="underline underline-offset-4">Practical reference table</a></nav>
   </div></header>
   <div className="mx-auto grid max-w-7xl gap-10 px-5 py-8 sm:px-8 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-12">

@@ -4,7 +4,7 @@ import { productImages } from '@/lib/product-images'
 import { CHRISTMAS_ORNAMENT_BUNDLE_SLUG, collectionSeo, isChristmasCollectionProduct, IS_OFFICIAL_DOMAIN, primaryCollection, SITE_URL } from '@/lib/seo'
 import { PUBLIC_LESSONS } from '@/lib/academy-public-lessons'
 import { lessonHref } from '@/lib/academy-course'
-import { extraGuideSlugs } from '@/lib/pro-craft-guides'
+import { extraGuideSlugs, proGuideModifiedDate } from '@/lib/pro-craft-guides'
 
 export const dynamic = 'force-dynamic'
 
@@ -73,7 +73,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // PR #85 changed the shared collection markup on 2026-12-23.
   const collectionContentModified: Record<string, string> = {
     'crochet-patterns': '2026-12-23',
-    'christmas-crochet': '2026-12-23',
+    'christmas-crochet': '2026-12-28',
     'knitting-patterns': '2026-12-23',
     'baby-shoes': '2026-12-27',
     'keychains': '2026-12-23',
@@ -100,7 +100,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       }
     })
 
-  const additionalGuides: MetadataRoute.Sitemap=extraGuideSlugs.map(slug=>({url:SITE_URL+'/guides/'+slug,lastModified:'2026-12-27',changeFrequency:'monthly' as const,priority:0.7}))
+  const additionalGuides: MetadataRoute.Sitemap=extraGuideSlugs.map(slug=>({url:SITE_URL+'/guides/'+slug,lastModified:proGuideModifiedDate(slug),changeFrequency:'monthly' as const,priority:0.7}))
 
   const publicAcademyPages: MetadataRoute.Sitemap=(['crochet','knitting'] as const).flatMap(c=>PUBLIC_LESSONS[c].map(slug=>({
     url:SITE_URL+lessonHref(c,slug),lastModified:'2026-12-27',changeFrequency:'monthly' as const,priority:0.65
