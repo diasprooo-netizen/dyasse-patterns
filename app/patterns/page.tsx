@@ -2,6 +2,7 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 import { ArrowRight, BookOpen, FileText } from 'lucide-react'
 import { getPublishedProducts } from '@/lib/products'
+import { purchasePause } from '@/lib/purchase-pause'
 import { collectionSeo, isChristmasCollectionProduct, primaryCollection, productDisplayTitle, safeJsonLd, SITE_URL, type CollectionSlug } from '@/lib/seo'
 
 export const revalidate = 3600
@@ -119,7 +120,7 @@ export default async function AllPatterns() {
             <Link prefetch={false} href={'/product/'+encodeURIComponent(product.slug)}
               className="inline-flex items-start gap-2 text-[13px] leading-6 text-[#34495B] hover:text-[#781D35] hover:underline">
               <span className="mt-2 size-1.5 shrink-0 rounded-full bg-[#B99286]"/>
-              <span>{productDisplayTitle(product)}</span>
+              <span>{productDisplayTitle(product)}{purchasePause(product)?<span className="ml-2 text-xs font-semibold text-[#795F3D]">(Temporarily unavailable)</span>:null}</span>
             </Link>
           </li>)}
         </ul>

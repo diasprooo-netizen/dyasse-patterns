@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { ArrowLeft, ArrowUpRight, BookOpen, Footprints, Gift, Layers3, Scissors } from 'lucide-react'
 import { getPublishedProductCards } from '@/lib/products'
+import { purchasePause } from '@/lib/purchase-pause'
 import { ProductCard } from '@/components/product-card'
 import { productCoverAlt } from '@/lib/image-seo'
 import { CHRISTMAS_ORNAMENT_BUNDLE_SLUG, collectionSeo, isChristmasCollectionProduct, primaryCollection, productDisplayTitle, safeJsonLd, SITE_URL } from '@/lib/seo'
@@ -13,7 +14,7 @@ type Collection = { label: string; tagline: string; intro: string; match: (produ
 const collections: Record<string, Collection> = {
   'crochet-patterns': {
     label: 'Crochet patterns', tagline: 'Made with every little stitch.',
-    intro: 'Discover crochet ideas for bags, keepsakes and everyday accessories. Only ready-to-purchase PDF patterns appear below.',
+    intro: 'Discover crochet ideas for bags, keepsakes and everyday accessories. Browse the published PDF pattern listings; temporarily unavailable designs are marked.',
     match: p => !['knitting-patterns', 'beaded-bags'].includes(primaryCollection(p)),
     theme: 'bg-[#F1EDE6] text-[#1A1715]', icon: Scissors, eyebrow: 'THE CROCHET EDIT',
   },
@@ -308,7 +309,7 @@ export default async function Collection({ params: routeParams, searchParams: qu
       <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
         <div><span className="dyasse-eyebrow">THE EDIT</span>
           <h2 className="mt-3 font-serif text-[clamp(2.4rem,4vw,3.2rem)] tracking-[-.04em]">Explore the patterns</h2></div>
-        <span className="rounded-full border border-[#E2DCD2] px-4 py-2 text-xs font-semibold text-[#7C786D]">{list.length} available</span>
+        <span className="rounded-full border border-[#E2DCD2] px-4 py-2 text-xs font-semibold text-[#7C786D]">{list.filter(p=>!purchasePause(p)).length} available{list.some(p=>purchasePause(p))?' · ' + list.filter(p=>purchasePause(p)).length + ' under review':null}</span>
       </div>
       {list.length ?
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{visibleProducts.map(p=><ProductCard key={p.id} product={p} imageFit={params.slug==='christmas-crochet'&&p.slug==='christmas-tree-keychain-crochet-pattern-pdf-mini-holiday-tree-ornament-festive-crochet-pattern'?'contain':'cover'}/>)}</div>

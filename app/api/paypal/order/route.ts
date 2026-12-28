@@ -1,6 +1,7 @@
 import { createHash, randomBytes } from 'node:crypto'
 import { NextRequest, NextResponse } from 'next/server'
 import { createServiceClient } from '@/lib/supabase/service'
+import { purchasePause, PURCHASE_PAUSED_MESSAGE } from '@/lib/purchase-pause'
 import { callPayPal, hasPayPalCredentials, paypalErrorResponse } from '@/lib/paypal-server'
 import { customerIdentity } from '@/lib/customer'
 
@@ -22,6 +23,8 @@ export async function POST(request: NextRequest) {
   if (typeof slug !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || slug.length > 255)
     return NextResponse.json({ error: 'Invalid product' }, { status: 400 })
 
+  if (purchasePause({ slug })) return NextResponse.json({ error: PURCHASE_PAUSED_MESSAGE }, { status: 409, headers: { 'Cache-Control': 'no-store' } })
+
   try {
     const me = await customerIdentity()
     if (!me) return NextResponse.json({ error: 'Sign in before buying.', signInUrl: '/account/login?next=/product/' + slug }, { status: 401 })
@@ -32,6 +35,7 @@ export async function POST(request: NextRequest) {
       .eq('slug', slug).eq('is_published', true).eq('qa_verified', true)
       .eq('paypal_checkout_enabled', true).maybeSingle()
     if (error || !product) return NextResponse.json({ error: 'Product not available' }, { status: 404 })
+    if (purchasePause(product)) return NextResponse.json({ error: PURCHASE_PAUSED_MESSAGE }, { status: 409, headers: { 'Cache-Control': 'no-store' } })
     const cents = Number(product.paypal_price_usd_cents)
     const path = product.digital_file_path
     if (!Number.isSafeInteger(cents) || cents <= 0

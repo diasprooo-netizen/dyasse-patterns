@@ -12,6 +12,7 @@ import { SaleBadge } from '@/components/sale-badge'
 import { PatternActions } from '@/components/pattern-actions'
 import { CHRISTMAS_ORNAMENT_BUNDLE_SLUG, collectionSeo, productBreadcrumbCollection, productDisplayTitle, productSeoDescription, SITE_URL } from '@/lib/seo'
 import { productStudioNote } from '@/lib/product-studio-notes'
+import { purchasePause } from '@/lib/purchase-pause'
 import type { Product } from '@/types/product'
 
 function DetailList({ title, items }: {title:string;items:string[]}) {
@@ -25,6 +26,7 @@ function DetailList({ title, items }: {title:string;items:string[]}) {
 }
 
 export function ProductFunnel({product,upsells,crossSells}:{product:Product;upsells:Product[];crossSells:Product[]}) {
+  const paused=!!purchasePause(product)
   const gallery=productImages(product)
   const displayTitle = productDisplayTitle(product)
   const studioNote = productStudioNote(product.slug)
@@ -48,7 +50,7 @@ export function ProductFunnel({product,upsells,crossSells}:{product:Product;upse
 
   const details=[
     {icon:FileText,title:'Digital pattern',subtitle:'PDF instructions — not a finished handmade item'},
-    {icon:Download,title:'Digital delivery',subtitle:'Get your PDF after confirmed payment; provider receipts may include a download link'},
+    {icon:Download,title:'Digital delivery',subtitle:paused?'Previous purchases remain accessible through your original provider or your Dyasse account.':'Get your PDF after confirmed payment; provider receipts may include a download link'},
     {icon:Headphones,title:'Questions about your pattern?',subtitle:'Use your purchase information when contacting support'},
   ]
 
@@ -83,15 +85,15 @@ export function ProductFunnel({product,upsells,crossSells}:{product:Product;upse
         <div className="lg:sticky lg:top-32">
           <p className="dyasse-eyebrow">{collectionSeo[collection].label} / Digital PDF</p>
           <h1 className="mt-5 font-serif text-[clamp(2.6rem,4.2vw,4.6rem)] leading-[1.08] tracking-[-.055em] text-[#1A1715]">{displayTitle}</h1>
-          {product.is_featured?<div className="mt-5"><SaleBadge isFeatured={product.is_featured}/></div>:null}
-          <p className="mt-6 line-clamp-4 text-[15px] leading-8 text-[#67747D]">{productSeoDescription(product)}</p>
+          {product.is_featured&&!paused?<div className="mt-5"><SaleBadge isFeatured={product.is_featured}/></div>:null}
+          <p className="mt-6 line-clamp-4 text-[15px] leading-8 text-[#67747D]">{paused?'Design preview only; the current PDF is under review.':productSeoDescription(product)}</p>
           <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-y border-[#E2DCD2] py-6">
-            <div><span className="block text-[10px] font-bold uppercase tracking-[.15em] text-[#8B8E88]">Pattern price</span><div className="mt-2"><PriceDisplay price={product.price} salePrice={product.sale_price} isOnSale={product.is_on_sale} currency={product.currency}/></div></div>
+            <div><span className="block text-[10px] font-bold uppercase tracking-[.15em] text-[#8B8E88]">{paused?'Last listed price':'Pattern price'}</span><div className="mt-2"><PriceDisplay price={product.price} salePrice={product.sale_price} isOnSale={product.is_on_sale} currency={product.currency}/></div></div>
             <span className="text-right text-xs leading-6 text-[#8A8F8B]">Digital instructions<br/>No physical delivery</span>
           </div>
           <PatternTransparency slug={product.slug}/>
-          <div className="mt-7"><BuyButtons slug={product.slug} gumroadLink={product.gumroad_link} gumroadCheckoutVerified={product.gumroad_checkout_verified} gumroadIsPublished={product.gumroad_is_published} lemonCheckoutUrl={product.lemon_checkout_url} paypalCheckoutEnabled={product.paypal_checkout_enabled} paypalPriceUsdCents={product.paypal_price_usd_cents} digitalFilePath={product.digital_file_path}/></div>
-          <div className="mt-4"><PatternActions id={product.id} title={displayTitle} image={product.image_url} priceCents={product.paypal_price_usd_cents} paypalEnabled={product.paypal_checkout_enabled} variant="detail"/></div>
+          <div className="mt-7"><BuyButtons id={product.id} slug={product.slug} gumroadLink={product.gumroad_link} gumroadCheckoutVerified={product.gumroad_checkout_verified} gumroadIsPublished={product.gumroad_is_published} lemonCheckoutUrl={product.lemon_checkout_url} paypalCheckoutEnabled={product.paypal_checkout_enabled} paypalPriceUsdCents={product.paypal_price_usd_cents} digitalFilePath={product.digital_file_path}/></div>
+          <div className="mt-4"><PatternActions id={product.id} title={displayTitle} image={product.image_url} priceCents={product.paypal_price_usd_cents} paypalEnabled={product.paypal_checkout_enabled} paused={paused} variant="detail"/></div>
           <a href={pinterestShareUrl} target="_blank" rel="noopener noreferrer nofollow" aria-label={'Save '+displayTitle+' on Pinterest'}
             className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-full border border-[#D6E4ED] bg-white px-4 py-3 text-xs font-bold text-[#5A2733] transition-colors hover:border-[#866534] hover:bg-[#FFF5F7]">
             <Share2 size={16} aria-hidden="true" /> Save this pattern idea on Pinterest <ArrowUpRight size={14} aria-hidden="true" />
@@ -102,12 +104,12 @@ export function ProductFunnel({product,upsells,crossSells}:{product:Product;upse
               <span><span className="block text-[13px] font-bold text-[#374A56]">{title}</span><span className="mt-1 block text-xs leading-5 text-[#7A8587]">{subtitle}</span></span>
             </div>)}
           </div>
-          <p className="mt-6 text-xs leading-6 text-[#78827E]">Digital purchase only. Checkout and digital delivery are handled by the verified payment provider shown at purchase.</p>
+          {!paused?<p className="mt-6 text-xs leading-6 text-[#78827E]">Digital purchase only. Checkout and digital delivery are handled by the verified payment provider shown at purchase.</p>:null}
         </div>
       </div>
     </section>
 
-    {studioNote ? <section aria-labelledby="studio-notes-title" className="border-t border-[#E2DCD2] bg-white">
+    {studioNote && !paused ? <section aria-labelledby="studio-notes-title" className="border-t border-[#E2DCD2] bg-white">
       <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:py-20">
         <p className="dyasse-eyebrow">A CLOSER LOOK AT THIS DESIGN</p>
         <h2 id="studio-notes-title" className="mt-3 font-serif text-[clamp(2rem,3vw,2.8rem)] leading-tight text-[#1A1715]">Making notes for this pattern</h2>
@@ -139,10 +141,10 @@ export function ProductFunnel({product,upsells,crossSells}:{product:Product;upse
           <div><p className="dyasse-eyebrow">THE PROJECT NOTES</p><h2 className="mt-4 max-w-md font-serif text-[clamp(2.5rem,4vw,3.8rem)] leading-[1.1] tracking-[-.05em]">Everything you need<br/><em className="font-normal text-[#866534]">to know.</em></h2></div>
           <div className="border border-[#E2DCD2] bg-white p-7 sm:p-10">
             <h3 className="font-serif text-[28px] text-[#1A1715]">About this pattern</h3>
-            <ProductDescription description={product.description}/>
+            {paused?<p className="mt-4 leading-7 text-[#536B79]">Design preview only. The downloadable pattern is under review and is not currently offered for purchase through Dyasse Shop.</p>:<ProductDescription description={product.description}/>}
           </div>
         </div>
-        {(product.features.length>0||product.materials.length>0||product.what_you_will_learn.length>0)?<div className="mt-5 grid gap-5 md:grid-cols-3">
+        {!paused&&(product.features.length>0||product.materials.length>0||product.what_you_will_learn.length>0)?<div className="mt-5 grid gap-5 md:grid-cols-3">
           <DetailList title="What’s included" items={product.features}/>
           <DetailList title="Materials & tools" items={product.materials}/>
           <DetailList title="What you’ll learn" items={product.what_you_will_learn}/>
@@ -150,7 +152,7 @@ export function ProductFunnel({product,upsells,crossSells}:{product:Product;upse
         <div className="mt-6 grid gap-6 border border-[#E2DCD2] bg-[#E8F5FC] p-7 sm:p-10 md:grid-cols-[1fr_auto] md:items-center">
           <div className="flex items-start gap-4"><BookOpen size={25} strokeWidth={1.4} className="mt-0.5 shrink-0 text-[#718772]"/>
             <div><h3 className="font-serif text-[25px] text-[#1A1715]">Before you get started</h3>
-              <p className="mt-3 max-w-2xl text-sm leading-7 text-[#64756B]">Check the listed materials, sizing and skill expectations before buying. Need help understanding how downloads work? Our FAQ explains the delivery process.</p>
+              <p className="mt-3 max-w-2xl text-sm leading-7 text-[#64756B]">{paused?'For help with an existing purchase, our FAQ explains the digital delivery process.':'Check the listed materials, sizing and skill expectations before buying. Need help understanding how downloads work? Our FAQ explains the delivery process.'}</p>
             </div>
           </div>
           <Link href="/faq" className="dyasse-button-secondary !border-[#A7B6AA] !bg-white">Digital download FAQ <ArrowUpRight size={17}/></Link>
