@@ -8,14 +8,16 @@ import type { Product } from '@/types/product'
 import { primaryCollection, productDisplayTitle, productSeoDescription } from '@/lib/seo'
 import { PatternActions } from '@/components/pattern-actions'
 
-export function ProductCard({ product }: { product: Product }) {
+export function ProductCard({ product, imageFit = 'cover' }: { product: Product; imageFit?: 'cover' | 'contain' }) {
   const type = primaryCollection(product) === 'knitting-patterns' ? 'Knitting' : primaryCollection(product) === 'beaded-bags' ? 'Beading' : 'Crochet'
   const href = '/product/' + encodeURIComponent(product.slug)
   const displayTitle = productDisplayTitle(product)
   return <article className="group flex h-full flex-col overflow-hidden rounded-sm border border-[#E2DCD2] bg-white shadow-[0_4px_16px_rgba(26,23,21,.02)] transition duration-300 hover:-translate-y-0.5 hover:border-[#B08D57] hover:shadow-[0_18px_36px_rgba(26,23,21,.07)]">
     <Link href={href} aria-label={'View ' + displayTitle} className="relative block aspect-[4/4.55] overflow-hidden bg-[#F1EDE6]">
-      <Image src={product.image_url} alt={productCoverAlt(product)} fill sizes="(min-width:1280px) 25vw,(min-width:768px) 33vw,(min-width:640px) 50vw,100vw"
-        className="object-cover transition-transform duration-500 group-hover:scale-[1.035]"/>
+      <div className={imageFit === 'contain' ? 'absolute inset-x-2 top-14 bottom-16' : 'absolute inset-0'}>
+        <Image src={product.image_url} alt={productCoverAlt(product)} fill sizes="(min-width:1280px) 25vw,(min-width:768px) 33vw,(min-width:640px) 50vw,100vw"
+          className={imageFit === 'contain' ? 'object-contain' : 'object-cover transition-transform duration-500 group-hover:scale-[1.035]'}/>
+      </div>
       <div className="absolute left-4 top-4 flex flex-wrap gap-2">
         <span className="inline-flex items-center gap-1.5 border border-[#E2DCD2] bg-[#FAF8F5]/95 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[.12em] text-[#4A4540] shadow-sm"><FileText size={12}/> PDF · Design preview</span>
         {product.is_featured ? <SaleBadge isFeatured={product.is_featured}/> : null}
