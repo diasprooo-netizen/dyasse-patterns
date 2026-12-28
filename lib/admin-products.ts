@@ -2,7 +2,8 @@ import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 
 import { createClient, hasSupabaseConfig } from '@/lib/supabase/server'
-import { normalizeProducts } from '@/lib/products'
+import { createServiceClient } from '@/lib/supabase/service'
+import { normalizeProducts, publicProductSelect } from '@/lib/products'
 import { validLemonCheckoutUrl } from '@/lib/checkout'
 import type { Product, ProductInput, ProductStats } from '@/types/product'
 
@@ -92,15 +93,22 @@ export async function listAdminProducts(): Promise<Product[]> {
   const state = await requireAdmin()
   if (!state.isAdmin) return []
 
-  const supabase = await createClient()
-  const { data, error } = await supabase.from('products').select('*').order('created_at', { ascending: false })
+  // Only a verified database admin may read private delivery and QA fields.
+  // Browser-authenticated users never receive unrestricted column privileges.
+  const supabase = createServiceClient()
+  const { data, error } = await supabase.from('products').select(`${publicProductSelect},digital_file_path,test_evidence_url`).order('created_at', { ascending: false })
 
   if (error) {
     console.error('Failed to load admin products:', error.message)
     return []
   }
 
-  return normalizeProducts(data as Record<string, unknown>[])
+  const rows = data as Record<string, unknown>[]
+  return normalizeProducts(rows).map((product, index) => ({
+    ...product,
+    digital_file_path: rows[index].digital_file_path ? String(rows[index].digital_file_path) : null,
+    test_evidence_url: rows[index].test_evidence_url ? String(rows[index].test_evidence_url) : null,
+  }))
 }
 
 export async function getProductStats(products?: Product[]): Promise<ProductStats> {
@@ -206,8 +214,8 @@ export async function saveProduct(input: ProductInput, productId?: string): Prom
 
   const supabase = await createClient()
   const query = productId
-    ? supabase.from('products').update(payload).eq('id', productId).select('*').single()
-    : supabase.from('products').insert(payload).select('*').single()
+    ? supabase.from('products').update(payload).eq('id', productId).select('id').single()
+    : supabase.from('products').insert(payload).select('id').single()
 
   const { data, error } = await query
 
@@ -221,7 +229,6 @@ export async function saveProduct(input: ProductInput, productId?: string): Prom
 
   return {
     ok: true,
-    data: normalizeProducts([data as Record<string, unknown>])[0],
     message: productId ? 'Product updated successfully.' : 'Product created successfully.',
   }
 }

@@ -1,7 +1,7 @@
 import { createHash, randomBytes, randomUUID } from 'node:crypto'
 import { NextRequest, NextResponse } from 'next/server'
 import { createServiceClient } from '@/lib/supabase/service'
-import { callPayPal, hasPayPalCredentials, paypalErrorResponse } from '@/lib/paypal-server'
+import { callPayPal, hasPayPalMerchantConfiguration, paypalErrorResponse } from '@/lib/paypal-server'
 import { customerIdentity, originMatches } from '@/lib/customer'
 export const dynamic = 'force-dynamic'
 export const runtime = 'nodejs'
@@ -9,7 +9,7 @@ export const runtime = 'nodejs'
 export async function POST(req: NextRequest) {
  if (!originMatches(req)) return NextResponse.json({ error: 'Origin not allowed' }, { status: 403 })
  if (Number(req.headers.get('content-length') || 0) > 2048) return NextResponse.json({ error: 'Request too large' }, { status: 413 })
- if (!hasPayPalCredentials()) return NextResponse.json({ error: 'PayPal is not configured' }, { status: 503 })
+ if (!hasPayPalMerchantConfiguration()) return NextResponse.json({ error: 'PayPal is not configured' }, { status: 503 })
  const input = await req.json().catch(() => null)
  const ids = input?.productIds
  if (!Array.isArray(ids) || ids.length < 1 || ids.length > 8 || ids.some((x: unknown) => typeof x !== 'string' || !/^[0-9a-f]{8}-[0-9a-f-]{27,}$/i.test(x)) || new Set(ids).size !== ids.length)

@@ -1,7 +1,7 @@
 import { createHash, randomBytes } from 'node:crypto'
 import { NextRequest, NextResponse } from 'next/server'
 import { createServiceClient } from '@/lib/supabase/service'
-import { callPayPal, hasPayPalCredentials, paypalErrorResponse } from '@/lib/paypal-server'
+import { callPayPal, hasPayPalMerchantConfiguration, paypalErrorResponse } from '@/lib/paypal-server'
 import { customerIdentity } from '@/lib/customer'
 
 export const dynamic = 'force-dynamic'
@@ -12,7 +12,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'Origin not allowed' }, { status: 403 })
   if (Number(request.headers.get('content-length') || 0) > 2048)
     return NextResponse.json({ error: 'Invalid request' }, { status: 413 })
-  if (!hasPayPalCredentials())
+  if (!hasPayPalMerchantConfiguration())
     return NextResponse.json({ error: 'PayPal merchant account is not connected.' }, { status: 503 })
 
   let slug: unknown

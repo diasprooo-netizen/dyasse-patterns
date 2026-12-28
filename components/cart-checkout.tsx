@@ -39,7 +39,7 @@ export function CartCheckout({ids,clientId,totalCents}:{ids:string[];clientId:st
   <p className="text-xs text-[#536779]">Sign in and complete your profile before paying. Your full order is saved in your Dyasse account.</p>
   <div ref={slot} className="min-h-[50px]" aria-label="PayPal cart checkout"/>
   <Script src={'https://www.paypal.com/sdk/js?client-id='+encodeURIComponent(clientId)+'&currency=USD&intent=capture&components=buttons'} onReady={initialize} strategy="afterInteractive"/>
-  {error?<p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-800">{error} <Link className="font-bold underline" href="/account/login?next=/cart">Sign in</Link></p>:null}
+  {error?<p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-800">{error} <Link className="font-bold underline" href="/account/orders">Check your payment in account orders</Link></p>:null}
   <p className="text-xs text-[#647587]">USD digital downloads only. No physical goods shipped. Downloads are issued after PayPal confirms payment.</p>
  </div>
 }

@@ -2,6 +2,7 @@
 
 import { useCallback, useRef, useState } from 'react'
 import Script from 'next/script'
+import Link from 'next/link'
 
 type PayPalButtons = { render: (element: HTMLElement) => Promise<void> }
 type PayPalSdk = { Buttons: (options: {
@@ -67,7 +68,7 @@ export function PayPalCheckout({ slug, priceCents, clientId }: {
           Download your crochet pattern PDF
         </a>
         <p className="mt-3 text-xs text-[#3A624A]">
-          Save this private download link. It expires after 90 days.
+          {download.startsWith('/api/download/') ? 'Save this private download link. It expires after 90 days.' : 'Your purchase is saved to your Dyasse account.'}
           {orderRef ? ' PayPal order: ' + orderRef : ''}
         </p>
       </div>
@@ -85,6 +86,6 @@ export function PayPalCheckout({ slug, priceCents, clientId }: {
         Your download link appears on this page after PayPal confirms payment.
       </p>
     </>}
-    {error && <p role="alert" className="rounded-lg border border-[#ECC6C1] bg-[#FFF2F0] p-3 text-sm text-[#992F2D]">{error}</p>}
+    {error && <p role="alert" className="rounded-lg border border-[#ECC6C1] bg-[#FFF2F0] p-3 text-sm text-[#992F2D]">{error} <Link className="font-semibold underline" href="/account/orders">Check your payment in account orders</Link>.</p>}
   </div>
 }

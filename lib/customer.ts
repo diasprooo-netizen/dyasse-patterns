@@ -18,11 +18,6 @@ export async function customerIdentity() {
     ? user.user_metadata.full_name.trim().slice(0, 100) : ''
   return { id:user.id, email:user.email.toLowerCase(), name:verifiedProfileName || signupName, phone:profile?.phone??null, isAdmin:!!admin }
 }
-export function allowedNext(next:unknown, fallback='/account/orders') {
-  return typeof next==='string' && next.startsWith('/') && !next.startsWith('//') && !next.includes('\\') && !next.includes('\r') && !next.includes('\n') ? next : fallback
-}
-export function originMatches(request:Request) {
- const origin=request.headers.get('origin')
- if (!origin) return false
- try {return new URL(origin).origin===new URL(request.url).origin}catch{return false}
-}
+// Existing API modules import these via customer; the pure implementation
+// is shared with auth pages and does not change checkout identity.
+export { allowedNext, originMatches } from '@/lib/auth-navigation'

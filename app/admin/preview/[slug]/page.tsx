@@ -13,7 +13,7 @@ export default async function DraftPreview({ params: routeParams }: { params: Pr
   const state = await requireAdmin()
   if (!state.isAdmin) notFound()
   const db = await createClient()
-  const { data: product, error } = await db.from('products').select('*').eq('slug', params.slug).maybeSingle()
+  const { data: product, error } = await db.from('products').select('title,slug,image_url,gallery_images,category,price,currency,is_published,qa_verified,gumroad_link,seo_title,seo_description,description').eq('slug', params.slug).maybeSingle()
   if (error || !product) notFound()
   const gallery = [product.image_url, ...(product.gallery_images ?? [])].filter(Boolean)
   return <main className="min-h-screen bg-[#F3F6FC] px-5 py-12 text-[#243957]">
