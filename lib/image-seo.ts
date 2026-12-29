@@ -31,7 +31,7 @@ const coverAltBySlug: Record<string, string> = {
   "boho-skullcap-crochet-pattern-pdf-sequin-mesh-hair-net-cowrie-shell-festival-cap-tutorial":
     "brown open-mesh crochet skullcap edged with white shell and gold-colored star charms",
   "cable-knit-hat-and-scarf-pattern-bundle-pdf-advanced-winter-set":
-    "pattern bundle cover showing a cream cable knit hat with pompom and fringed cable scarf",
+    "schematic illustration of a folded-rib cable hat and rib-ended five-column cable scarf knitting pattern bundle",
   "cable-knit-hat-pattern-pdf-textured-beanie-with-ribbed-brim":
     "pattern cover showing gray, cream and brown cable-knit beanies with folded ribbed brims",
   "cable-knit-headband-pattern-braided-ear-warmer-pdf-for-beginner-knitters":
