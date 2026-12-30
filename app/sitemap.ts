@@ -41,7 +41,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/academy/knitting': '2026-12-27',
     '/patterns': '2026-12-23',
     '/guides/crochet-patterns-for-beginners': '2026-12-05',
-    '/guides/knitting-patterns-for-beginners': '2026-12-26',
+    '/guides/knitting-patterns-for-beginners': '2026-12-30',
     '/guides/crochet-keychain-patterns': '2026-12-05',
     '/guides/choosing-yarn-for-crochet-bags': '2026-12-26',
     '/guides/crochet-baby-shoes-sizing': '2026-12-05',
