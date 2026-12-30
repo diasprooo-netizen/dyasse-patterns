@@ -12,11 +12,10 @@ import { productCoverAlt } from '@/lib/image-seo'
 import { safeJsonLd,SITE_URL } from '@/lib/seo'
 
 // Promoted preview cards are editorial selections, not publication controls.
-// These three designs have a source/image discrepancy or an unresolved count review.
+// Keep unresolved designs out of promoted previews. The corrected cable scarf has been restored.
 const heldGuidePreviews: Record<string, ReadonlySet<string>> = Object.fromEntries(
  ['yarn-weight-and-yardage-guide','how-to-gauge-swatch-crochet-knitting','crochet-care-washing-blocking-guide'].map(slug=>[slug,new Set([
   'crochet-baby-booties-pattern-pdf-mary-jane-t-bar-shoe-tutorial-digital-download',
-  'cable-knit-scarf-pattern-pdf-easy-textured-winter-scarf',
  ])])
 )
 heldGuidePreviews['beaded-crochet-bag-basics']=new Set(['beaded-flap-bag-pattern-pdf-structured-black-purse-tutorial'])

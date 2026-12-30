@@ -19,5 +19,5 @@ const revisedDec28 = new Set([
   'crochet-care-washing-blocking-guide',
 ])
 export const proGuideModifiedDate = (slug: string): string =>
-  slug === 'how-to-gauge-swatch-crochet-knitting' ? '2026-12-29' :
+  ['beaded-crochet-bag-basics','yarn-weight-and-yardage-guide','how-to-gauge-swatch-crochet-knitting','crochet-care-washing-blocking-guide'].includes(slug) ? '2026-12-30' :
   revisedDec28.has(slug) ? '2026-12-28' : '2026-12-27'
