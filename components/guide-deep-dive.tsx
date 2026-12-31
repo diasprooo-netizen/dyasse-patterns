@@ -186,7 +186,7 @@ export const guideEvidence: Record<string, GuideEvidence> = {
   },
   "crochet-keychain-patterns": {
     "published": "2026-10-28",
-    "modified": "2026-12-05",
+    "modified": "2026-12-31",
     "images": [
       {
         "src": "/images/catalog/Lion_Flower_Keychain__01.webp",
