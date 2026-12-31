@@ -346,7 +346,7 @@ export const guideEvidence: Record<string, GuideEvidence> = {
   },
   "crochet-baby-shoes-sizing": {
     "published": "2026-10-28",
-    "modified": "2026-12-05",
+    "modified": "2026-12-31",
     "images": [
       {
         "src": "/images/catalog/Cow_Baby_Booties__01.webp",

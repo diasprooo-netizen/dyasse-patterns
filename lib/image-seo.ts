@@ -274,7 +274,7 @@ const coverAltBySlug: Record<string, string> = {
   'terracotta-crochet-sun-hat-pdf-pattern-lace-brim-summer-hat':
     'Terracotta crochet sun hat with lace bands, scalloped brim and flower',
   'watermelon-baby-mary-jane-crochet-pattern-03-month-prewalker-shoes-pdf':
-    'Watermelon themed crochet baby Mary Jane shoes with green soles and button straps',
+    'Watermelon Mary Jane booties design preview with green soles and button-like accents',
   'yellow-kitty-keychain-crochet-pattern-pdf-big-eye-cat-amigurumi':
     'Yellow amigurumi cat crochet keychain with oversized eyes and curled tail',
 'purple-crochet-sun-visor-pattern-pdf-adjustable-double-brim-with-flower-us-terms':
