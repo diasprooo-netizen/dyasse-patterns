@@ -26,6 +26,7 @@ const sections: GuideSection[] = [
     "title": "Keyrings, loops and secure attachment",
     "paragraphs": [
       "For a keychain that will be handled daily, the connection between the crocheted piece and the metal ring deserves as much attention as the decorative stitches. Examine the pattern for a reinforced loop, joining method and guidance for connecting hardware. Some designs also specify jump rings or short chain links.",
+      "A miniature beanie is a useful example: its pom-pom is decorative, while the keyring needs its own reinforced attachment. Measure the crown and ribbed cuff separately before sewing them together; check that the metal does not pull on the pom-pom.",
       "A small hanging ornament or bag charm may use a different connection than a flat wristlet. Match the hardware to the actual instructions rather than guessing from a listing image. A PDF pattern does not include the split ring or any other metal fittings unless its own listing explicitly says otherwise."
     ],
     "bullets": [
@@ -81,6 +82,11 @@ const related: GuideLink[] = [
     "href": "/product/color-block-crochet-wristlet-keychain-pattern-strap-pdf",
     "label": "Color-block wristlet PDF",
     "context": "Narrow crochet strap with a specified color map and keyring assembly."
+  },
+  {
+    "href": "/product/mini-crochet-beanie-keychain-pattern-tiny-pom-pom-hat-pdf",
+    "label": "Mini pom-pom beanie crochet keychain PDF",
+    "context": "Three-color miniature hat with a shaped crown, folded ribbed cuff and separately reinforced keyring attachment."
   },
   {
     "href": "/product/mini-crochet-backpack-keychain-pattern-tiny-bag-charm-pdf",
