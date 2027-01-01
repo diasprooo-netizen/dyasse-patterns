@@ -101,7 +101,7 @@ export const guideEvidence: Record<string, GuideEvidence> = {
   },
   "knitting-patterns-for-beginners": {
     "published": "2026-10-24",
-    "modified": "2026-12-30",
+    "modified": "2027-01-01",
     "images": [
       {
         "src": "https://ouvdzdhpinteofjyccfe.supabase.co/storage/v1/object/public/dyasse-product-images/product-catalog/advanced-cable-knit-hat-pattern-lace-charts-folded-brim-beanie-pdf-download/423f35a3cd6e196cd1abe428.jpg",
@@ -186,7 +186,7 @@ export const guideEvidence: Record<string, GuideEvidence> = {
   },
   "crochet-keychain-patterns": {
     "published": "2026-10-28",
-    "modified": "2026-12-31",
+    "modified": "2027-01-01",
     "images": [
       {
         "src": "/images/catalog/Lion_Flower_Keychain__01.webp",
