@@ -43,7 +43,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/guides/crochet-patterns-for-beginners': '2026-12-05',
     '/guides/knitting-patterns-for-beginners': '2027-01-01',
     '/guides/crochet-keychain-patterns': '2027-01-01',
-    '/guides/choosing-yarn-for-crochet-bags': '2026-12-26',
+    '/guides/choosing-yarn-for-crochet-bags': '2027-01-01',
     '/guides/crochet-baby-shoes-sizing': '2026-12-31',
   }
   const productModified = (p: (typeof products)[number]) =>
