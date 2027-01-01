@@ -36,6 +36,18 @@ const sections: GuideSection[] = [
     ]
   },
   {
+    "title": "A hanging doll on a swing is a display ornament, not a keychain",
+    "paragraphs": [
+      "A miniature hanging chair has a different engineering problem from a bag charm: its seat must stay level with the doll in place. Make the paired seat panels to the same dimensions, check the front and back edges, mark four evenly spaced corner attachments, and compare the effective suspension lengths under the finished doll's weight.",
+      "Test the completed ornament over a padded, stationary surface at low height. Check for tilt, loose joins, cords shifting and the doll slipping on the seat before choosing a display location. Keep hanging cords and small components away from children and pets. Use this design only as a stationary indoor ornament, not inside a vehicle, as a toy or as a load-bearing swing."
+    ],
+    "bullets": [
+      "Record the doll height, seat dimensions and hanging height before choosing a display hook.",
+      "Confirm that the seat remains level and the doll stays secured at rest.",
+      "Compare the finished sample with the diagram; an intended design preview is not physical test evidence."
+    ]
+  },
+  {
     "title": "Making a miniature project look neat",
     "paragraphs": [
       "Scale makes differences in tension more noticeable. Before assembly, count the stitches, compare paired parts and place motifs or decorations where the instructions specify. Secure and trim loose ends carefully so they do not interrupt small details.",
@@ -87,6 +99,11 @@ const related: GuideLink[] = [
     "href": "/product/mini-crochet-beanie-keychain-pattern-tiny-pom-pom-hat-pdf",
     "label": "Mini pom-pom beanie crochet keychain PDF",
     "context": "Three-color miniature hat with a shaped crown, folded ribbed cuff and separately reinforced keyring attachment."
+  },
+  {
+    "href": "/product/crochet-swing-doll-ornament-pdf-pattern-amigurumi-hanging-car-charm",
+    "label": "Swing Doll crochet ornament PDF",
+    "context": "A doll and hanging seat with separate miniature parts; intended for stationary decorative display."
   },
   {
     "href": "/product/mini-crochet-backpack-keychain-pattern-tiny-bag-charm-pdf",
