@@ -9,6 +9,14 @@ export const metadata: Metadata = {
 }
 const sections: GuideSection[] = [
   {
+    title: "Round tambourine bags: match both circles to the side band",
+    paragraphs: [
+      "The Round Tambourine Bag pattern uses two matching circular panels made from firm 5 mm cord. The six-page PDF targets a diameter of 20–22 cm and depth of 5–6 cm. Work the full circle and measure it without stretching; a flat gauge swatch alone cannot confirm whether the circle lies flat.",
+      "The pattern specifies a 48-stitch outer circle and a 32-stitch lower seam. Compare the measured lower arc on each panel with the ribbed side band before sewing; adjust your hook and swatch again rather than forcing a band that is too short. Check the curved flap hinge and clasp alignment before attaching hardware. Reinforce the strap and carrying points with nonstretch webbing and test the finished attachment gradually with a light load."
+    ],
+    bullets: ["Match the diameter and lower arcs of both circles.", "Check the measured ribbed band length before joining.", "Use the construction diagram on the product page; it is an illustration, not a physical test."]
+  },
+  {
     "title": "Choose the yarn for the bag's construction",
     "paragraphs": [
       "A crochet bag must hold its shape, carry its own weight and suit the handle or closure specified by its pattern. Those requirements are different from choosing a soft draping yarn for a scarf. Before buying yarn, read the exact weight, fiber, quantity and hook information supplied with the pattern you plan to make.",
@@ -82,6 +90,11 @@ const sections: GuideSection[] = [
   }
 ]
 const related: GuideLink[] = [
+  {
+    href: "/product/round-crochet-bag-pattern-pdf-structured-tambourine-crossbody-purse-chunky-cord-handbag-tutorial",
+    label: "Round Tambourine Bag — circular panels and ribbed gusset",
+    context: "Six-page English crochet PDF, measured seam and strap checkpoints, and an animated assembly diagram."
+  },
   {
     "href": "/product/structured-crochet-tote-bag-pattern-pdf-chevron-bobble-bag-with-wooden-ring-handles",
     "label": "Mocha Chevron Tote — structured cord and wooden rings",

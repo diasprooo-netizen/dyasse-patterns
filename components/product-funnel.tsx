@@ -149,6 +149,18 @@ export function ProductFunnel({product,upsells,crossSells}:{product:Product;upse
           <DetailList title="Materials & tools" items={product.materials}/>
           <DetailList title="What you’ll learn" items={product.what_you_will_learn}/>
         </div>:null}
+        {!paused && product.id === "88c223c7-53c7-4e90-ab82-e42df1572c6a" ? <section aria-labelledby="tambourine-assembly-title" className="mt-6 grid gap-6 border border-[#E2DCD2] bg-white p-6 sm:p-8 md:grid-cols-[minmax(0,1fr)_240px]">
+          <div>
+            <h3 id="tambourine-assembly-title" className="font-serif text-[25px] text-[#1A1715]">How the round bag fits together</h3>
+            <p className="mt-3 text-sm leading-7 text-[#536B79]">This silent animated construction diagram illustrates the two matching circular panels, ribbed gusset, curved flap and webbing-reinforced strap. It is not footage of a physical sample.</p>
+            <p className="mt-3 text-sm leading-7 text-[#536B79]">Check the relaxed full circle diameter and the measured lower arc against the gusset before joining. Fit the clasp and the reinforced side tabs before final assembly.</p>
+            <Link href="/guides/choosing-yarn-for-crochet-bags" className="mt-4 inline-flex text-sm font-semibold text-[#866534] underline underline-offset-4">Read the cord and gauge guide</Link>
+          </div>
+          <video aria-label="Silent round tambourine bag assembly diagram" controls playsInline preload="none" width={720} height={1280} className="mx-auto h-auto w-full max-w-[240px] rounded-md bg-[#F1EDE6]">
+            <source src="/videos/round-tambourine-construction.mp4" type="video/mp4"/>
+            <a href="/videos/round-tambourine-construction.mp4">Download the silent construction diagram</a>
+          </video>
+        </section> : null}
         <div className="mt-6 grid gap-6 border border-[#E2DCD2] bg-[#E8F5FC] p-7 sm:p-10 md:grid-cols-[1fr_auto] md:items-center">
           <div className="flex items-start gap-4"><BookOpen size={25} strokeWidth={1.4} className="mt-0.5 shrink-0 text-[#718772]"/>
             <div><h3 className="font-serif text-[25px] text-[#1A1715]">Before you get started</h3>

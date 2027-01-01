@@ -266,7 +266,7 @@ export const guideEvidence: Record<string, GuideEvidence> = {
   },
   "choosing-yarn-for-crochet-bags": {
     "published": "2026-10-28",
-    "modified": "2026-12-26",
+    "modified": "2027-01-01",
     "images": [
       {
         "src": "/images/catalog/Avocado_Crossbody_Bag__01.webp",
