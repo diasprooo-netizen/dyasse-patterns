@@ -12,21 +12,21 @@ const sections: GuideSection[] = [
     "title": "Age ranges are a starting point, not a measurement",
     "paragraphs": [
       "Crochet baby-shoe patterns often describe an intended age range, but babies of the same age do not always have the same foot length. If you are making a gift, seek a current foot measurement where possible, then compare it with the finished dimensions provided in the actual pattern.",
-      "Dyasse Shop currently offers a Watermelon Baby Mary Jane crochet PDF for a 0–3 month prewalker design. That age range describes the intended size category, not a guaranteed fit for every baby. Do not infer shoe length from the age label alone."
+      "The Watermelon Mary Jane PDF is a one-size 0–3 month prewalker design. Its target sole is 9.5 × 5 cm and the target heel height is about 4.5 cm. These are pattern targets, not measured results or a guarantee of fit; compare the completed sole with the intended foot measurement."
     ]
   },
   {
     "title": "Check the sole and the gauge first",
     "paragraphs": [
       "The sole provides the foundation for the width and length of a crocheted prewalker shoe. If you change yarn thickness or hook size, the sole dimensions can change even if you follow the same stitch counts. Gauge and tension are therefore especially important with small footwear.",
-      "Before proceeding to the upper, measure the sole and compare it with the written instructions for that exact design. Count your increases and decreases and make both soles under similar tension. Where the pattern offers checkpoints, use them before attaching straps or decorative parts."
+      "For the Watermelon design, the PDF specifies 24 single crochet stitches × 26 rows per 10 × 10 cm, lightly blocked, using DK cotton or cotton blend and a 2.5 mm hook or the size needed to obtain gauge. Check the sole after Round 3 and compare both soles before shaping the uppers. The PDF asks you to remake an incorrect sole rather than add arbitrary stitches."
     ]
   },
   {
-    "title": "Understand straps, buttons and decorative details",
+    "title": "Understand sewn straps and decorative details",
     "paragraphs": [
-      "A Mary Jane design can include a narrow strap and decorative elements. The Watermelon Baby Mary Jane pattern uses a coral upper, green-and-white rind-inspired sole details, seed embroidery and button straps. Follow the PDF's placement and finishing instructions for the particular parts described.",
-      "Baby items need extra care with anything that might come loose. Inspect stitches, closures and decorations; avoid unsecured beads or other detachable components, and never let a baby sleep unattended in decorative footwear. A crocheted prewalker is not a substitute for protective walking shoes."
+      "The Watermelon Mary Jane PDF uses a coral upper, green and white rind details and five embroidered seeds per shoe. Its three-row yarn strap is sewn at both ends; the pattern does not use a buttonhole or detachable button. Some design previews show button-like accents; they illustrate the intended look, not the actual fastening or a tested sample.",
+      "For this design, use yarn-only finishing: no buttons, beads, charms, metal parts, ties or loose cords. Check the opening on a soft measuring form before securing the strap and inspect the finished pair for loose threads or tightness. If it cannot slide on and off without force, do not use it on an infant. Remove decorative booties for sleep. This pattern is not a safety certification or walking footwear."
     ]
   },
   {
@@ -37,7 +37,7 @@ const sections: GuideSection[] = [
     "bullets": [
       "Confirm the intended age range and any finished dimensions shown for the design.",
       "Measure and compare the first sole before making the second shoe.",
-      "Check buttons, embroidery and any removable decoration for security.",
+      "For Watermelon, verify the sewn strap and flush embroidery; omit detachable hardware.",
       "Follow the pattern's own gauge, stitch counts and assembly order."
     ]
   },
@@ -57,7 +57,7 @@ const related: GuideLink[] = [
   {
     "href": "/product/watermelon-baby-mary-jane-crochet-pattern-03-month-prewalker-shoes-pdf",
     "label": "Watermelon Mary Jane PDF",
-    "context": "0–3 month crochet prewalker design with button straps and seed embroidery."
+    "context": "0–3 month design, target sole 9.5 × 5 cm, sewn yarn straps and seed embroidery; no detachable buttons."
   },
   {
     "href": "/guides/crochet-patterns-for-beginners",

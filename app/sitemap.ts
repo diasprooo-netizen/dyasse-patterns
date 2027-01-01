@@ -34,7 +34,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/privacy': '2026-12-18',
     '/terms': '2026-12-05',
     '/refund-policy': '2026-12-20',
-    '/guides': '2026-12-05',
+    '/guides': '2026-12-31',
     '/academy': '2026-12-27',
     '/academy/starter-kit': '2026-12-27',
     '/academy/crochet': '2026-12-27',
@@ -44,7 +44,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/guides/knitting-patterns-for-beginners': '2026-12-30',
     '/guides/crochet-keychain-patterns': '2026-12-31',
     '/guides/choosing-yarn-for-crochet-bags': '2026-12-26',
-    '/guides/crochet-baby-shoes-sizing': '2026-12-05',
+    '/guides/crochet-baby-shoes-sizing': '2026-12-31',
   }
   const productModified = (p: (typeof products)[number]) =>
     new Date(p.updated_at ?? p.created_at).getTime()

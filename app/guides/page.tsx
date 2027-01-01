@@ -49,7 +49,7 @@ const guides = [
     href: '/guides/crochet-baby-shoes-sizing',
     title: 'Crochet baby shoe sizing and gauge',
     label: 'Prewalker shoes',
-    description: 'Understand age-range limits, sole measurements, gauge, button straps and precautions for baby-footwear projects.',
+    description: 'Understand age-range limits, sole measurements, gauge, sewn straps and precautions for baby-footwear projects.',
     Icon: Footprints,
   },
 ]
